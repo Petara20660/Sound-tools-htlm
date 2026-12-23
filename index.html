@@ -993,6 +993,162 @@
           grid-template-columns: 1fr;
         }
       }
+      .editor-separator {
+        width: 1px;
+        height: 28px;
+        background: var(--line);
+        margin: 0 3px;
+        flex: none;
+      }
+      #automationParameter {
+        background: #11141b;
+        border: 1px solid #55e6ff66;
+        border-radius: 5px;
+        padding: 5px;
+        color: var(--cyan);
+      }
+      #inspectorView {
+        flex: 1;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+      }
+      .inspector-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 10px;
+        max-width: 1100px;
+        margin: auto;
+        width: 100%;
+      }
+      .inspector-card {
+        background: #1a1e27;
+        border: 1px solid #343c4c;
+        border-top: 2px solid var(--cyan);
+        border-radius: 8px;
+        padding: 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .inspector-card h3 {
+        margin: 0;
+        color: var(--cyan);
+        font-size: 10px;
+        letter-spacing: 1.4px;
+      }
+      .inspector-card p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 10px;
+        line-height: 1.5;
+      }
+      .inspector-card .field {
+        max-width: 230px;
+      }
+      .inspector-toggle {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        color: #dbe2ee;
+        cursor: pointer;
+      }
+      .inspector-toggle input {
+        accent-color: var(--cyan);
+      }
+      .library-drop-hint {
+        margin: 5px;
+        padding: 10px 6px;
+        border: 1px dashed #4a5568;
+        border-radius: 5px;
+        color: var(--muted);
+        text-align: center;
+        font-size: 9px;
+      }
+      .spectrum-canvas {
+        display: block;
+        width: 100%;
+        height: 82px;
+        background: #0b0f16;
+        border: 1px solid #303a4b;
+        border-radius: 5px;
+      }
+      .octave-control {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 18px;
+        margin: 14px 0;
+        color: var(--amber);
+      }
+      .typing-keyboard {
+        display: flex;
+        align-items: stretch;
+        justify-content: center;
+        gap: 3px;
+        height: 170px;
+        padding: 12px 4px;
+        overflow-x: auto;
+        background: #0d1118;
+        border: 1px solid #303a4b;
+        border-radius: 8px;
+      }
+      .typing-key {
+        position: relative;
+        min-width: 38px;
+        flex: 1;
+        border-radius: 0 0 5px 5px;
+        border: 1px solid #4a5262;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        align-items: center;
+        padding: 8px 2px;
+        user-select: none;
+        touch-action: none;
+      }
+      .typing-key.white {
+        background: linear-gradient(#f4f6fa, #c9d1dc);
+        color: #20242c;
+        height: 100%;
+      }
+      .typing-key.black {
+        background: linear-gradient(#303746, #11151c);
+        color: var(--cyan);
+        height: 62%;
+        min-width: 30px;
+        border-color: #55e6ff55;
+      }
+      .typing-key:active {
+        background: var(--cyan);
+        color: #101218;
+        transform: translateY(2px);
+      }
+      .typing-key span {
+        font-weight: 800;
+        font-size: 11px;
+      }
+      .typing-key small {
+        font-size: 8px;
+        opacity: 0.7;
+        margin-top: 4px;
+      }
+      #editorToolbar input[type="checkbox"] {
+        width: auto;
+        min-height: auto;
+        accent-color: var(--cyan);
+      }
+      @media (max-width: 760px) {
+        .inspector-grid {
+          grid-template-columns: 1fr;
+        }
+        .typing-key {
+          min-width: 30px;
+        }
+        .spectrum-canvas {
+          height: 66px;
+        }
+      }
     </style>
   </head>
   <body>
@@ -1119,6 +1275,42 @@
         ><button id="metroBtn" class="tool-button" title="Toggle metronome (M)">
           Metronome</button
         ><span class="divider"></span>
+        <button
+          id="automationBtn"
+          class="tool-button"
+          title="Toggle automation lanes (Shift+A)"
+        >
+          Automation
+        </button>
+        <select
+          id="automationParameter"
+          aria-label="Automation parameter"
+          hidden
+        >
+          <option value="volume">Volume</option>
+          <option value="pan">Pan</option>
+          <option value="filter">Low-Pass Cutoff</option>
+        </select>
+        <button id="undoBtn" class="tool-button" title="Undo (Ctrl/Cmd+Z)">
+          Undo
+        </button>
+        <button
+          id="redoBtn"
+          class="tool-button"
+          title="Redo (Ctrl/Cmd+Shift+Z)"
+        >
+          Redo
+        </button>
+        <button id="importAudioBtn" class="tool-button accent">
+          Import Audio
+        </button>
+        <button
+          id="typingBtn"
+          class="tool-button"
+          title="Musical Typing (Ctrl/Cmd+K)"
+        >
+          Musical Typing
+        </button>
         <button id="newBtn" class="tool-button">New</button
         ><button id="saveBtn" class="tool-button">Save JSON</button
         ><button id="loadBtn" class="tool-button">Load JSON</button
@@ -1152,6 +1344,8 @@
                 Region Editor</button
               ><button class="tab-button" data-view="mixer">
                 Mixer & Effects</button
+              ><button class="tab-button" data-view="inspector">
+                Track Inspector</button
               ><span id="editorHint"
                 >Double-click a region to edit · drag loop brace in ruler</span
               >
@@ -1182,6 +1376,12 @@
                   padding: 9px;
                   gap: 8px;
                 "
+              ></div>
+            </div>
+            <div id="inspectorView" hidden>
+              <div
+                id="inspectorContent"
+                style="flex: 1; min-height: 0; overflow: auto; padding: 12px"
               ></div>
             </div>
           </section>
@@ -1217,6 +1417,13 @@
       id="importInput"
       type="file"
       accept="application/json,.json"
+      hidden
+    />
+    <input
+      id="audioInput"
+      type="file"
+      accept=".wav,.mp3,.ogg,audio/*"
+      multiple
       hidden
     />
     <div id="modalBackdrop" class="modal-backdrop" hidden>
@@ -1445,6 +1652,11 @@
         drag: null,
         currentBeat: 0,
         resumeAfterEdit: false,
+        automationEnabled: false,
+        automationParameter: "volume",
+        octave: 0,
+        modalType: null,
+        continuousSnapshot: null,
       };
       function hashString(text) {
         let hash = 2166136261;
@@ -1479,6 +1691,11 @@
           notes: [],
           steps: null,
           loopId: null,
+          assetId: null,
+          name: "",
+          sourceDuration: 0,
+          recording: false,
+          rate: 1,
           offset: 0,
           loop: true,
           gain: 1,
@@ -1513,6 +1730,18 @@
           eq: { low: 0, mid: 0, high: 0 },
           delay: { time: 0.28, feedback: 0.25, wet: 0 },
           reverb: { decay: 1.6, wet: type === "audio" ? 0.08 : 0.04 },
+          automation: { volume: [], pan: [], filter: [] },
+          arpeggiator: { enabled: false, mode: "up", rate: 0.5 },
+          scaleLock: { enabled: false, root: 0, scale: "major" },
+          dynamics: {
+            enabled: true,
+            threshold: -24,
+            knee: 12,
+            ratio: 4,
+            attack: 0.01,
+            release: 0.2,
+          },
+          saturation: { drive: 0, wet: 0 },
           regions: [],
         };
       }
@@ -1656,7 +1885,7 @@
         audioRegion.loopId = "glass-melody";
         audio.regions.push(audioRegion);
         return {
-          version: 1,
+          version: 2,
           name: "Muzuka Neon Sketch",
           bpm: 120,
           timeSignature: { numerator: 4, denominator: 4 },
@@ -1673,7 +1902,7 @@
         if (!data || typeof data !== "object" || !Array.isArray(data.tracks))
           throw new Error("Invalid Muzuka project: tracks array is missing.");
         const project = {
-          version: 1,
+          version: 2,
           name: String(data.name || "Imported Project").slice(0, 120),
           bpm: clamp(Number(data.bpm) || 120, 60, 200),
           timeSignature: {
@@ -1721,7 +1950,7 @@
           track.pan = clamp(Number(rawTrack.pan) || 0, -1, 1);
           track.mute = Boolean(rawTrack.mute);
           track.solo = Boolean(rawTrack.solo);
-          track.armed = Boolean(rawTrack.armed) && track.type !== "audio";
+          track.armed = Boolean(rawTrack.armed);
           track.instrument =
             rawTrack.instrument === "drums" || INSTRUMENTS[rawTrack.instrument]
               ? rawTrack.instrument
@@ -1763,6 +1992,7 @@
             5,
           );
           track.reverb.wet = clamp(Number(rawTrack.reverb?.wet) || 0, 0, 1);
+          normalizeStage2Track(rawTrack, track);
           const usedRegionIds = new Set();
           (Array.isArray(rawTrack.regions) ? rawTrack.regions : [])
             .slice(0, 512)
@@ -1784,13 +2014,25 @@
               region.gain = clamp(Number(rawRegion.gain ?? 1), 0, 2);
               region.offset = Math.max(0, Number(rawRegion.offset) || 0);
               region.loop = rawRegion.loop !== false;
-              if (region.type === "audio")
-                region.loopId =
-                  LOOPS.some((loop) => loop.id === rawRegion.loopId) ||
-                  String(rawRegion.loopId).startsWith("oneshot:")
-                    ? String(rawRegion.loopId)
-                    : "neon-break";
-              else {
+              region.assetId = rawRegion.assetId
+                ? String(rawRegion.assetId)
+                : null;
+              region.name = String(rawRegion.name || "").slice(0, 120);
+              region.sourceDuration = Math.max(
+                0,
+                Number(rawRegion.sourceDuration) || 0,
+              );
+              region.rate = clamp(Number(rawRegion.rate) || 1, 0.25, 4);
+              region.recording = false;
+              if (region.type === "audio") {
+                if (region.assetId) region.loopId = null;
+                else
+                  region.loopId =
+                    LOOPS.some((loop) => loop.id === rawRegion.loopId) ||
+                    String(rawRegion.loopId).startsWith("oneshot:")
+                      ? String(rawRegion.loopId)
+                      : "neon-break";
+              } else {
                 const usedNoteIds = new Set();
                 (Array.isArray(rawRegion.notes) ? rawRegion.notes : [])
                   .slice(0, 4096)
@@ -2281,6 +2523,16 @@
           (track.mute || (anySolo(project) && !track.solo) ? 0 : 1)
         );
       }
+      function makeSaturationCurve(drive) {
+        const curve = new Float32Array(2048);
+        const amount = 1 + drive * 24;
+        const normalization = Math.tanh(amount);
+        for (let index = 0; index < curve.length; index++) {
+          const value = (index * 2) / (curve.length - 1) - 1;
+          curve[index] = Math.tanh(value * amount) / normalization;
+        }
+        return curve;
+      }
       function createTrackNodes(context, project, track, masterInput) {
         const input = context.createGain();
         const low = context.createBiquadFilter();
@@ -2296,6 +2548,10 @@
         const panner = context.createStereoPanner
           ? context.createStereoPanner()
           : context.createPanner();
+        const compressor = context.createDynamicsCompressor();
+        const saturation = context.createWaveShaper();
+        const saturationDry = context.createGain();
+        const saturationWet = context.createGain();
         const output = context.createGain();
         const analyser = context.createAnalyser();
         low.type = "lowshelf";
@@ -2306,6 +2562,7 @@
         high.type = "highshelf";
         high.frequency.value = 5800;
         filter.type = "lowpass";
+        saturation.oversample = "2x";
         input.connect(low);
         low.connect(mid);
         mid.connect(high);
@@ -2320,7 +2577,12 @@
         filter.connect(convolver);
         convolver.connect(reverbWet);
         reverbWet.connect(panner);
-        panner.connect(output);
+        panner.connect(compressor);
+        compressor.connect(saturationDry);
+        saturationDry.connect(output);
+        compressor.connect(saturation);
+        saturation.connect(saturationWet);
+        saturationWet.connect(output);
         output.connect(analyser);
         analyser.connect(masterInput);
         analyser.fftSize = 256;
@@ -2338,9 +2600,14 @@
           convolver,
           reverbWet,
           panner,
+          compressor,
+          saturation,
+          saturationDry,
+          saturationWet,
           output,
           analyser,
           reverbDecay: -1,
+          saturationDrive: -1,
         };
         applyTrackNodes(context, project, track, nodes);
         return nodes;
@@ -2377,6 +2644,21 @@
           set(nodes.panner.positionY, 0);
           set(nodes.panner.positionZ, 1 - Math.abs(track.pan));
         }
+        const dynamics = track.dynamics;
+        set(
+          nodes.compressor.threshold,
+          dynamics.enabled ? dynamics.threshold : 0,
+        );
+        set(nodes.compressor.knee, dynamics.enabled ? dynamics.knee : 0);
+        set(nodes.compressor.ratio, dynamics.enabled ? dynamics.ratio : 1);
+        set(nodes.compressor.attack, dynamics.attack);
+        set(nodes.compressor.release, dynamics.release);
+        set(nodes.saturationDry.gain, 1 - track.saturation.wet);
+        set(nodes.saturationWet.gain, track.saturation.wet);
+        if (Math.abs(nodes.saturationDrive - track.saturation.drive) > 0.001) {
+          nodes.saturation.curve = makeSaturationCurve(track.saturation.drive);
+          nodes.saturationDrive = track.saturation.drive;
+        }
         if (
           track.reverb.wet > 0.0001 &&
           Math.abs(nodes.reverbDecay - track.reverb.decay) > 0.001
@@ -2399,8 +2681,8 @@
         masterGain.connect(masterLimiter);
         masterLimiter.connect(masterAnalyser);
         masterAnalyser.connect(context.destination);
-        masterAnalyser.fftSize = 512;
-        masterAnalyser.smoothingTimeConstant = 0.35;
+        masterAnalyser.fftSize = 2048;
+        masterAnalyser.smoothingTimeConstant = 0.72;
         masterGain.gain.value = project.masterVolume;
         const graph = {
           masterInput,
@@ -2533,30 +2815,43 @@
         register = () => {},
       ) {
         const nodes = graph.tracks.get(track.id);
-        if (!nodes) return null;
+        if (!nodes || region.recording) return null;
+        const buffer = getRegionBuffer(context, region);
+        if (!buffer) return null;
         const source = context.createBufferSource();
         const gain = context.createGain();
-        source.buffer = getLoopBuffer(context, region.loopId);
+        const imported = Boolean(region.assetId);
+        const rate = imported
+          ? region.rate || 1
+          : (project.bpm / 120) * (region.rate || 1);
+        source.buffer = buffer;
         source.loop = region.loop !== false;
-        source.playbackRate.value = (project.bpm / 120) * (region.rate || 1);
+        source.playbackRate.value = rate;
         gain.gain.value = region.gain ?? 1;
         source.connect(gain);
         gain.connect(nodes.input);
         const duration = (region.length * 60) / project.bpm;
-        const offset = (region.offset || 0) * 0.5 * (region.rate || 1);
+        const offset = imported
+          ? (((region.offset || 0) * 60) / project.bpm) * rate
+          : (region.offset || 0) * 0.5 * (region.rate || 1);
+        if (!source.loop && offset >= buffer.duration) return null;
         register(source, () => {
           source.disconnect();
           gain.disconnect();
         });
         source.start(time, offset);
-        source.stop(time + duration + 0.04);
+        const audibleDuration = source.loop
+          ? duration
+          : Math.min(duration, Math.max(0.03, buffer.duration / rate - offset));
+        source.stop(time + audibleDuration + 0.04);
         return source;
       }
       function prewarmProject(context, project) {
         for (const track of project.tracks)
           for (const region of track.regions) {
             if (region.type === "audio") {
-              getLoopBuffer(context, region.loopId);
+              if (!region.assetId && !region.recording)
+                getLoopBuffer(context, region.loopId);
               continue;
             }
             for (const note of region.notes) {
@@ -2650,6 +2945,11 @@
             this.context.currentTime,
             0.015,
           );
+          if (this.playing)
+            this.scheduleAutomation(
+              this.rawPosition(),
+              this.context.currentTime + 0.02,
+            );
         }
         rebuildGraph() {
           if (!this.context) return;
@@ -2710,6 +3010,24 @@
           oscillator.start(time);
           oscillator.stop(time + 0.06);
         }
+        playbackEndBeat() {
+          return state.loop.enabled ? state.loop.end : maxArrangementBeat();
+        }
+        scheduleAutomation(
+          startBeat,
+          startTime,
+          endBeat = this.playbackEndBeat(),
+        ) {
+          if (!this.context || !this.graph || endBeat <= startBeat) return;
+          scheduleAutomationSegment(
+            this.context,
+            this.graph,
+            state,
+            startBeat,
+            startTime,
+            endBeat,
+          );
+        }
         scheduleStep(beat, time) {
           const epsilon = 0.0002;
           for (const track of state.tracks) {
@@ -2735,20 +3053,17 @@
                   );
                 continue;
               }
-              for (const note of region.notes)
-                if (nearly(local, note.start, epsilon)) {
-                  const duration = Math.min(
-                    note.duration,
-                    region.length - note.start,
-                  );
+              const events = regionNoteEvents(state, track, region);
+              for (const event of events)
+                if (nearly(local, event.start, epsilon)) {
                   playNote(
                     this.context,
                     this.graph,
                     state,
                     track,
-                    note,
+                    event.note,
                     time,
-                    duration,
+                    Math.min(event.duration, region.length - event.start),
                     (source, cleanup) => this.register(source, cleanup),
                   );
                 }
@@ -2767,8 +3082,20 @@
           const step = 0.25;
           const secondsPerBeat = 60 / state.bpm;
           while (this.nextTime < this.context.currentTime + 0.14) {
-            if (state.loop.enabled && this.nextBeat >= state.loop.end - 0.0001)
+            let wrapped = false;
+            if (
+              state.loop.enabled &&
+              this.nextBeat >= state.loop.end - 0.0001
+            ) {
               this.nextBeat = state.loop.start;
+              wrapped = true;
+            }
+            if (wrapped)
+              this.scheduleAutomation(
+                this.nextBeat,
+                this.nextTime,
+                state.loop.end,
+              );
             this.segments.push({ time: this.nextTime, beat: this.nextBeat });
             this.scheduleStep(this.nextBeat, this.nextTime);
             this.nextBeat += step;
@@ -2824,6 +3151,7 @@
           this.nextTime =
             startTime + ((this.nextBeat - this.position) * 60) / state.bpm;
           this.segments = [{ time: startTime, beat: this.position }];
+          this.scheduleAutomation(this.position, startTime);
           this.timer = setInterval(() => this.scheduler(), 25);
           this.scheduler();
           if (state.recordArmed) this.startRecording(this.position);
@@ -2901,6 +3229,14 @@
           toast(`Recording into ${track.name}`);
         }
         toggleRecord() {
+          const armedAudio = state.tracks.find(
+            (item) => item.armed && item.type === "audio",
+          );
+          if (armedAudio) {
+            audioRecorder.toggle(armedAudio);
+            renderTrackHeaders();
+            return;
+          }
           state.recordArmed = !state.recordArmed;
           let track = state.tracks.find(
             (item) => item.armed && item.type !== "audio",
@@ -2920,17 +3256,19 @@
           renderTrackHeaders();
           updateTransportUI();
         }
-        liveNoteOn(code) {
+        liveNoteOn(code, pitchOverride = null) {
           if (this.live.has(code)) return;
           const track =
             state.tracks.find((item) => item.armed && item.type !== "audio") ||
             selectedTrack();
           if (!track || track.type === "audio") return;
-          let pitch = KEY_NOTES[code];
+          let pitch = pitchOverride ?? KEY_NOTES[code];
+          if (!pitchOverride && KEY_NOTES[code]) pitch += ui.octave * 12;
           if (track.type === "drum") {
             const index = Object.keys(KEY_NOTES).indexOf(code);
             pitch = DRUM_VOICES[index % DRUM_VOICES.length].pitch;
-          }
+          } else if (track.scaleLock?.enabled)
+            pitch = quantizePitchToTrack(pitch, track);
           if (!pitch) return;
           this.ensure()
             .then(() => {
@@ -2973,6 +3311,7 @@
                       track.type === "drum" ? region.length / 16 : 0.25,
                       ui.velocity,
                     );
+                    record.historyBefore = clone(state);
                     region.notes.push(note);
                     if (track.type === "drum") {
                       region.steps = null;
@@ -3011,6 +3350,10 @@
                 0.25,
                 region.length - note.start,
               );
+            if (record.historyBefore) {
+              commitHistory(record.historyBefore, "Record MIDI note");
+              record.historyBefore = null;
+            }
             markDirty();
             renderEditor();
           }
@@ -3234,8 +3577,8 @@
           track.regions.forEach((region) => {
             const x = beatToX(region.start) + 1;
             const w = Math.max(3, beatToX(region.length) - 2);
-            const ry = y + 7;
-            const rh = ROW_H - 14;
+            const ry = y + (ui.automationEnabled ? 4 : 7);
+            const rh = ui.automationEnabled ? ROW_H - 36 : ROW_H - 14;
             const selected = region.id === ui.selectedRegionId;
             context.save();
             roundedRect(context, x, ry, w, rh, 6);
@@ -3248,8 +3591,7 @@
             context.font = "600 10px Inter,sans-serif";
             context.fillText(
               region.type === "audio"
-                ? LOOPS.find((loop) => loop.id === region.loopId)?.name ||
-                    "One Shot"
+                ? regionDisplayName(region)
                 : track.type === "drum"
                   ? "Beat Pattern"
                   : "MIDI",
@@ -3257,19 +3599,23 @@
               ry + 16,
             );
             if (region.type === "audio") {
-              const peaks = engine.context
-                ? getLoopPeaks(engine.context, region.loopId)
-                : null;
+              const peaks = getRegionPeaks(region);
               const mid = ry + rh * 0.63;
               const amp = rh * 0.25;
               context.strokeStyle = track.color;
               context.lineWidth = 1;
               context.beginPath();
               for (let i = 0; i < Math.floor(w); i += 2) {
-                const peak = peaks
+                const peak = peaks?.length
                   ? peaks[Math.floor((i / w) * (peaks.length - 1))]
                   : Math.abs(
-                      Math.sin(i * 0.17 + (hashString(region.loopId) % 100)),
+                      Math.sin(
+                        i * 0.17 +
+                          (hashString(
+                            region.loopId || region.assetId || region.id,
+                          ) %
+                            100),
+                      ),
                     ) *
                       0.65 +
                     0.12;
@@ -3304,6 +3650,8 @@
               context.fillRect(x + w - 5, ry + 5, 2, rh - 10);
             }
           });
+          if (ui.automationEnabled)
+            drawAutomationLane(context, track, y, width);
         });
         const playheadX = beatToX(ui.currentBeat);
         context.strokeStyle = "#ff5d73";
@@ -3329,7 +3677,7 @@
                 track,
               ) => `<div class="track-header ${track.id === ui.selectedTrackId ? "selected" : ""}" data-track-id="${escapeHtml(track.id)}" style="--track-color:${track.color}">
  <div class="track-line"><input class="track-name" data-field="name" value="${escapeHtml(track.name)}" aria-label="Track name"><span class="track-type">${track.type === "drum" ? "DRUM" : track.type === "audio" ? "AUDIO" : escapeHtml(INSTRUMENTS[track.instrument]?.name || "SYNTH")}</span></div>
- <div class="track-line"><button class="mini-button ${track.mute ? "active" : ""}" data-action="mute" title="Mute">M</button><button class="mini-button ${track.solo ? "active" : ""}" data-action="solo" title="Solo">S</button><button class="mini-button ${track.armed ? "active" : ""}" data-action="arm" title="Arm for recording" ${track.type === "audio" ? "disabled" : ""}>●</button><button class="mini-button" data-action="add-region" title="Add region" ${track.type === "audio" ? "disabled" : ""}>＋</button><button class="mini-button delete-track" data-action="delete-track" title="Delete track">×</button></div>
+ <div class="track-line"><button class="mini-button ${track.mute ? "active" : ""}" data-action="mute" title="Mute">M</button><button class="mini-button ${track.solo ? "active" : ""}" data-action="solo" title="Solo">S</button><button class="mini-button ${track.armed ? "active" : ""}" data-action="arm" title="Arm recording / microphone">●</button><button class="mini-button" data-action="add-region" title="Add region" ${track.type === "audio" ? "disabled" : ""}>＋</button><button class="mini-button delete-track" data-action="delete-track" title="Delete track">×</button></div>
  <div class="track-line"><span class="fader-label">V</span><input data-field="volume" type="range" min="0" max="1.2" step="0.01" value="${track.volume}" aria-label="${escapeHtml(track.name)} volume"><span class="fader-label">P</span><input data-field="pan" type="range" min="-1" max="1" step="0.01" value="${track.pan}" aria-label="${escapeHtml(track.name)} pan"></div></div>`,
             )
             .join("");
@@ -3341,6 +3689,7 @@
         renderTrackHeaders();
         renderEditor();
         renderMixer();
+        renderInspector();
         updateSelectionLabel();
         markDirty();
       }
@@ -3359,12 +3708,13 @@
         const track = selectedTrack();
         const region = selectedRegion();
         $("selectionLabel").textContent = region
-          ? `${track?.name || ""} / ${region.type === "audio" ? LOOPS.find((loop) => loop.id === region.loopId)?.name || "One Shot" : "MIDI Region"} · ${region.start.toFixed(2)}–${(region.start + region.length).toFixed(2)} beats`
+          ? `${track?.name || ""} / ${region.type === "audio" ? regionDisplayName(region) : "MIDI Region"} · ${region.start.toFixed(2)}–${(region.start + region.length).toFixed(2)} beats`
           : track
             ? `${track.name} · no region selected`
             : "No track selected";
       }
       function addTrack(type) {
+        const before = clone(state);
         const track = defaultTrack(type, state.tracks.length);
         state.tracks.forEach((item) => (item.armed = false));
         track.armed = type !== "audio";
@@ -3373,6 +3723,7 @@
         ui.selectedRegionId = null;
         engine.syncGraph();
         renderAll();
+        commitHistory(before, "Add track");
         toast(`${track.name} added`);
       }
       function deleteTrack(trackId) {
@@ -3380,6 +3731,7 @@
           toast("A project needs at least one track.", "error");
           return;
         }
+        const before = clone(state);
         const wasPlaying = engine.playing;
         if (wasPlaying) engine.pause();
         state.tracks = state.tracks.filter((track) => track.id !== trackId);
@@ -3389,6 +3741,7 @@
         }
         engine.syncGraph();
         renderAll();
+        commitHistory(before, "Delete track");
         if (wasPlaying) engine.play();
       }
       function addRegion(track = selectedTrack(), startBeat = ui.currentBeat) {
@@ -3423,6 +3776,7 @@
         if (event.button !== 0) return;
         const point = timelinePoint(event);
         const beat = xToBeat(point.x);
+        if (handleAutomationPointerDown(event, point)) return;
         engine.ensure().catch((error) => toast(error.message, "error"));
         if (point.y < 14) {
           const startX = beatToX(state.loop.start);
@@ -3436,6 +3790,7 @@
             mode = "end";
           }
           ui.drag = {
+            historyBefore: clone(state),
             kind: "loop",
             mode,
             startX: point.x,
@@ -3471,6 +3826,7 @@
             engine.pause();
           }
           ui.drag = {
+            historyBefore: clone(state),
             kind: "region",
             mode,
             trackId: track.id,
@@ -3490,6 +3846,7 @@
                 engine.pause();
               }
               ui.drag = {
+                historyBefore: clone(state),
                 kind: "region",
                 mode: "move",
                 trackId: track.id,
@@ -3508,6 +3865,7 @@
       function moveTimelineDrag(event) {
         const drag = ui.drag;
         if (!drag) return;
+        if (moveAutomationDrag(event)) return;
         const point = timelinePoint(event);
         const delta = xToBeat(point.x) - xToBeat(drag.startX);
         if (drag.kind === "loop") {
@@ -3559,6 +3917,13 @@
         if (!ui.drag) return;
         const drag = ui.drag;
         ui.drag = null;
+        const label =
+          drag.kind === "automation"
+            ? "Edit automation"
+            : drag.kind === "loop"
+              ? "Edit cycle loop"
+              : "Move region";
+        commitHistory(drag.historyBefore, label);
         if (drag.kind === "region") {
           const track = state.tracks.find((item) => item.id === drag.trackId);
           const region = track?.regions.find(
@@ -3585,6 +3950,7 @@
           toast("Select a region to split.", "error");
           return;
         }
+        const before = clone(state);
         const split = snapValue(ui.currentBeat);
         const local = split - region.start;
         if (local <= 0.01 || local >= region.length - 0.01) {
@@ -3633,12 +3999,14 @@
         track.regions.push(right);
         ui.selectedRegionId = right.id;
         renderAll();
+        commitHistory(before, "Split region");
         toast("Region split");
       }
       function deleteSelection() {
         const track = selectedTrack();
         const region = selectedRegion();
         if (!track || !region) return;
+        const before = clone(state);
         if (ui.selectedNoteId && ui.bottomView === "editor") {
           const index = region.notes.findIndex(
             (note) => note.id === ui.selectedNoteId,
@@ -3651,6 +4019,7 @@
               ensureSteps(region);
             }
             renderEditor();
+            commitHistory(before, "Delete note");
             markDirty();
             return;
           }
@@ -3660,12 +4029,17 @@
         ui.selectedRegionId = null;
         ui.selectedNoteId = null;
         renderAll();
+        commitHistory(before, "Delete region");
       }
       function updateTransportUI() {
         $("playBtn").classList.toggle("active", engine.playing);
-        $("recordBtn").classList.toggle("active", state.recordArmed);
+        $("recordBtn").classList.toggle(
+          "active",
+          state.recordArmed || audioRecorder.recording,
+        );
         $("loopBtn").classList.toggle("active", state.loop.enabled);
         $("metroBtn").classList.toggle("active", state.metronome);
+        $("automationBtn")?.classList.toggle("active", ui.automationEnabled);
         $("libraryBtn").classList.toggle(
           "active",
           !$("library").classList.contains("collapsed"),
@@ -3692,8 +4066,10 @@
           );
         $("editorView").hidden = ui.bottomView !== "editor";
         $("mixerView").hidden = ui.bottomView !== "mixer";
+        $("inspectorView").hidden = ui.bottomView !== "inspector";
         if (ui.bottomView === "editor") renderEditor();
-        else renderMixer();
+        else if (ui.bottomView === "mixer") renderMixer();
+        else renderInspector();
       }
       function instrumentOptions(track) {
         return Object.entries(INSTRUMENTS)
@@ -3724,7 +4100,7 @@
         empty.hidden = true;
         updateSelectionLabel();
         if (region.type === "audio") {
-          toolbar.innerHTML = `<span class="tool-label">Audio Region</span><strong>${escapeHtml(LOOPS.find((loop) => loop.id === region.loopId)?.name || region.loopId)}</strong><label class="field">Gain<input data-editor="regionGain" type="range" min="0" max="2" step="0.01" value="${region.gain}"></label><label class="field">Offset (beats)<input data-editor="regionOffset" type="number" min="0" step="0.25" value="${region.offset || 0}"></label><label class="field">Repeat<input data-editor="regionLoop" type="checkbox" ${region.loop ? "checked" : ""}></label>`;
+          toolbar.innerHTML = `<span class="tool-label">Audio Region</span><strong>${escapeHtml(regionDisplayName(region))}</strong><label class="field">Gain<input data-editor="regionGain" type="range" min="0" max="2" step="0.01" value="${region.gain}"></label><label class="field">Offset (beats)<input data-editor="regionOffset" type="number" min="0" step="0.25" value="${region.offset || 0}"></label><label class="field">Repeat<input data-editor="regionLoop" type="checkbox" ${region.loop ? "checked" : ""}></label>`;
           pianoWrap.hidden = true;
           stepView.hidden = true;
           empty.hidden = false;
@@ -3789,6 +4165,7 @@
           .join(
             "",
           )}</select></label><label class="field">Velocity<input data-editor="velocity" type="range" min="0.05" max="1" step="0.01" value="${ui.velocity}"></label>`;
+        toolbar.insertAdjacentHTML("beforeend", scaleLockControls(track));
         pianoWrap.hidden = false;
         stepView.hidden = true;
         resizePiano();
@@ -3822,19 +4199,10 @@
         return clamp(84 - Math.floor((y - 30) / 12), 36, 84);
       }
       function snapPitch(pitch) {
-        const scale = SCALES[ui.scale] || SCALES.chromatic;
-        if (ui.scale === "chromatic") return pitch;
-        let best = pitch;
-        let distance = Infinity;
-        for (let candidate = 36; candidate <= 84; candidate++) {
-          if (!scale.includes(((candidate % 12) + 12) % 12)) continue;
-          const d = Math.abs(candidate - pitch);
-          if (d < distance) {
-            distance = d;
-            best = candidate;
-          }
-        }
-        return best;
+        const track = selectedTrack();
+        if (ui.scale === "chromatic" && !track?.scaleLock?.enabled)
+          return pitch;
+        return clamp(quantizePitchToTrack(pitch, track), 36, 84);
       }
       function drawPiano() {
         const region = selectedRegion();
@@ -3870,17 +4238,25 @@
         for (let pitch = 36; pitch <= 84; pitch++) {
           const y = pitchToY(pitch);
           const black = [1, 3, 6, 8, 10].includes(pitch % 12);
-          context.fillStyle = black
-            ? "#1b2029"
-            : pitch % 12 === 0
-              ? "#253141"
-              : "#222832";
+          context.fillStyle = track.scaleLock?.enabled
+            ? isPitchInScale(pitch, track)
+              ? "#1d3438"
+              : "#15181f"
+            : black
+              ? "#1b2029"
+              : pitch % 12 === 0
+                ? "#253141"
+                : "#222832";
           context.fillRect(keyWidth, y, width - keyWidth, 12);
           context.fillStyle = black ? "#11151c" : "#d7dce3";
           context.fillRect(0, y, keyWidth, 11);
           if (black) {
             context.fillStyle = "#080a0e";
             context.fillRect(0, y, 36, 11);
+          }
+          if (track.scaleLock?.enabled && isPitchInScale(pitch, track)) {
+            context.fillStyle = "#55e6ff";
+            context.fillRect(0, y, 3, 11);
           }
           context.fillStyle = black ? "#aab2c0" : "#303643";
           context.font = "8px ui-monospace,monospace";
@@ -3916,7 +4292,10 @@
           const y = pitchToY(note.pitch) + 1;
           const w = Math.max(3, note.duration * ppBeat - 1);
           const selected = note.id === ui.selectedNoteId;
-          context.fillStyle = track.color;
+          context.fillStyle =
+            track.scaleLock?.enabled && !isPitchInScale(note.pitch, track)
+              ? "#ff6b7a"
+              : track.color;
           context.globalAlpha = 0.35 + note.velocity * 0.65;
           roundedRect(context, x, y, w, 10, 3);
           context.fill();
@@ -4004,8 +4383,10 @@
         const hit = pianoNoteAt(point);
         if (event.button === 2) {
           if (hit) {
+            const before = clone(state);
             region.notes = region.notes.filter((note) => note.id !== hit.id);
             ui.selectedNoteId = null;
+            commitHistory(before, "Delete note");
             markDirty();
             drawPiano();
           }
@@ -4019,6 +4400,7 @@
           const edgeX = 58 + (hit.start + hit.duration) * 72;
           const mode = Math.abs(point.x - edgeX) < 7 ? "resize" : "move";
           ui.drag = {
+            historyBefore: clone(state),
             kind: "note",
             mode,
             noteId: hit.id,
@@ -4046,6 +4428,7 @@
           region.notes.push(note);
           ui.selectedNoteId = note.id;
           ui.drag = {
+            historyBefore: clone(state),
             kind: "note",
             mode: "draw",
             noteId: note.id,
@@ -4093,7 +4476,9 @@
       }
       function pianoPointerUp() {
         if (ui.drag?.kind === "note") {
+          const drag = ui.drag;
           ui.drag = null;
+          commitHistory(drag.historyBefore, "Edit note");
           renderEditor();
           markDirty();
         }
@@ -4132,10 +4517,10 @@
        `<label class="field">${label}<input data-eq="${key}" type="range" min="-24" max="24" step="0.5" value="${track.eq[key]}"></label>`,
    )
    .join("")}</details>
- <details><summary style="cursor:pointer;color:var(--muted)">Delay / Reverb</summary><label class="field">Delay Time<input data-delay="time" type="range" min="0.02" max="1.5" step="0.01" value="${track.delay.time}"></label><label class="field">Feedback<input data-delay="feedback" type="range" min="0" max="0.85" step="0.01" value="${track.delay.feedback}"></label><label class="field">Delay Wet<input data-delay="wet" type="range" min="0" max="1" step="0.01" value="${track.delay.wet}"></label><label class="field">Reverb Wet<input data-reverb="wet" type="range" min="0" max="1" step="0.01" value="${track.reverb.wet}"></label><label class="field">Reverb Decay<input data-reverb="decay" type="range" min="0.2" max="5" step="0.1" value="${track.reverb.decay}"></label></details></section>`,
+ <details><summary style="cursor:pointer;color:var(--muted)">Delay / Reverb</summary><label class="field">Delay Time<input data-delay="time" type="range" min="0.02" max="1.5" step="0.01" value="${track.delay.time}"></label><label class="field">Feedback<input data-delay="feedback" type="range" min="0" max="0.85" step="0.01" value="${track.delay.feedback}"></label><label class="field">Delay Wet<input data-delay="wet" type="range" min="0" max="1" step="0.01" value="${track.delay.wet}"></label><label class="field">Reverb Wet<input data-reverb="wet" type="range" min="0" max="1" step="0.01" value="${track.reverb.wet}"></label><label class="field">Reverb Decay<input data-reverb="decay" type="range" min="0.2" max="5" step="0.1" value="${track.reverb.decay}"></label></details>${renderChannelProControls(track)}</section>`,
             )
             .join("") +
-          `<section style="min-width:170px;background:#1a1e27;border:1px solid #465066;border-top:3px solid var(--cyan);border-radius:7px;padding:10px;display:flex;flex-direction:column;gap:10px"><strong>MASTER OUT</strong><div class="meter" style="height:100px;transform:rotate(180deg)"><div class="meter-fill" data-meter="master" style="transform-origin:center bottom;transform:scaleY(0)"></div></div><label class="field">Master Volume<input data-master-volume type="range" min="0" max="1.2" step="0.01" value="${state.masterVolume}"></label><span style="color:var(--muted);font-size:10px">Stereo · 32-bit float engine<br>WAV export · 16-bit PCM</span></section>`;
+          `<section style="min-width:240px;background:#1a1e27;border:1px solid #465066;border-top:3px solid var(--cyan);border-radius:7px;padding:10px;display:flex;flex-direction:column;gap:10px"><strong>MASTER OUT · FFT</strong><canvas id="spectrumCanvas" class="spectrum-canvas" aria-label="Master spectrum analyzer"></canvas><div class="meter" style="height:100px;transform:rotate(180deg)"><div class="meter-fill" data-meter="master" style="transform-origin:center bottom;transform:scaleY(0)"></div></div><label class="field">Master Volume<input data-master-volume type="range" min="0" max="1.2" step="0.01" value="${state.masterVolume}"></label><span style="color:var(--muted);font-size:10px">Stereo · 32-bit float engine<br>WAV export · 16-bit PCM</span></section>`;
       }
       function renderLibrary() {
         const categories = [...new Set(LOOPS.map((loop) => loop.category))];
@@ -4167,6 +4552,7 @@
               `<div class="library-item" data-instrument-preset="${id}" style="--item-color:${TRACK_COLORS[index % TRACK_COLORS.length]};cursor:pointer"><span class="library-swatch"></span><span class="library-item-text"><span class="library-item-name">${definition.name}</span><span class="library-item-meta">${definition.kind === "synth" ? "Polyphonic ADSR synth" : "Multi-sample · 3 velocities"}</span></span><button class="preview-button" data-instrument-preview="${id}">▶</button></div>`,
           )
           .join("")}</details>`;
+        html += renderUserAudioLibrary();
         $("libraryList").innerHTML = html;
       }
       function renderAll() {
@@ -4193,7 +4579,8 @@
       }
       function openModal(type) {
         const modal = $("modal");
-        if (type === "shortcuts")
+        if (type === "typing") modal.innerHTML = typingModalHtml();
+        else if (type === "shortcuts")
           modal.innerHTML = `<button class="icon-button modal-close" data-close-modal>×</button><h2>Keyboard Shortcuts</h2><div class="shortcut-grid">${[
             ["Space", "Play / Stop"],
             ["R", "Arm recording"],
@@ -4203,6 +4590,11 @@
             ["X", "Split at playhead"],
             ["A W S E D F T G Y H U J K", "Live chromatic keys"],
             ["1 – 6", "Trigger drum voices"],
+            ["Shift+A", "Automation lane"],
+            ["Ctrl/Cmd+K", "Musical typing"],
+            ["Z / C", "Octave down / up"],
+            ["Ctrl/Cmd+Z", "Undo"],
+            ["Ctrl/Cmd+Shift+Z", "Redo"],
             ["?", "This help"],
           ]
             .map(
@@ -4214,9 +4606,12 @@
             )}</div><h3>Mouse</h3><p>Drag regions to move them and their edges to resize. Drag empty instrument lanes to create a region. In the piano roll, drag empty space to draw, drag notes to move, and use the right edge to resize. Right-click notes or regions to delete.</p>`;
         else
           modal.innerHTML = `<button class="icon-button modal-close" data-close-modal>×</button><h2>Muzuka · ムザカ</h2><p>A zero-dependency, single-file browser digital audio workstation built with the native Web Audio API.</p><h3>MIT License</h3><p>Copyright © 2026 Muzuka contributors</p><p>Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the “Software”), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:</p><p>The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.</p><p>THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</p><h3>Audio & Privacy</h3><p>All instruments, impulse responses, and loops are synthesized locally. Muzuka makes no network requests and stores no personal data. Project JSON and WAV files are created directly in your browser.</p>`;
+        ui.modalType = type;
         $("modalBackdrop").hidden = false;
       }
       function closeModal() {
+        for (const code of [...engine.live.keys()]) engine.liveNoteOff(code);
+        ui.modalType = null;
         $("modalBackdrop").hidden = true;
       }
       function downloadBlob(blob, filename) {
@@ -4236,25 +4631,33 @@
             .replace(/^-|-$/g, "") || "muzuka"
         );
       }
-      function exportProject() {
-        downloadBlob(
-          new Blob([JSON.stringify(state, null, 2)], {
-            type: "application/json",
-          }),
-          `${safeFilename()}.muzuka.json`,
-        );
-        toast("Project JSON exported");
+      async function exportProject() {
+        try {
+          const project = await serializeProject();
+          downloadBlob(
+            new Blob([JSON.stringify(project, null, 2)], {
+              type: "application/json",
+            }),
+            `${safeFilename()}.muzuka.json`,
+          );
+          toast("Project JSON exported");
+        } catch (error) {
+          toast(`Project export failed: ${error.message}`, "error");
+        }
       }
       async function importProject(file) {
         try {
           const data = JSON.parse(await file.text());
-          const project = normalizeProject(data);
           engine.stop();
+          await decodeProjectAssets(data);
+          const project = normalizeProject(data);
           state = project;
           ui.selectedTrackId = state.tracks[0].id;
           ui.selectedRegionId = state.tracks[0].regions[0]?.id || null;
           ui.selectedNoteId = null;
           engine.rebuildGraph();
+          resetHistory();
+          renderLibrary();
           renderAll();
           toast(`Loaded ${state.name}`);
         } catch (error) {
@@ -4275,6 +4678,7 @@
         ui.selectedTrackId = state.tracks[0].id;
         ui.selectedRegionId = null;
         engine.rebuildGraph();
+        resetHistory();
         renderAll();
         toast("New project created");
       }
@@ -4332,6 +4736,7 @@
         );
         const graph = createGraph(offline, state);
         const secondsPerBeat = 60 / state.bpm;
+        scheduleAutomationSegment(offline, graph, state, 0, 0, end);
         for (const track of state.tracks)
           for (const region of track.regions) {
             if (region.type === "audio")
@@ -4344,17 +4749,17 @@
                 region.start * secondsPerBeat,
               );
             else
-              for (const note of region.notes) {
-                const start = region.start + note.start;
+              for (const event of regionNoteEvents(state, track, region)) {
+                const start = region.start + event.start;
                 if (start >= end) continue;
                 playNote(
                   offline,
                   graph,
                   state,
                   track,
-                  note,
+                  event.note,
                   start * secondsPerBeat,
-                  Math.min(note.duration, region.length - note.start),
+                  Math.min(event.duration, region.length - event.start),
                 );
               }
           }
@@ -4427,6 +4832,8 @@
         ui.currentBeat = position;
         updateTimecode(position);
         updateMeters();
+        audioRecorder.update();
+        drawSpectrum();
         if (engine.playing || ui.dirty) {
           drawTimeline();
           if (ui.bottomView === "editor") {
@@ -4457,12 +4864,18 @@
             .catch((error) => toast(error.message, "error"));
         });
         $("loopBtn").addEventListener("click", () => {
-          state.loop.enabled = !state.loop.enabled;
+          performHistory(
+            "Toggle loop",
+            () => (state.loop.enabled = !state.loop.enabled),
+          );
           updateTransportUI();
           markDirty();
         });
         $("metroBtn").addEventListener("click", () => {
-          state.metronome = !state.metronome;
+          performHistory(
+            "Toggle metronome",
+            () => (state.metronome = !state.metronome),
+          );
           updateTransportUI();
         });
         $("bpmInput").addEventListener("change", (event) => {
@@ -4552,24 +4965,39 @@
             selectTrack(track.id);
             return;
           }
-          if (action === "mute") track.mute = !track.mute;
-          else if (action === "solo") track.solo = !track.solo;
-          else if (action === "arm") {
-            state.tracks.forEach((item) => (item.armed = false));
-            track.armed = true;
+          if (action === "add-region") {
             ui.selectedTrackId = track.id;
-          } else if (action === "add-region") {
-            ui.selectedTrackId = track.id;
-            addRegion(track);
+            performHistory("Add region", () => addRegion(track));
             return;
-          } else if (action === "delete-track") {
+          }
+          if (action === "delete-track") {
             deleteTrack(track.id);
             return;
           }
+          if (action === "arm" && audioRecorder.recording) {
+            toast(
+              "Stop the current microphone take before changing arms.",
+              "error",
+            );
+            return;
+          }
+          performHistory("Track change", () => {
+            if (action === "mute") track.mute = !track.mute;
+            else if (action === "solo") track.solo = !track.solo;
+            else if (action === "arm") {
+              state.tracks.forEach((item) => (item.armed = false));
+              track.armed = true;
+              state.recordArmed = false;
+              engine.recordingRegion = null;
+              ui.selectedTrackId = track.id;
+            }
+          });
           ui.selectedTrackId = track.id;
           engine.syncGraph();
           renderTrackHeaders();
           renderMixer();
+          renderInspector();
+          updateTransportUI();
           markDirty();
         });
         $("trackHeaders").addEventListener("input", (event) => {
@@ -4610,38 +5038,7 @@
           event.preventDefault();
           event.dataTransfer.dropEffect = "copy";
         });
-        timeline.addEventListener("drop", (event) => {
-          event.preventDefault();
-          const loopId =
-            event.dataTransfer.getData("application/x-muzuka-loop") ||
-            event.dataTransfer.getData("text/plain");
-          if (!loopId) return;
-          const point = timelinePoint(event);
-          let track = state.tracks[Math.floor((point.y - RULER_H) / ROW_H)];
-          if (!track || track.type !== "audio") {
-            track = defaultTrack("audio", state.tracks.length);
-            track.name = "Dropped Loops";
-            track.armed = false;
-            state.tracks.push(track);
-          }
-          const definition = LOOPS.find((loop) => loop.id === loopId);
-          const region = makeRegion(
-            "audio",
-            snapValue(xToBeat(point.x)),
-            definition?.beats || 1,
-          );
-          region.loopId = loopId;
-          track.regions.push(region);
-          ui.selectedTrackId = track.id;
-          ui.selectedRegionId = region.id;
-          engine.syncGraph();
-          renderAll();
-          engine.ensure().then(() => {
-            getLoopPeaks(engine.context, loopId);
-            markDirty();
-          });
-          toast(`${definition?.name || "One shot"} added to ${track.name}`);
-        });
+        timeline.addEventListener("drop", handleTimelineDrop);
         const piano = $("pianoCanvas");
         piano.addEventListener("pointerdown", pianoPointerDown);
         piano.addEventListener("pointermove", pianoPointerMove);
@@ -4684,6 +5081,12 @@
           } else if (field === "kit") track.kit = event.target.value;
           else if (field === "waveform") track.waveform = event.target.value;
           else if (field === "scale") ui.scale = event.target.value;
+          else if (field === "scaleLock")
+            track.scaleLock.enabled = event.target.checked;
+          else if (field === "scaleRoot")
+            track.scaleLock.root = Number(event.target.value);
+          else if (field === "scaleLockType")
+            track.scaleLock.scale = event.target.value;
           else if (field === "quantize")
             ui.quantize = Number(event.target.value);
           else if (field === "regionLoop") region.loop = event.target.checked;
@@ -4695,6 +5098,7 @@
           const action = event.target.dataset.editorAction;
           const region = selectedRegion();
           if (!action || !region) return;
+          const before = clone(state);
           if (action === "clear-steps") region.steps = emptySteps();
           else if (action === "basic-beat") {
             region.steps = emptySteps();
@@ -4706,6 +5110,7 @@
             for (let i = 0; i < 16; i += 2) region.steps.hihat[i] = 0.55;
           }
           syncStepsToNotes(region);
+          commitHistory(before, "Edit drum pattern");
           renderStepSequencer();
           markDirty();
         });
@@ -4714,6 +5119,7 @@
           if (!cell) return;
           const region = selectedRegion();
           if (!region) return;
+          const before = clone(state);
           ensureSteps(region);
           const values = region.steps[cell.dataset.stepVoice];
           const index = Number(cell.dataset.stepIndex);
@@ -4727,6 +5133,7 @@
                   ? 1
                   : 0;
           syncStepsToNotes(region);
+          commitHistory(before, "Edit drum step");
           renderStepSequencer();
           markDirty();
           engine.ensure().then(() => {
@@ -4753,9 +5160,11 @@
           event.preventDefault();
           const region = selectedRegion();
           if (!region) return;
+          const before = clone(state);
           region.steps[cell.dataset.stepVoice][Number(cell.dataset.stepIndex)] =
             0;
           syncStepsToNotes(region);
+          commitHistory(before, "Clear drum step");
           renderStepSequencer();
           markDirty();
         });
@@ -4783,6 +5192,12 @@
             track.delay[event.target.dataset.delay] = value;
           else if (event.target.dataset.reverb)
             track.reverb[event.target.dataset.reverb] = value;
+          else if (event.target.dataset.dynamics) {
+            const key = event.target.dataset.dynamics;
+            track.dynamics[key] =
+              event.target.type === "checkbox" ? event.target.checked : value;
+          } else if (event.target.dataset.saturation)
+            track.saturation[event.target.dataset.saturation] = value;
           engine.syncGraph();
         });
         $("mixerStrips").addEventListener("click", (event) => {
@@ -4793,7 +5208,9 @@
             (item) => item.id === strip.dataset.mixerTrack,
           );
           if (!track) return;
+          const before = clone(state);
           track[action] = !track[action];
+          commitHistory(before, "Mixer mute / solo");
           engine.syncGraph();
           renderMixer();
           renderTrackHeaders();
@@ -4810,11 +5227,18 @@
           event.dataTransfer.effectAllowed = "copy";
         });
         $("libraryList").addEventListener("click", (event) => {
+          const assetPreview = event.target.dataset.assetPreview;
           const preview = event.target.dataset.preview;
           const oneShot = event.target.dataset.oneShotPreview;
           const instrumentPreview = event.target.dataset.instrumentPreview;
           const preset = event.target.closest("[data-instrument-preset]")
             ?.dataset.instrumentPreset;
+          if (assetPreview) {
+            previewAudioAsset(assetPreview).catch((error) =>
+              toast(error.message, "error"),
+            );
+            return;
+          }
           if (preview)
             engine
               .previewLoop(preview)
@@ -4833,7 +5257,9 @@
               toast("Select a synth track first.", "error");
               return;
             }
+            const before = clone(state);
             track.instrument = preset;
+            commitHistory(before, "Change instrument");
             engine.syncGraph();
             renderAll();
             toast(`${INSTRUMENTS[preset].name} assigned to ${track.name}`);
@@ -4864,13 +5290,19 @@
             return;
           }
           if (event.key.toLowerCase() === "l") {
-            state.loop.enabled = !state.loop.enabled;
+            performHistory(
+              "Toggle loop",
+              () => (state.loop.enabled = !state.loop.enabled),
+            );
             updateTransportUI();
             markDirty();
             return;
           }
           if (event.key.toLowerCase() === "m") {
-            state.metronome = !state.metronome;
+            performHistory(
+              "Toggle metronome",
+              () => (state.metronome = !state.metronome),
+            );
             updateTransportUI();
             return;
           }
@@ -4925,26 +5357,1321 @@
           if (document.hidden && engine.playing) engine.pause();
         });
       }
+      const history = { past: [], future: [], limit: 80, suspend: false };
+      const audioAssets = new Map();
+      const SCALE_PRESETS = {
+        chromatic: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+        major: [0, 2, 4, 5, 7, 9, 11],
+        minor: [0, 2, 3, 5, 7, 8, 10],
+        dorian: [0, 2, 3, 5, 7, 9, 10],
+        pentatonic: [0, 2, 4, 7, 9],
+      };
+      const SCALE_ROOTS = [
+        "C",
+        "C♯",
+        "D",
+        "E♭",
+        "E",
+        "F",
+        "F♯",
+        "G",
+        "A♭",
+        "A",
+        "B♭",
+        "B",
+      ];
+      function updateHistoryUI() {
+        const undoButton = $("undoBtn");
+        const redoButton = $("redoBtn");
+        if (undoButton) {
+          undoButton.disabled = !history.past.length;
+          undoButton.title = history.past.length
+            ? `Undo ${history.past.at(-1).label} (Ctrl/Cmd+Z)`
+            : "Nothing to undo";
+        }
+        if (redoButton) {
+          redoButton.disabled = !history.future.length;
+          redoButton.title = history.future.length
+            ? `Redo ${history.future.at(-1).label} (Ctrl/Cmd+Shift+Z)`
+            : "Nothing to redo";
+        }
+      }
+      function commitHistory(before, label) {
+        if (history.suspend || !before) return;
+        if (JSON.stringify(before) === JSON.stringify(state)) return;
+        history.past.push({ state: before, label });
+        if (history.past.length > history.limit) history.past.shift();
+        history.future = [];
+        updateHistoryUI();
+      }
+      function performHistory(label, operation) {
+        const before = clone(state);
+        const result = operation();
+        commitHistory(before, label);
+        return result;
+      }
+      function beginContinuousEdit(label) {
+        if (!ui.continuousSnapshot)
+          ui.continuousSnapshot = { state: clone(state), label };
+      }
+      function endContinuousEdit() {
+        const edit = ui.continuousSnapshot;
+        ui.continuousSnapshot = null;
+        if (edit) commitHistory(edit.state, edit.label);
+      }
+      function restoreHistory(entry, direction) {
+        if (!entry || audioRecorder.recording) return;
+        engine.stop();
+        history.suspend = true;
+        state = clone(entry.state);
+        state.recordArmed = false;
+        if (!state.tracks.some((track) => track.id === ui.selectedTrackId))
+          ui.selectedTrackId = state.tracks[0]?.id || null;
+        if (!selectedRegion()) ui.selectedRegionId = null;
+        ui.selectedNoteId = null;
+        engine.rebuildGraph();
+        renderAll();
+        history.suspend = false;
+        updateHistoryUI();
+        toast(`${direction} ${entry.label}`);
+      }
+      function undoHistory() {
+        if (audioRecorder.recording) {
+          toast("Stop microphone recording before undoing.", "error");
+          return;
+        }
+        const entry = history.past.pop();
+        if (!entry) return;
+        history.future.push({ state: clone(state), label: entry.label });
+        restoreHistory(entry, "Undo");
+      }
+      function redoHistory() {
+        if (audioRecorder.recording) {
+          toast("Stop microphone recording before redoing.", "error");
+          return;
+        }
+        const entry = history.future.pop();
+        if (!entry) return;
+        history.past.push({ state: clone(state), label: entry.label });
+        restoreHistory(entry, "Redo");
+      }
+      function resetHistory() {
+        history.past = [];
+        history.future = [];
+        ui.continuousSnapshot = null;
+        updateHistoryUI();
+      }
+      function normalizeAutomation(raw) {
+        const automation = { volume: [], pan: [], filter: [] };
+        for (const parameter of Object.keys(automation)) {
+          const points = Array.isArray(raw?.[parameter]) ? raw[parameter] : [];
+          automation[parameter] = points
+            .slice(0, 512)
+            .map((point) => ({
+              id: String(point.id || uid("automation")),
+              beat: Math.max(0, Number(point.beat) || 0),
+              value: Number(point.value) || 0,
+            }))
+            .filter((point) => Number.isFinite(point.value))
+            .sort((a, b) => a.beat - b.beat);
+          const minimum =
+            parameter === "pan" ? -1 : parameter === "filter" ? 80 : 0;
+          const maximum =
+            parameter === "pan" ? 1 : parameter === "filter" ? 20000 : 1.2;
+          automation[parameter].forEach(
+            (point) => (point.value = clamp(point.value, minimum, maximum)),
+          );
+        }
+        return automation;
+      }
+      function normalizeStage2Track(rawTrack, track) {
+        track.automation = normalizeAutomation(rawTrack.automation);
+        track.arpeggiator = {
+          enabled: Boolean(rawTrack.arpeggiator?.enabled),
+          mode: ["up", "down", "updown", "random"].includes(
+            rawTrack.arpeggiator?.mode,
+          )
+            ? rawTrack.arpeggiator.mode
+            : "up",
+          rate: Number(rawTrack.arpeggiator?.rate) === 0.25 ? 0.25 : 0.5,
+        };
+        track.scaleLock = {
+          enabled: Boolean(rawTrack.scaleLock?.enabled),
+          root: clamp(Math.round(Number(rawTrack.scaleLock?.root) || 0), 0, 11),
+          scale: SCALE_PRESETS[rawTrack.scaleLock?.scale]
+            ? rawTrack.scaleLock.scale
+            : "major",
+        };
+        track.dynamics = {
+          enabled: rawTrack.dynamics?.enabled !== false,
+          threshold: clamp(Number(rawTrack.dynamics?.threshold ?? -24), -60, 0),
+          knee: clamp(Number(rawTrack.dynamics?.knee ?? 12), 0, 40),
+          ratio: clamp(Number(rawTrack.dynamics?.ratio ?? 4), 1, 20),
+          attack: clamp(Number(rawTrack.dynamics?.attack ?? 0.01), 0.001, 1),
+          release: clamp(Number(rawTrack.dynamics?.release ?? 0.2), 0.01, 2),
+        };
+        track.saturation = {
+          drive: clamp(Number(rawTrack.saturation?.drive) || 0, 0, 1),
+          wet: clamp(Number(rawTrack.saturation?.wet) || 0, 0, 1),
+        };
+      }
+      function automationValueAt(points, beat, fallback) {
+        if (!points.length) return fallback;
+        if (beat <= points[0].beat) return points[0].value;
+        for (let index = 1; index < points.length; index++) {
+          const right = points[index];
+          const left = points[index - 1];
+          if (beat <= right.beat) {
+            const amount =
+              right.beat === left.beat
+                ? 1
+                : (beat - left.beat) / (right.beat - left.beat);
+            return (
+              left.value + (right.value - left.value) * clamp(amount, 0, 1)
+            );
+          }
+        }
+        return points.at(-1).value;
+      }
+      function scheduleAutomationSegment(
+        context,
+        graph,
+        project,
+        startBeat,
+        startTime,
+        endBeat,
+      ) {
+        const secondsPerBeat = 60 / project.bpm;
+        const solo = anySolo(project);
+        for (const track of project.tracks) {
+          const nodes = graph.tracks.get(track.id);
+          if (!nodes) continue;
+          const configurations = [
+            {
+              points: track.automation?.volume || [],
+              param: nodes.output.gain,
+              fallback: effectiveVolume(project, track),
+              gate: track.mute || (solo && !track.solo) ? 0 : 1,
+            },
+            {
+              points: track.automation?.pan || [],
+              param: nodes.panner.pan,
+              fallback: track.pan,
+              gate: 1,
+            },
+            {
+              points: track.automation?.filter || [],
+              param: nodes.filter.frequency,
+              fallback: track.filter.frequency,
+              gate: 1,
+            },
+          ];
+          for (const configuration of configurations) {
+            const { points, param, fallback, gate } = configuration;
+            if (!param || !points.length) continue;
+            const value = (beat) =>
+              automationValueAt(points, beat, fallback) * gate;
+            param.cancelScheduledValues(startTime);
+            param.setValueAtTime(value(startBeat), startTime);
+            for (const point of points) {
+              if (point.beat > startBeat && point.beat < endBeat)
+                param.linearRampToValueAtTime(
+                  point.value * gate,
+                  startTime + (point.beat - startBeat) * secondsPerBeat,
+                );
+            }
+            param.linearRampToValueAtTime(
+              value(endBeat),
+              startTime + Math.max(0, endBeat - startBeat) * secondsPerBeat,
+            );
+          }
+        }
+      }
+      function scaleConfiguration(track) {
+        if (track?.scaleLock?.enabled)
+          return {
+            root: track.scaleLock.root,
+            intervals:
+              SCALE_PRESETS[track.scaleLock.scale] || SCALE_PRESETS.major,
+          };
+        return {
+          root: 0,
+          intervals: SCALE_PRESETS[ui.scale] || SCALE_PRESETS.chromatic,
+        };
+      }
+      function isPitchInScale(pitch, track = selectedTrack()) {
+        const configuration = scaleConfiguration(track);
+        return configuration.intervals.includes(
+          (((pitch - configuration.root) % 12) + 12) % 12,
+        );
+      }
+      function quantizePitchToTrack(pitch, track = selectedTrack()) {
+        const configuration = scaleConfiguration(track);
+        if (configuration.intervals.length === 12)
+          return clamp(Math.round(pitch), 0, 127);
+        let best = pitch;
+        let distance = Infinity;
+        for (let candidate = 0; candidate <= 127; candidate++) {
+          if (
+            !configuration.intervals.includes(
+              (((candidate - configuration.root) % 12) + 12) % 12,
+            )
+          )
+            continue;
+          const candidateDistance = Math.abs(candidate - pitch);
+          if (candidateDistance < distance) {
+            distance = candidateDistance;
+            best = candidate;
+          }
+        }
+        return best;
+      }
+      function regionNoteEvents(project, track, region) {
+        const arpeggiator = track.arpeggiator;
+        if (
+          !arpeggiator?.enabled ||
+          track.type === "drum" ||
+          !region.notes.length
+        ) {
+          return region.notes.map((note) => ({
+            note: {
+              ...note,
+              pitch: track.scaleLock?.enabled
+                ? quantizePitchToTrack(note.pitch, track)
+                : note.pitch,
+            },
+            start: note.start,
+            duration: note.duration,
+          }));
+        }
+        const events = [];
+        const rate = arpeggiator.rate === 0.25 ? 0.25 : 0.5;
+        let step = 0;
+        for (
+          let start = 0;
+          start < region.length - 0.0001;
+          start += rate, step++
+        ) {
+          const active = region.notes
+            .filter(
+              (note) =>
+                note.start <= start + 0.0001 &&
+                note.start + note.duration > start + 0.0001,
+            )
+            .sort((a, b) => a.pitch - b.pitch);
+          if (!active.length) continue;
+          let index = step % active.length;
+          if (arpeggiator.mode === "down") index = active.length - 1 - index;
+          else if (arpeggiator.mode === "updown" && active.length > 2) {
+            const pattern = [...active, ...active.slice(1, -1).reverse()];
+            index = step % pattern.length;
+            const selected = pattern[index];
+            events.push({
+              note: {
+                ...selected,
+                pitch: quantizePitchToTrack(selected.pitch, track),
+              },
+              start,
+              duration: Math.min(rate * 0.9, region.length - start),
+            });
+            continue;
+          } else if (arpeggiator.mode === "random")
+            index = Math.floor(
+              randomGenerator(hashString(`${region.id}:${step}`))() *
+                active.length,
+            );
+          const selected = active[clamp(index, 0, active.length - 1)];
+          events.push({
+            note: {
+              ...selected,
+              pitch: quantizePitchToTrack(selected.pitch, track),
+            },
+            start,
+            duration: Math.min(rate * 0.9, region.length - start),
+          });
+        }
+        return events;
+      }
+      function computeAudioPeaks(buffer, count = 180) {
+        const data = buffer.getChannelData(0);
+        const peaks = [];
+        const block = Math.max(1, Math.floor(data.length / count));
+        for (let index = 0; index < count; index++) {
+          let peak = 0;
+          const start = index * block;
+          for (
+            let offset = 0;
+            offset < block && start + offset < data.length;
+            offset += 4
+          )
+            peak = Math.max(peak, Math.abs(data[start + offset]));
+          peaks.push(peak);
+        }
+        return peaks;
+      }
+      function registerAudioAsset(id, name, buffer, source = null, mime = "") {
+        const asset = {
+          id,
+          name,
+          buffer,
+          source,
+          mime,
+          peaks: computeAudioPeaks(buffer),
+          duration: buffer.duration,
+        };
+        audioAssets.set(id, asset);
+        return asset;
+      }
+      async function decodeAudioFile(file) {
+        await engine.ensure();
+        const bytes = await file.arrayBuffer();
+        const buffer = await engine.context.decodeAudioData(bytes);
+        return registerAudioAsset(
+          uid("asset"),
+          file.name.replace(/\.[^.]+$/, ""),
+          buffer,
+          file,
+          file.type,
+        );
+      }
+      function getRegionBuffer(context, region) {
+        if (region.assetId)
+          return audioAssets.get(region.assetId)?.buffer || null;
+        return getLoopBuffer(context, region.loopId);
+      }
+      function getRegionPeaks(region) {
+        if (region.recording && audioRecorder.regionId === region.id)
+          return audioRecorder.peaks;
+        if (region.assetId)
+          return audioAssets.get(region.assetId)?.peaks || null;
+        return engine.context
+          ? getLoopPeaks(engine.context, region.loopId)
+          : null;
+      }
+      function regionDisplayName(region) {
+        if (region.name) return region.name;
+        if (region.assetId)
+          return audioAssets.get(region.assetId)?.name || "Imported Audio";
+        return (
+          LOOPS.find((loop) => loop.id === region.loopId)?.name || "One Shot"
+        );
+      }
+      function createAssetRegion(asset, start) {
+        const region = makeRegion(
+          "audio",
+          snapValue(start),
+          Math.max(0.25, (asset.duration * state.bpm) / 60),
+        );
+        region.assetId = asset.id;
+        region.name = asset.name;
+        region.sourceDuration = asset.duration;
+        region.loop = false;
+        region.rate = 1;
+        return region;
+      }
+      async function handleAudioFiles(files, point = null) {
+        const audioFiles = [...files].filter(
+          (file) =>
+            /\.(wav|mp3|ogg)$/i.test(file.name) || /^audio\//.test(file.type),
+        );
+        if (!audioFiles.length) {
+          toast("Drop WAV, MP3, or OGG audio files.", "error");
+          return;
+        }
+        const before = clone(state);
+        try {
+          const assets = [];
+          for (const file of audioFiles)
+            assets.push(await decodeAudioFile(file));
+          let track = point
+            ? state.tracks[Math.floor((point.y - RULER_H) / ROW_H)]
+            : selectedTrack();
+          if (!track || track.type !== "audio") {
+            track = defaultTrack("audio", state.tracks.length);
+            track.name = "Imported Audio";
+            track.armed = false;
+            state.tracks.push(track);
+          }
+          let start = point ? xToBeat(point.x) : ui.currentBeat;
+          for (const asset of assets) {
+            const region = createAssetRegion(asset, start);
+            track.regions.push(region);
+            start += region.length;
+            ui.selectedTrackId = track.id;
+            ui.selectedRegionId = region.id;
+          }
+          commitHistory(before, "Import audio");
+          engine.syncGraph();
+          renderLibrary();
+          renderAll();
+          toast(
+            `Imported ${assets.length} audio file${assets.length === 1 ? "" : "s"}`,
+          );
+        } catch (error) {
+          toast(`Audio import failed: ${error.message}`, "error");
+        }
+      }
+      async function importFilesToLibrary(files) {
+        try {
+          let count = 0;
+          for (const file of [...files]) {
+            if (
+              !/\.(wav|mp3|ogg)$/i.test(file.name) &&
+              !/^audio\//.test(file.type)
+            )
+              continue;
+            await decodeAudioFile(file);
+            count++;
+          }
+          renderLibrary();
+          toast(
+            count
+              ? `Added ${count} file${count === 1 ? "" : "s"} to Your Audio`
+              : "No supported audio files found",
+            count ? "info" : "error",
+          );
+        } catch (error) {
+          toast(`Audio import failed: ${error.message}`, "error");
+        }
+      }
+      function renderUserAudioLibrary() {
+        const assets = [...audioAssets.values()];
+        return `<details class="library-category" open><summary>Your Audio · ${assets.length}</summary><div class="library-drop-hint">Drop WAV / MP3 / OGG here</div>${assets.map((asset) => `<div class="library-item" draggable="true" data-asset-id="${escapeHtml(asset.id)}" style="--item-color:var(--amber)"><span class="library-swatch"></span><span class="library-item-text"><span class="library-item-name">${escapeHtml(asset.name)}</span><span class="library-item-meta">${asset.duration.toFixed(2)} sec · local asset</span></span><button class="preview-button" data-asset-preview="${escapeHtml(asset.id)}">▶</button></div>`).join("")}</details>`;
+      }
+      async function previewAudioAsset(assetId) {
+        const asset = audioAssets.get(assetId);
+        if (!asset) return;
+        await engine.ensure();
+        if (engine.preview) {
+          try {
+            engine.preview.stop();
+          } catch {}
+        }
+        const source = engine.context.createBufferSource();
+        const gain = engine.context.createGain();
+        source.buffer = asset.buffer;
+        gain.gain.value = 0.75;
+        source.connect(gain);
+        gain.connect(engine.graph.masterInput);
+        engine.preview = source;
+        source.addEventListener(
+          "ended",
+          () => {
+            source.disconnect();
+            gain.disconnect();
+            if (engine.preview === source) engine.preview = null;
+          },
+          { once: true },
+        );
+        source.start();
+      }
+      async function blobToBase64(blob) {
+        const bytes = new Uint8Array(await blob.arrayBuffer());
+        let binary = "";
+        for (let index = 0; index < bytes.length; index += 32768)
+          binary += String.fromCharCode(
+            ...bytes.subarray(index, index + 32768),
+          );
+        return btoa(binary);
+      }
+      function base64ToBlob(base64, mime) {
+        const binary = atob(base64);
+        const bytes = new Uint8Array(binary.length);
+        for (let index = 0; index < binary.length; index++)
+          bytes[index] = binary.charCodeAt(index);
+        return new Blob([bytes], { type: mime || "application/octet-stream" });
+      }
+      async function serializeProject() {
+        const project = clone(state);
+        project.version = 2;
+        project.audioAssets = [];
+        const ids = new Set(audioAssets.keys());
+        for (const id of ids) {
+          const asset = audioAssets.get(id);
+          if (!asset?.source) continue;
+          project.audioAssets.push({
+            id,
+            name: asset.name,
+            mime: asset.mime || asset.source.type,
+            data: await blobToBase64(asset.source),
+          });
+        }
+        return project;
+      }
+      async function decodeProjectAssets(project) {
+        if (!Array.isArray(project.audioAssets)) return;
+        await engine.ensure();
+        for (const raw of project.audioAssets) {
+          if (!raw.id || !raw.data || audioAssets.has(raw.id)) continue;
+          const blob = base64ToBlob(raw.data, raw.mime);
+          const buffer = await engine.context.decodeAudioData(
+            await blob.arrayBuffer(),
+          );
+          registerAudioAsset(
+            String(raw.id),
+            String(raw.name || "Imported Audio"),
+            buffer,
+            blob,
+            raw.mime,
+          );
+        }
+      }
+      class AudioRecorder {
+        constructor() {
+          this.recording = false;
+          this.stopping = false;
+          this.recorder = null;
+          this.stream = null;
+          this.analyser = null;
+          this.source = null;
+          this.peaks = [];
+          this.regionId = null;
+          this.trackId = null;
+          this.startedAt = 0;
+          this.before = null;
+        }
+        async start(track) {
+          if (this.recording || this.stopping) return;
+          if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) {
+            toast(
+              "Microphone recording is not supported in this browser.",
+              "error",
+            );
+            return;
+          }
+          try {
+            await engine.ensure();
+            this.stream = await navigator.mediaDevices.getUserMedia({
+              audio: {
+                echoCancellation: false,
+                noiseSuppression: false,
+                autoGainControl: true,
+              },
+            });
+            const types = [
+              "audio/ogg;codecs=opus",
+              "audio/webm;codecs=opus",
+              "audio/webm",
+              "audio/mp4",
+            ];
+            const mimeType =
+              types.find((type) => MediaRecorder.isTypeSupported(type)) || "";
+            this.recorder = new MediaRecorder(
+              this.stream,
+              mimeType ? { mimeType } : undefined,
+            );
+            this.chunks = [];
+            this.recorder.addEventListener("dataavailable", (event) => {
+              if (event.data.size) this.chunks.push(event.data);
+            });
+            this.recorder.addEventListener("stop", () => this.finish(), {
+              once: true,
+            });
+            this.source = engine.context.createMediaStreamSource(this.stream);
+            this.analyser = engine.context.createAnalyser();
+            this.analyser.fftSize = 1024;
+            this.source.connect(this.analyser);
+            this.before = clone(state);
+            const region = makeRegion(
+              "audio",
+              snapValue(engine.playing ? engine.rawPosition() : ui.currentBeat),
+              0.25,
+            );
+            region.recording = true;
+            region.name = "Microphone Take";
+            region.loop = false;
+            track.regions.push(region);
+            this.regionId = region.id;
+            this.trackId = track.id;
+            this.startedAt = engine.context.currentTime;
+            this.peaks = [];
+            this.recording = true;
+            state.recordArmed = true;
+            ui.selectedTrackId = track.id;
+            ui.selectedRegionId = region.id;
+            this.recorder.start(200);
+            renderAll();
+            updateTransportUI();
+            toast(`Recording microphone into ${track.name}`);
+          } catch (error) {
+            this.cleanupStream();
+            state.recordArmed = false;
+            updateTransportUI();
+            toast(`Microphone access failed: ${error.message}`, "error");
+          }
+        }
+        update() {
+          if (!this.recording || !this.analyser || !engine.context) return;
+          const samples = new Float32Array(this.analyser.fftSize);
+          this.analyser.getFloatTimeDomainData(samples);
+          let peak = 0;
+          for (const sample of samples) peak = Math.max(peak, Math.abs(sample));
+          this.peaks.push(peak);
+          if (this.peaks.length > 240) this.peaks.shift();
+          const track = state.tracks.find((item) => item.id === this.trackId);
+          const region = track?.regions.find(
+            (item) => item.id === this.regionId,
+          );
+          if (region)
+            region.length = Math.max(
+              0.25,
+              ((engine.context.currentTime - this.startedAt) * state.bpm) / 60,
+            );
+          markDirty();
+        }
+        async stop() {
+          if (!this.recording || this.stopping) return;
+          this.stopping = true;
+          this.recording = false;
+          state.recordArmed = false;
+          updateTransportUI();
+          if (this.recorder?.state !== "inactive") this.recorder.stop();
+          else await this.finish();
+        }
+        async finish() {
+          const track = state.tracks.find((item) => item.id === this.trackId);
+          const region = track?.regions.find(
+            (item) => item.id === this.regionId,
+          );
+          try {
+            const blob = new Blob(this.chunks, {
+              type: this.recorder?.mimeType || "audio/webm",
+            });
+            const buffer = await engine.context.decodeAudioData(
+              await blob.arrayBuffer(),
+            );
+            const asset = registerAudioAsset(
+              uid("asset"),
+              `Mic Take ${audioAssets.size + 1}`,
+              buffer,
+              blob,
+              blob.type,
+            );
+            if (region) {
+              region.assetId = asset.id;
+              region.name = asset.name;
+              region.sourceDuration = asset.duration;
+              region.length = Math.max(0.25, (asset.duration * state.bpm) / 60);
+              region.recording = false;
+            }
+            commitHistory(this.before, "Microphone recording");
+            renderLibrary();
+            toast("Microphone take added to the timeline and Your Audio");
+          } catch (error) {
+            if (track && region)
+              track.regions = track.regions.filter(
+                (item) => item.id !== region.id,
+              );
+            toast(
+              `Could not decode microphone take: ${error.message}`,
+              "error",
+            );
+          } finally {
+            this.cleanupStream();
+            this.stopping = false;
+            this.regionId = null;
+            this.trackId = null;
+            this.before = null;
+            renderAll();
+            if (engine.playing) engine.restart();
+          }
+        }
+        cleanupStream() {
+          if (this.source) this.source.disconnect();
+          if (this.stream)
+            this.stream.getTracks().forEach((track) => track.stop());
+          this.source = null;
+          this.analyser = null;
+          this.stream = null;
+          this.recorder = null;
+        }
+        toggle(track) {
+          if (this.recording) return this.stop();
+          return this.start(track);
+        }
+      }
+      const audioRecorder = new AudioRecorder();
+      function automationLaneTop(trackY) {
+        return trackY + ROW_H - 28;
+      }
+      function automationValueFromY(parameter, y, laneY) {
+        const amount = clamp((laneY + 24 - y) / 24, 0, 1);
+        if (parameter === "pan") return amount * 2 - 1;
+        if (parameter === "filter")
+          return Math.round(
+            Math.exp(Math.log(80) + amount * (Math.log(20000) - Math.log(80))),
+          );
+        return amount * 1.2;
+      }
+      function automationYForValue(parameter, value, laneY) {
+        let amount =
+          parameter === "pan"
+            ? (value + 1) / 2
+            : parameter === "filter"
+              ? (Math.log(clamp(value, 80, 20000)) - Math.log(80)) /
+                (Math.log(20000) - Math.log(80))
+              : value / 1.2;
+        return laneY + 24 - clamp(amount, 0, 1) * 24;
+      }
+      function automationNodeAt(track, point) {
+        if (!track || !ui.automationEnabled) return null;
+        const trackIndex = state.tracks.indexOf(track);
+        const laneY = automationLaneTop(RULER_H + trackIndex * ROW_H);
+        if (point.y < laneY || point.y > laneY + 25) return null;
+        const parameter = ui.automationParameter;
+        const points = track.automation?.[parameter] || [];
+        for (let index = points.length - 1; index >= 0; index--) {
+          const node = points[index];
+          const x = beatToX(node.beat);
+          const y = automationYForValue(parameter, node.value, laneY);
+          if (Math.hypot(point.x - x, point.y - y) <= 7)
+            return { node, laneY, parameter };
+        }
+        return { node: null, laneY, parameter };
+      }
+      function handleAutomationPointerDown(event, point) {
+        if (!ui.automationEnabled || event.button !== 0) return false;
+        const track = state.tracks[Math.floor((point.y - RULER_H) / ROW_H)];
+        const hit = automationNodeAt(track, point);
+        if (!hit) return false;
+        const before = clone(state);
+        let node = hit.node;
+        if (!node) {
+          node = {
+            id: uid("automation"),
+            beat: snapValue(xToBeat(point.x)),
+            value: automationValueFromY(hit.parameter, point.y, hit.laneY),
+          };
+          track.automation[hit.parameter].push(node);
+          track.automation[hit.parameter].sort((a, b) => a.beat - b.beat);
+        }
+        ui.selectedTrackId = track.id;
+        ui.selectedRegionId = null;
+        ui.drag = {
+          kind: "automation",
+          historyBefore: before,
+          trackId: track.id,
+          parameter: hit.parameter,
+          nodeId: node.id,
+        };
+        $("timelineCanvas").setPointerCapture(event.pointerId);
+        markDirty();
+        event.preventDefault();
+        return true;
+      }
+      function moveAutomationDrag(event) {
+        const drag = ui.drag;
+        if (drag?.kind !== "automation") return false;
+        const point = timelinePoint(event);
+        const track = state.tracks.find((item) => item.id === drag.trackId);
+        const points = track?.automation?.[drag.parameter];
+        const node = points?.find((item) => item.id === drag.nodeId);
+        if (!node) return true;
+        const trackIndex = state.tracks.indexOf(track);
+        const laneY = automationLaneTop(RULER_H + trackIndex * ROW_H);
+        node.beat = snapValue(xToBeat(point.x));
+        node.value = automationValueFromY(drag.parameter, point.y, laneY);
+        points.sort((a, b) => a.beat - b.beat);
+        markDirty();
+        return true;
+      }
+      function removeAutomationNode(event) {
+        if (!ui.automationEnabled) return;
+        const point = timelinePoint(event);
+        const track = state.tracks[Math.floor((point.y - RULER_H) / ROW_H)];
+        const hit = automationNodeAt(track, point);
+        if (!hit?.node) return;
+        event.preventDefault();
+        const before = clone(state);
+        track.automation[hit.parameter] = track.automation[
+          hit.parameter
+        ].filter((node) => node.id !== hit.node.id);
+        commitHistory(before, "Delete automation node");
+        markDirty();
+      }
+      function drawAutomationLane(context, track, trackY, width) {
+        const laneY = automationLaneTop(trackY);
+        const parameter = ui.automationParameter;
+        const points = track.automation?.[parameter] || [];
+        context.fillStyle = "#0e121bd9";
+        context.fillRect(0, laneY, width, 26);
+        context.strokeStyle = "#323a4a";
+        context.beginPath();
+        context.moveTo(0, laneY + 0.5);
+        context.lineTo(width, laneY + 0.5);
+        context.stroke();
+        context.fillStyle = "#7f8ba1";
+        context.font = "8px Inter,sans-serif";
+        const label =
+          parameter === "filter" ? "LOW-PASS" : parameter.toUpperCase();
+        context.fillText(label, 6, laneY + 9);
+        if (!points.length) {
+          context.fillStyle = "#4f5b70";
+          context.fillText(
+            "Click to add a breakpoint · double-click a node to remove",
+            74,
+            laneY + 17,
+          );
+          return;
+        }
+        context.strokeStyle = track.color;
+        context.lineWidth = 1.5;
+        context.beginPath();
+        points.forEach((node, index) => {
+          const x = beatToX(node.beat);
+          const y = automationYForValue(parameter, node.value, laneY);
+          if (index === 0) context.moveTo(x, y);
+          else context.lineTo(x, y);
+        });
+        context.stroke();
+        points.forEach((node) => {
+          const x = beatToX(node.beat);
+          const y = automationYForValue(parameter, node.value, laneY);
+          context.fillStyle = "#121318";
+          context.strokeStyle = track.color;
+          context.lineWidth = 1.5;
+          context.beginPath();
+          context.arc(x, y, 4, 0, Math.PI * 2);
+          context.fill();
+          context.stroke();
+        });
+      }
+      function scaleLockControls(track) {
+        return `<span class="editor-separator"></span><label class="field">Scale Lock<input data-editor="scaleLock" type="checkbox" ${track.scaleLock?.enabled ? "checked" : ""}></label><label class="field">Root<select data-editor="scaleRoot">${SCALE_ROOTS.map((root, index) => `<option value="${index}" ${track.scaleLock?.root === index ? "selected" : ""}>${root}</option>`).join("")}</select></label><label class="field">Lock Scale<select data-editor="scaleLockType">${Object.keys(
+          SCALE_PRESETS,
+        )
+          .map(
+            (scale) =>
+              `<option value="${scale}" ${track.scaleLock?.scale === scale ? "selected" : ""}>${scale}</option>`,
+          )
+          .join("")}</select></label>`;
+      }
+      function renderInspector() {
+        const container = $("inspectorContent");
+        if (!container) return;
+        const track = selectedTrack();
+        if (!track) {
+          container.innerHTML =
+            '<div class="editor-empty">Select a track to inspect its production controls.</div>';
+          return;
+        }
+        const automationCount = Object.values(track.automation || {}).reduce(
+          (sum, points) => sum + points.length,
+          0,
+        );
+        container.innerHTML = `<div class="inspector-grid"><section class="inspector-card"><h3>TRACK</h3><strong>${escapeHtml(track.name)}</strong><p>${track.type.toUpperCase()} · ${automationCount} automation nodes</p><button class="tool-button" data-inspector-action="automation">${ui.automationEnabled ? "Hide" : "Show"} Automation</button>${track.type === "audio" ? `<button class="tool-button record" data-inspector-action="microphone">${audioRecorder.recording ? "Stop Microphone" : "Arm / Record Microphone"}</button><p>Arm this track, then use Record. Permission is requested only when recording starts.</p>` : ""}</section>${
+          track.type === "audio"
+            ? ""
+            : `<section class="inspector-card"><h3>MIDI FX · ARPEGGIATOR</h3><label class="inspector-toggle"><input data-inspector="arpEnabled" type="checkbox" ${track.arpeggiator.enabled ? "checked" : ""}> Enabled</label><label class="field">Mode<select data-inspector="arpMode">${[
+                ["up", "Up"],
+                ["down", "Down"],
+                ["updown", "Up / Down"],
+                ["random", "Random"],
+              ]
+                .map(
+                  ([value, label]) =>
+                    `<option value="${value}" ${track.arpeggiator.mode === value ? "selected" : ""}>${label}</option>`,
+                )
+                .join(
+                  "",
+                )}</select></label><label class="field">Rate<select data-inspector="arpRate"><option value="0.5" ${track.arpeggiator.rate === 0.5 ? "selected" : ""}>1/8</option><option value="0.25" ${track.arpeggiator.rate === 0.25 ? "selected" : ""}>1/16</option></select></label></section><section class="inspector-card"><h3>MIDI FX · SCALE LOCK</h3><label class="inspector-toggle"><input data-inspector="scaleEnabled" type="checkbox" ${track.scaleLock.enabled ? "checked" : ""}> Enabled</label><label class="field">Root<select data-inspector="scaleRoot">${SCALE_ROOTS.map((root, index) => `<option value="${index}" ${track.scaleLock.root === index ? "selected" : ""}>${root}</option>`).join("")}</select></label><label class="field">Scale<select data-inspector="scaleType">${Object.keys(
+                SCALE_PRESETS,
+              )
+                .map(
+                  (scale) =>
+                    `<option value="${scale}" ${track.scaleLock.scale === scale ? "selected" : ""}>${scale}</option>`,
+                )
+                .join(
+                  "",
+                )}</select></label><button class="tool-button" data-inspector-action="quantize">Quantize Selected Region</button></section>`
+        }</div>`;
+      }
+      function renderChannelProControls(track) {
+        return `<details><summary style="cursor:pointer;color:var(--muted)">Dynamics / Tape</summary><label class="inspector-toggle"><input data-dynamics="enabled" type="checkbox" ${track.dynamics.enabled ? "checked" : ""}> Compressor</label><label class="field">Threshold<input data-dynamics="threshold" type="range" min="-60" max="0" step="1" value="${track.dynamics.threshold}"></label><label class="field">Ratio<input data-dynamics="ratio" type="range" min="1" max="20" step="0.1" value="${track.dynamics.ratio}"></label><label class="field">Attack<input data-dynamics="attack" type="range" min="0.001" max="1" step="0.001" value="${track.dynamics.attack}"></label><label class="field">Release<input data-dynamics="release" type="range" min="0.01" max="2" step="0.01" value="${track.dynamics.release}"></label><label class="field">Tape Drive<input data-saturation="drive" type="range" min="0" max="1" step="0.01" value="${track.saturation.drive}"></label><label class="field">Tape Wet<input data-saturation="wet" type="range" min="0" max="1" step="0.01" value="${track.saturation.wet}"></label></details>`;
+      }
+      function drawSpectrum() {
+        const canvas = $("spectrumCanvas");
+        if (!canvas || ui.bottomView !== "mixer" || !engine.graph) return;
+        const ratio = Math.min(2, window.devicePixelRatio || 1);
+        const width = Math.max(180, canvas.clientWidth || 220);
+        const height = 82;
+        if (
+          canvas.width !== Math.round(width * ratio) ||
+          canvas.height !== Math.round(height * ratio)
+        ) {
+          canvas.width = Math.round(width * ratio);
+          canvas.height = Math.round(height * ratio);
+        }
+        const context = canvas.getContext("2d");
+        context.setTransform(ratio, 0, 0, ratio, 0, 0);
+        context.fillStyle = "#0b0f16";
+        context.fillRect(0, 0, width, height);
+        context.strokeStyle = "#202a38";
+        context.lineWidth = 0.5;
+        for (let row = 1; row < 4; row++) {
+          context.beginPath();
+          context.moveTo(0, (row * height) / 4);
+          context.lineTo(width, (row * height) / 4);
+          context.stroke();
+        }
+        const values = new Uint8Array(
+          engine.graph.masterAnalyser.frequencyBinCount,
+        );
+        engine.graph.masterAnalyser.getByteFrequencyData(values);
+        const gradient = context.createLinearGradient(0, height, 0, 0);
+        gradient.addColorStop(0, "#55e6ff");
+        gradient.addColorStop(0.65, "#b9a0ff");
+        gradient.addColorStop(1, "#ff6b7a");
+        context.fillStyle = gradient;
+        const bars = 56;
+        for (let index = 0; index < bars; index++) {
+          const start = Math.floor(
+            Math.pow(index / bars, 1.7) * values.length * 0.72,
+          );
+          const end = Math.max(
+            start + 1,
+            Math.floor(
+              Math.pow((index + 1) / bars, 1.7) * values.length * 0.72,
+            ),
+          );
+          let value = 0;
+          for (let bin = start; bin < end; bin++)
+            value = Math.max(value, values[bin]);
+          const barHeight = (value / 255) * height;
+          context.fillRect(
+            (index * width) / bars + 1,
+            height - barHeight,
+            Math.max(1, width / bars - 2),
+            barHeight,
+          );
+        }
+      }
+      function typingModalHtml() {
+        const base = 60 + ui.octave * 12;
+        const keys = Array.from({ length: 24 }, (_, index) => base + index);
+        return `<button class="icon-button modal-close" data-close-modal>×</button><h2>Musical Typing</h2><p>Play with A W S E D F T G Y H U J K. Use Z / C or the buttons to shift octaves. Notes record when Record is armed.</p><div class="octave-control"><button class="tool-button" data-octave="-1">− Octave</button><strong>${ui.octave > 0 ? "+" : ""}${ui.octave} · C${Math.floor(base / 12) - 1}</strong><button class="tool-button" data-octave="1">+ Octave</button></div><div class="typing-keyboard">${keys
+          .map((pitch) => {
+            const black = [1, 3, 6, 8, 10].includes(pitch % 12);
+            const entry = Object.entries(KEY_NOTES).find(
+              ([, note]) => note === 60 + ((pitch - base) % 12),
+            );
+            return `<button class="typing-key ${black ? "black" : "white"}" data-live-pitch="${pitch}"><span>${entry ? entry[0].replace("Key", "") : ""}</span><small>${SCALE_ROOTS[pitch % 12]}${Math.floor(pitch / 12) - 1}</small></button>`;
+          })
+          .join("")}</div>`;
+      }
+      function toggleAutomation() {
+        ui.automationEnabled = !ui.automationEnabled;
+        $("automationParameter").hidden = !ui.automationEnabled;
+        updateTransportUI();
+        markDirty();
+      }
+      function trackForAudioDrop(point) {
+        let track = point
+          ? state.tracks[Math.floor((point.y - RULER_H) / ROW_H)]
+          : selectedTrack();
+        if (!track || track.type !== "audio") {
+          track = defaultTrack("audio", state.tracks.length);
+          track.name = "Audio Imports";
+          track.armed = false;
+          state.tracks.push(track);
+        }
+        return track;
+      }
+      function handleTimelineDrop(event) {
+        event.preventDefault();
+        if (event.dataTransfer.files?.length) {
+          handleAudioFiles(event.dataTransfer.files, timelinePoint(event));
+          return;
+        }
+        const point = timelinePoint(event);
+        const text = event.dataTransfer.getData("text/plain");
+        const assetId =
+          event.dataTransfer.getData("application/x-muzuka-asset") ||
+          (text.startsWith("asset:") ? text.slice(6) : "");
+        const loopId =
+          event.dataTransfer.getData("application/x-muzuka-loop") || text;
+        if (assetId && audioAssets.has(assetId)) {
+          const asset = audioAssets.get(assetId);
+          performHistory("Drop audio asset", () => {
+            const track = trackForAudioDrop(point);
+            const region = createAssetRegion(asset, xToBeat(point.x));
+            track.regions.push(region);
+            ui.selectedTrackId = track.id;
+            ui.selectedRegionId = region.id;
+          });
+          engine.syncGraph();
+          renderAll();
+          toast(`${asset.name} added to timeline`);
+          return;
+        }
+        if (!loopId || loopId.startsWith("asset:")) return;
+        if (
+          !LOOPS.some((loop) => loop.id === loopId) &&
+          !loopId.startsWith("oneshot:")
+        )
+          return;
+        performHistory("Drop procedural loop", () => {
+          const track = trackForAudioDrop(point);
+          const definition = LOOPS.find((loop) => loop.id === loopId);
+          const region = makeRegion(
+            "audio",
+            snapValue(xToBeat(point.x)),
+            definition?.beats || 1,
+          );
+          region.loopId = loopId;
+          track.regions.push(region);
+          ui.selectedTrackId = track.id;
+          ui.selectedRegionId = region.id;
+        });
+        engine.syncGraph();
+        renderAll();
+        engine.ensure().then(() => {
+          const region = selectedRegion();
+          if (region) getLoopPeaks(engine.context, region.loopId);
+          markDirty();
+        });
+        toast(
+          `${LOOPS.find((loop) => loop.id === loopId)?.name || "One shot"} added to timeline`,
+        );
+      }
+      function bindStage2Events() {
+        $("automationBtn").addEventListener("click", toggleAutomation);
+        $("automationParameter").addEventListener("change", (event) => {
+          ui.automationParameter = event.target.value;
+          markDirty();
+        });
+        $("undoBtn").addEventListener("click", undoHistory);
+        $("redoBtn").addEventListener("click", redoHistory);
+        $("typingBtn").addEventListener("click", () => openModal("typing"));
+        $("importAudioBtn").addEventListener("click", () =>
+          $("audioInput").click(),
+        );
+        $("audioInput").addEventListener("change", (event) => {
+          if (event.target.files.length) handleAudioFiles(event.target.files);
+          event.target.value = "";
+        });
+        $("timelineCanvas").addEventListener("dblclick", removeAutomationNode);
+        $("library").addEventListener("dragover", (event) => {
+          if (event.dataTransfer.files?.length) {
+            event.preventDefault();
+            event.dataTransfer.dropEffect = "copy";
+          }
+        });
+        $("library").addEventListener("drop", (event) => {
+          if (!event.dataTransfer.files?.length) return;
+          event.preventDefault();
+          importFilesToLibrary(event.dataTransfer.files);
+        });
+        $("libraryList").addEventListener(
+          "dragstart",
+          (event) => {
+            const item = event.target.closest("[data-asset-id]");
+            if (!item) return;
+            const id = item.dataset.assetId;
+            event.dataTransfer.setData("application/x-muzuka-asset", id);
+            event.dataTransfer.setData("text/plain", `asset:${id}`);
+            event.dataTransfer.effectAllowed = "copy";
+            event.stopImmediatePropagation();
+          },
+          true,
+        );
+        $("inspectorContent").addEventListener("input", (event) => {
+          const track = selectedTrack();
+          const field = event.target.dataset.inspector;
+          if (!track || !field) return;
+          const value =
+            event.target.type === "checkbox"
+              ? event.target.checked
+              : event.target.value;
+          if (field === "arpEnabled") track.arpeggiator.enabled = value;
+          else if (field === "arpMode") track.arpeggiator.mode = value;
+          else if (field === "arpRate") track.arpeggiator.rate = Number(value);
+          else if (field === "scaleEnabled") track.scaleLock.enabled = value;
+          else if (field === "scaleRoot") track.scaleLock.root = Number(value);
+          else if (field === "scaleType") track.scaleLock.scale = value;
+          markDirty();
+        });
+        $("inspectorContent").addEventListener("click", (event) => {
+          const action = event.target.dataset.inspectorAction;
+          const track = selectedTrack();
+          if (!action || !track) return;
+          if (action === "automation") toggleAutomation();
+          else if (action === "microphone") audioRecorder.toggle(track);
+          else if (action === "quantize") {
+            const region = selectedRegion();
+            if (!region) {
+              toast("Select a MIDI region to quantize.", "error");
+              return;
+            }
+            performHistory("Scale quantize", () =>
+              region.notes.forEach(
+                (note) =>
+                  (note.pitch = quantizePitchToTrack(note.pitch, track)),
+              ),
+            );
+            renderAll();
+          }
+        });
+        $("modal").addEventListener("click", (event) => {
+          const octave = event.target.dataset.octave;
+          if (!octave) return;
+          ui.octave = clamp(ui.octave + Number(octave), -3, 3);
+          openModal("typing");
+        });
+        $("modal").addEventListener("pointerdown", (event) => {
+          const button = event.target.closest("[data-live-pitch]");
+          if (!button) return;
+          event.preventDefault();
+          const pitch = Number(button.dataset.livePitch);
+          button.setPointerCapture(event.pointerId);
+          engine.liveNoteOn(`Pointer${pitch}`, pitch);
+        });
+        const releasePointerNotes = () => {
+          for (const code of [...engine.live.keys()])
+            if (code.startsWith("Pointer")) engine.liveNoteOff(code);
+        };
+        $("modal").addEventListener("pointerup", releasePointerNotes);
+        $("modal").addEventListener("pointercancel", releasePointerNotes);
+        document.addEventListener("focusin", (event) => {
+          if (event.target.matches("input, select, textarea"))
+            beginContinuousEdit(
+              event.target.dataset.field ||
+                event.target.dataset.editor ||
+                event.target.dataset.inspector ||
+                event.target.dataset.mix ||
+                event.target.name ||
+                "Parameter edit",
+            );
+        });
+        document.addEventListener("change", (event) => {
+          if (event.target.matches("input, select, textarea"))
+            endContinuousEdit();
+        });
+        document.addEventListener("focusout", (event) => {
+          if (event.target.matches("input, select, textarea"))
+            endContinuousEdit();
+        });
+        document.addEventListener(
+          "keydown",
+          (event) => {
+            const modifier = event.ctrlKey || event.metaKey;
+            const key = event.key.toLowerCase();
+            const typing = ["INPUT", "TEXTAREA", "SELECT"].includes(
+              document.activeElement?.tagName,
+            );
+            if (modifier && key === "z") {
+              event.preventDefault();
+              event.stopImmediatePropagation();
+              if (event.shiftKey) redoHistory();
+              else undoHistory();
+              return;
+            }
+            if (modifier && key === "y") {
+              event.preventDefault();
+              event.stopImmediatePropagation();
+              redoHistory();
+              return;
+            }
+            if (modifier && key === "k") {
+              event.preventDefault();
+              event.stopImmediatePropagation();
+              openModal("typing");
+              return;
+            }
+            if (event.shiftKey && event.code === "KeyA" && !typing) {
+              event.preventDefault();
+              event.stopImmediatePropagation();
+              toggleAutomation();
+              return;
+            }
+            if (ui.modalType === "typing") {
+              if (event.code === "KeyZ" || event.code === "KeyC") {
+                event.preventDefault();
+                event.stopImmediatePropagation();
+                ui.octave = clamp(
+                  ui.octave + (event.code === "KeyZ" ? -1 : 1),
+                  -3,
+                  3,
+                );
+                openModal("typing");
+                return;
+              }
+              if (KEY_NOTES[event.code]) {
+                event.preventDefault();
+                event.stopImmediatePropagation();
+                if (!event.repeat) engine.liveNoteOn(event.code);
+                return;
+              }
+            } else if (
+              !typing &&
+              (event.code === "KeyZ" || event.code === "KeyC")
+            ) {
+              event.preventDefault();
+              event.stopImmediatePropagation();
+              ui.octave = clamp(
+                ui.octave + (event.code === "KeyZ" ? -1 : 1),
+                -3,
+                3,
+              );
+              toast(
+                `Musical typing octave ${ui.octave > 0 ? "+" : ""}${ui.octave}`,
+              );
+            }
+          },
+          true,
+        );
+        document.addEventListener(
+          "keyup",
+          (event) => {
+            if (ui.modalType === "typing" && KEY_NOTES[event.code]) {
+              event.stopImmediatePropagation();
+              engine.liveNoteOff(event.code);
+            }
+          },
+          true,
+        );
+        updateHistoryUI();
+      }
+      function applyLoadedProject(data) {
+        engine.stop();
+        state = normalizeProject(data);
+        ui.selectedTrackId = state.tracks[0].id;
+        ui.selectedRegionId = state.tracks[0].regions[0]?.id || null;
+        ui.selectedNoteId = null;
+        engine.rebuildGraph();
+        resetHistory();
+        renderLibrary();
+        renderAll();
+      }
       state = demoProject();
       state.tracks.forEach((track, index) => (track.armed = index === 0));
       ui.selectedTrackId = state.tracks[0].id;
       ui.selectedRegionId = state.tracks[0].regions[0].id;
       renderLibrary();
       bindEvents();
+      bindStage2Events();
       renderAll();
       requestAnimationFrame(frame);
       window.Muzuka = {
-        version: "1.0.0",
+        version: "2.0.0",
         getProject: () => clone(state),
         loadProject: (data) => {
-          state = normalizeProject(data);
-          ui.selectedTrackId = state.tracks[0].id;
-          ui.selectedRegionId = null;
-          engine.rebuildGraph();
-          renderAll();
+          if (data.audioAssets?.length)
+            return decodeProjectAssets(data).then(() =>
+              applyLoadedProject(data),
+            );
+          applyLoadedProject(data);
         },
         renderMix,
         encodeWav,
+        serializeProject,
+        regionNoteEvents,
+        scheduleAutomationSegment,
+        undo: undoHistory,
+        redo: redoHistory,
+        history,
+        audioAssets,
+        audioRecorder,
         engine,
       };
     </script>
