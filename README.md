@@ -36,6 +36,10 @@ Muzuka is a zero-dependency, single-file browser digital audio workstation built
   "version": 1,
   "id": "neon-essentials",
   "name": "Neon Essentials",
+  "author": "Muzuka Community",
+  "genre": "Synthwave",
+  "description": "Procedural keys, drums, and MIDI grooves",
+  "color": "#55e6ff",
   "instruments": {
     "glass-keys": {
       "name": "Glass Keys",
@@ -64,6 +68,7 @@ Muzuka is a zero-dependency, single-file browser digital audio workstation built
   "kits": {
     "tight": {
       "name": "Tight Kit",
+      "baseKit": "808",
       "recipe": {
         "kick": {
           "duration": 0.5,
@@ -91,7 +96,15 @@ Muzuka is a zero-dependency, single-file browser digital audio workstation built
 }
 ```
 
-Instrument and kit collections may be objects or arrays. Sample recipes support `grand`, `epiano`, `bass`, `pad`, `pluck`, `guitar`, and `strings`. Drum recipes support per-voice `duration`, `pitch`, `decay`, `noise`, and `drive`; omitted voices use safe defaults. Grooves can be dragged to the timeline or added at the playhead.
+Instrument and kit collections may be objects or arrays. Sample recipes support `grand`, `epiano`, `bass`, `pad`, `pluck`, `guitar`, and `strings`. Drum recipes support per-voice `duration`, `pitch`, `decay`, `noise`, and `drive`; omitted voices use safe defaults. `baseKit` preserves the `acoustic`, `808`, or `lofi` synthesis character. Grooves can be dragged to the timeline or added at the playhead.
+
+### Sound Pack Creator
+
+- Choose **Create Pack** beside **Import Pack** in the Sound Library. The creator scans the current session and provides title, author, genre, description, and accent-color metadata fields.
+- Instrument and drum-kit rows default to modified/factory-aware selections. Every MIDI region is listed with a preview button and an independent checkbox. Selection controls support quick All/Clear actions, and empty exports are rejected.
+- **Generate & Download .json Pack** runs the same normalization and validation as the drag-and-drop importer, then downloads `[pack-slug].json`. **Test Install in My Library** additionally installs the normalized pack immediately with its metadata and accent badge.
+- Creator exports preserve ADSR, filter, LFO, saturation, sample trim/reverse, drum recipes and base kits, and MIDI notes. Selected patches/kits are linked to their grooves; unselected custom content falls back to built-in recipes for standalone use.
+- Limits match the importer: 32 instrument patches, 16 drum kits, 64 grooves, and 1024 notes per groove. Preview plays up to 256 notes. Recorded or imported audio buffers are never embedded.
 
 ## Stage 1 foundation
 
@@ -147,7 +160,7 @@ Drag empty instrument lanes to create regions. Drag region edges to resize. In t
 
 ## Contributing
 
-All HTML, CSS, and JavaScript lives in `index.html`. The showcase shell, five-stem ShowcasePlayer, project normalization, procedural synthesis, audio-graph construction, scheduling, automation, MIDI FX, the Muzuka Engine, mastering, tempo-fit processing, Session Players, canvas rendering, editors, mixer UI, history, local assets, microphone capture, IndexedDB persistence, stem rendering, and WAV encoding are separate function groups. `window.Muzuka` exposes project loading, offline master/stem rendering, serialization, automation/event helpers, history, local assets, persistence, the microphone recorder, the audio engine, and the independent showcase player for debugging and extension.
+All HTML, CSS, and JavaScript lives in `index.html`. The showcase shell, five-stem ShowcasePlayer, project normalization, procedural synthesis, audio-graph construction, scheduling, automation, MIDI FX, the Muzuka Engine, mastering, tempo-fit processing, Session Players, canvas rendering, editors, mixer UI, history, local assets, microphone capture, IndexedDB persistence, stem rendering, and WAV encoding are separate function groups. `window.Muzuka` exposes project loading, offline master/stem rendering, serialization, automation/event helpers, history, local assets, persistence, the microphone recorder, the audio engine, Pro/pack controls, the Sound Pack Creator, and the independent showcase player for debugging and extension.
 
 Built-in instruments, impulse responses, and loops are synthesized locally from mathematical algorithms; no built-in audio files or external samples are included. Audio is synthesized or processed locally. Microphone audio, imported audio, projects, packs, and activation data remain on the device unless you explicitly export them. Muzuka uses zero cookies, zero analytics, and zero audio uploads. The only automatic outbound request is optional, user-initiated Pro license verification to the configured HTTPS endpoint; it contains only license-verification fields such as the key and product/instance identifiers. Store/support links open only when clicked. You are responsible for ensuring that you have the necessary rights to any audio, packs, or grooves you import or record.
 

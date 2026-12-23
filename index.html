@@ -1593,14 +1593,135 @@ SOFTWARE.
         gap: 3px;
         padding: 9px;
         border-bottom: 1px solid #303644;
+        border-left: 3px solid var(--pack-accent, var(--site-amber));
       }
       .pack-summary strong {
-        color: var(--site-amber);
+        color: var(--pack-accent, var(--site-amber));
         font-size: 11px;
       }
       .pack-summary span {
         color: var(--muted);
         font-size: 9px;
+      }
+      .pack-genre-badge {
+        display: inline-flex;
+        margin-right: 6px;
+        padding: 2px 5px;
+        border: 1px solid var(--pack-accent, var(--site-cyan));
+        border-radius: 4px;
+        color: var(--pack-accent, var(--site-cyan));
+        font-size: 8px;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+      .modal.pack-creator-modal {
+        width: min(880px, 100%);
+      }
+      .pack-creator-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .pack-creator-section {
+        min-width: 0;
+        margin-top: 14px;
+        padding: 13px;
+        border: 1px solid #303644;
+        border-radius: 10px;
+        background: #12151b;
+      }
+      .pack-creator-section h3 {
+        margin-top: 0;
+      }
+      .pack-creator-section .field {
+        margin-top: 9px;
+      }
+      .pack-creator-section textarea,
+      .pack-creator-section input[type="text"],
+      .pack-creator-section select {
+        width: 100%;
+        box-sizing: border-box;
+      }
+      .pack-creator-section textarea {
+        min-height: 64px;
+        resize: vertical;
+      }
+      .pack-asset-toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin-bottom: 8px;
+      }
+      .pack-asset-toolbar span {
+        color: var(--muted);
+        font-size: 10px;
+      }
+      .pack-asset-list {
+        display: grid;
+        max-height: 210px;
+        overflow: auto;
+        gap: 6px;
+      }
+      .pack-asset {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px;
+        border: 1px solid #2b313d;
+        border-radius: 7px;
+        background: #191d25;
+      }
+      .pack-asset label {
+        display: flex;
+        align-items: center;
+        flex: 1;
+        min-width: 0;
+        gap: 8px;
+        cursor: pointer;
+      }
+      .pack-asset label span {
+        min-width: 0;
+      }
+      .pack-asset strong,
+      .pack-asset small {
+        display: block;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .pack-asset strong {
+        color: var(--site-text);
+        font-size: 11px;
+      }
+      .pack-asset small {
+        margin-top: 2px;
+        color: var(--muted);
+        font-size: 9px;
+      }
+      .pack-creator-footer {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin: 16px -22px -22px;
+        padding: 14px 22px;
+        border-top: 1px solid #303644;
+        background: #1b1f29;
+      }
+      .pack-creator-footer label {
+        display: flex;
+        align-items: center;
+        flex: 1;
+        gap: 7px;
+        color: #c5cddb;
+        font-size: 11px;
+      }
+      .pack-creator-status {
+        flex-basis: 100%;
+        color: var(--muted);
+        font-size: 10px;
       }
       .mit-badge {
         min-height: 34px;
@@ -2604,8 +2725,22 @@ SOFTWARE.
           padding-right: 9px;
           padding-left: 9px;
         }
-        .pack-store-grid {
+        .pack-store-grid,
+        .pack-creator-grid {
           grid-template-columns: 1fr;
+        }
+        .pack-creator-footer {
+          align-items: stretch;
+          flex-direction: column;
+        }
+        .pack-creator-footer label {
+          flex: none;
+        }
+        .pack-creator-footer .tool-button {
+          width: 100%;
+        }
+        .pack-creator-status {
+          flex-basis: auto;
         }
         body.studio-fullscreen .frame-status {
           display: none;
@@ -3122,6 +3257,13 @@ SOFTWARE.
                       type="button"
                     >
                       Import Pack
+                    </button>
+                    <button
+                      id="createPackBtn"
+                      class="tool-button"
+                      type="button"
+                    >
+                      Create Pack
                     </button>
                   </div>
                   <div class="library-drop-hint">
@@ -4920,12 +5062,13 @@ SOFTWARE.
         return cache.get(key);
       }
       function renderDrumSample(context, kit, voice, layer) {
+        const baseKit = KITS[kit]?.baseKit || kit;
         const voiceRecipe = KITS[kit]?.recipe?.[voice] || null;
         const pitchScale = voiceRecipe?.pitch || 1;
         const durations = {
-          kick: kit === "808" ? 1.25 : 0.65,
+          kick: baseKit === "808" ? 1.25 : 0.65,
           snare: 0.48,
-          hihat: kit === "lofi" ? 0.12 : 0.22,
+          hihat: baseKit === "lofi" ? 0.12 : 0.22,
           clap: 0.42,
           tom: 0.65,
           crash: 2.1,
@@ -4953,20 +5096,26 @@ SOFTWARE.
             let sample = 0;
             if (voice === "kick") {
               const f =
-                ((kit === "808" ? 42 : 48) +
-                  (kit === "808" ? 95 : 125) *
-                    Math.exp(-t * (kit === "808" ? 18 : 32))) *
+                ((baseKit === "808" ? 42 : 48) +
+                  (baseKit === "808" ? 95 : 125) *
+                    Math.exp(-t * (baseKit === "808" ? 18 : 32))) *
                 pitchScale;
               phase += (2 * Math.PI * f) / sampleRate;
               sample =
-                Math.sin(phase) * Math.exp(-t * (kit === "808" ? 3.8 : 8));
+                Math.sin(phase) * Math.exp(-t * (baseKit === "808" ? 3.8 : 8));
               sample += noise * Math.exp(-t * 95) * 0.22;
-              sample = Math.tanh(sample * (kit === "808" ? 2.1 : 1.45));
+              sample = Math.tanh(sample * (baseKit === "808" ? 2.1 : 1.45));
             } else if (voice === "snare")
               sample =
-                highpass * 0.55 * Math.exp(-t * (kit === "lofi" ? 12 : 17)) +
+                highpass *
+                  0.55 *
+                  Math.exp(-t * (baseKit === "lofi" ? 12 : 17)) +
                 Math.sin(
-                  2 * Math.PI * (kit === "808" ? 210 : 185) * pitchScale * t,
+                  2 *
+                    Math.PI *
+                    (baseKit === "808" ? 210 : 185) *
+                    pitchScale *
+                    t,
                 ) *
                   0.55 *
                   Math.exp(-t * 20);
@@ -4975,7 +5124,7 @@ SOFTWARE.
                 (highpass * 0.55 +
                   Math.sin(2 * Math.PI * 6173 * pitchScale * t) * 0.12 +
                   Math.sin(2 * Math.PI * 8211 * pitchScale * t) * 0.08) *
-                Math.exp(-t * (kit === "lofi" ? 45 : 28));
+                Math.exp(-t * (baseKit === "lofi" ? 45 : 28));
             else if (voice === "clap") {
               const burst =
                 Math.exp(-t * 24) +
@@ -5004,7 +5153,7 @@ SOFTWARE.
                 noise * Math.exp(-t * 25) * (voiceRecipe.noise - 1) * 0.15;
               sample = Math.tanh(sample * voiceRecipe.drive);
             }
-            if (kit === "lofi") {
+            if (baseKit === "lofi") {
               lowpass += 0.16 * (sample - lowpass);
               sample = lowpass * 1.25;
             }
@@ -7723,6 +7872,42 @@ SOFTWARE.
           ? Object.entries(value)
           : [];
       }
+      function normalizePackCommonPatch(raw) {
+        const trimStart = packNumber(raw?.sample?.trimStart, 0, 0, 0.95);
+        return {
+          adsr: {
+            attack: packNumber(raw?.adsr?.attack, 0.01, 0.001, 5),
+            decay: packNumber(raw?.adsr?.decay, 0.2, 0.001, 5),
+            sustain: packNumber(raw?.adsr?.sustain, 0.7, 0, 1),
+            release: packNumber(raw?.adsr?.release, 0.25, 0.02, 5),
+          },
+          filter: {
+            frequency: packNumber(
+              raw?.filter?.frequency ?? raw?.cutoff,
+              18000,
+              80,
+              20000,
+            ),
+            q: packNumber(raw?.filter?.q ?? raw?.resonance, 0.7, 0.1, 12),
+          },
+          lfo: {
+            rate: packNumber(raw?.lfo?.rate, 2, 0.05, 20),
+            depth: packNumber(raw?.lfo?.depth, 0, 0, 1),
+            destination: ["pitch", "filter"].includes(raw?.lfo?.destination)
+              ? raw.lfo.destination
+              : "pitch",
+          },
+          saturation: {
+            drive: packNumber(raw?.saturation?.drive, 0, 0, 1),
+            wet: packNumber(raw?.saturation?.wet, 0, 0, 1),
+          },
+          sample: {
+            trimStart,
+            trimEnd: packNumber(raw?.sample?.trimEnd, 1, trimStart + 0.05, 1),
+            reverse: Boolean(raw?.sample?.reverse),
+          },
+        };
+      }
       function normalizeExpansionPack(raw) {
         if (!raw || raw.format !== "muzuka-pack" || Number(raw.version) !== 1)
           throw new Error(
@@ -7733,6 +7918,10 @@ SOFTWARE.
           version: 1,
           id: packSlug(raw.id || raw.name),
           name: String(raw.name || "Untitled Expansion").slice(0, 80),
+          author: String(raw.author || "").slice(0, 80),
+          genre: String(raw.genre || "Custom").slice(0, 40),
+          description: String(raw.description || "").slice(0, 240),
+          color: /^#[0-9a-f]{6}$/i.test(raw.color) ? raw.color : "#55e6ff",
           instruments: {},
           kits: {},
           grooves: [],
@@ -7783,6 +7972,8 @@ SOFTWARE.
             if (!definition.bases.length) definition.bases = [60];
             definition.duration = packNumber(item.duration, 2.8, 0.1, 8);
             definition.gate = Boolean(item.gate);
+            if (item.patch && typeof item.patch === "object")
+              definition.patch = normalizePackCommonPatch(item.patch);
           } else {
             const patch =
               item.patch && typeof item.patch === "object" ? item.patch : item;
@@ -7792,30 +7983,7 @@ SOFTWARE.
               )
                 ? patch.waveform
                 : "sawtooth",
-              adsr: {
-                attack: packNumber(patch.adsr?.attack, 0.01, 0.001, 5),
-                decay: packNumber(patch.adsr?.decay, 0.2, 0.001, 5),
-                sustain: packNumber(patch.adsr?.sustain, 0.7, 0, 1),
-                release: packNumber(patch.adsr?.release, 0.25, 0.02, 5),
-              },
-              filter: {
-                frequency: packNumber(
-                  patch.filter?.frequency ?? patch.cutoff,
-                  18000,
-                  80,
-                  20000,
-                ),
-                q: packNumber(patch.filter?.q ?? patch.resonance, 0.7, 0.1, 12),
-              },
-              lfo: {
-                rate: packNumber(patch.lfo?.rate, 2, 0.05, 20),
-                depth: packNumber(patch.lfo?.depth, 0, 0, 1),
-                destination: ["pitch", "filter"].includes(
-                  patch.lfo?.destination,
-                )
-                  ? patch.lfo.destination
-                  : "pitch",
-              },
+              ...normalizePackCommonPatch(patch),
             };
           }
           pack.instruments[id] = definition;
@@ -7857,6 +8025,9 @@ SOFTWARE.
           });
           pack.kits[id] = {
             name: String(item.name || `Kit ${index + 1}`).slice(0, 80),
+            baseKit: ["acoustic", "808", "lofi"].includes(item.baseKit)
+              ? item.baseKit
+              : "acoustic",
             recipe,
           };
           kitMap.set(String(key), id);
@@ -8010,11 +8181,12 @@ SOFTWARE.
         const definition = INSTRUMENTS[instrumentId];
         if (!definition) return;
         track.instrument = instrumentId;
-        if (definition.kind === "synth" && definition.patch) {
-          track.waveform = definition.patch.waveform;
-          track.adsr = { ...track.adsr, ...clone(definition.patch.adsr) };
-          track.filter = { ...track.filter, ...clone(definition.patch.filter) };
-          track.lfo = { ...track.lfo, ...clone(definition.patch.lfo) };
+        if (definition.patch) {
+          if (definition.patch.waveform)
+            track.waveform = definition.patch.waveform;
+          for (const key of ["adsr", "filter", "lfo", "saturation", "sample"])
+            if (definition.patch[key])
+              track[key] = { ...track[key], ...clone(definition.patch[key]) };
         }
       }
       function renderExpansionLibrary() {
@@ -8022,15 +8194,15 @@ SOFTWARE.
           .map((pack) => {
             const instruments = Object.entries(pack.instruments);
             const kits = Object.entries(pack.kits);
-            return `<details class="library-category" open><summary>${escapeHtml(pack.name)}</summary><div class="pack-summary"><strong>${escapeHtml(pack.name)}</strong><span>${instruments.length} patches · ${kits.length} kits · ${pack.grooves.length} MIDI grooves · stored locally</span></div>${instruments
+            return `<details class="library-category" open><summary><span class="pack-genre-badge" style="--pack-accent:${escapeHtml(pack.color)}">${escapeHtml(pack.genre)}</span>${escapeHtml(pack.name)}</summary><div class="pack-summary" style="--pack-accent:${escapeHtml(pack.color)}"><strong>${escapeHtml(pack.name)}</strong><span>${escapeHtml(pack.author || "Independent producer")} · ${escapeHtml(pack.genre)}</span>${pack.description ? `<span>${escapeHtml(pack.description)}</span>` : ""}<span>${instruments.length} patches · ${kits.length} kits · ${pack.grooves.length} MIDI grooves · stored locally</span></div>${instruments
               .map(
                 ([id, definition], index) =>
-                  `<div class="library-item" data-instrument-preset="${escapeHtml(id)}" style="--item-color:${TRACK_COLORS[index % TRACK_COLORS.length]};cursor:pointer"><span class="library-swatch"></span><span class="library-item-text"><span class="library-item-name">${escapeHtml(definition.name)}</span><span class="library-item-meta">${definition.kind === "synth" ? "Expansion synth patch" : `Expansion · ${escapeHtml(definition.recipe)} recipe`}</span></span><button class="preview-button" data-instrument-preview="${escapeHtml(id)}" title="Preview ${escapeHtml(definition.name)}">▶</button></div>`,
+                  `<div class="library-item" data-instrument-preset="${escapeHtml(id)}" style="--item-color:${escapeHtml(pack.color)};cursor:pointer"><span class="library-swatch"></span><span class="library-item-text"><span class="library-item-name">${escapeHtml(definition.name)}</span><span class="library-item-meta">${definition.kind === "synth" ? "Expansion synth patch" : `Expansion · ${escapeHtml(definition.recipe)} recipe`}</span></span><button class="preview-button" data-instrument-preview="${escapeHtml(id)}" title="Preview ${escapeHtml(definition.name)}">▶</button></div>`,
               )
               .join("")}${kits
               .map(
                 ([id, kit]) =>
-                  `<div class="library-item" style="--item-color:var(--amber)"><span class="library-swatch"></span><span class="library-item-text"><span class="library-item-name">${escapeHtml(kit.name)}</span><span class="library-item-meta">Procedural drum recipe</span></span><button class="preview-button" data-kit-apply="${escapeHtml(id)}" title="Apply to selected drum track">＋</button></div>`,
+                  `<div class="library-item" style="--item-color:${escapeHtml(pack.color)}"><span class="library-swatch"></span><span class="library-item-text"><span class="library-item-name">${escapeHtml(kit.name)}</span><span class="library-item-meta">Procedural drum recipe · ${escapeHtml(kit.baseKit || "acoustic")} base</span></span><button class="preview-button" data-kit-apply="${escapeHtml(id)}" title="Apply to selected drum track">＋</button></div>`,
               )
               .join("")}${pack.grooves
               .map(
@@ -8101,6 +8273,427 @@ SOFTWARE.
         engine.syncGraph();
         renderAll();
         toast(`${groove.name} added to timeline`);
+      }
+      function trackPatchModified(track) {
+        const defaults = defaultTrack(track.type, 0);
+        return [
+          "instrument",
+          "kit",
+          "waveform",
+          "adsr",
+          "filter",
+          "lfo",
+          "saturation",
+          "sample",
+        ].some(
+          (key) => JSON.stringify(track[key]) !== JSON.stringify(defaults[key]),
+        );
+      }
+      function exportTrackPatch(track, includeWaveform = false) {
+        const patch = {
+          adsr: clone(track.adsr),
+          filter: clone(track.filter),
+          lfo: clone(track.lfo),
+          saturation: clone(track.saturation),
+          sample: clone(track.sample),
+        };
+        if (includeWaveform) patch.waveform = track.waveform;
+        return patch;
+      }
+      function defaultExpansionKitRecipe(baseKit) {
+        const durations = {
+          kick: baseKit === "808" ? 1.25 : 0.65,
+          snare: 0.48,
+          hihat: baseKit === "lofi" ? 0.12 : 0.22,
+          clap: 0.42,
+          tom: 0.65,
+          crash: 2.1,
+        };
+        return Object.fromEntries(
+          DRUM_VOICES.map((voice) => [
+            voice.id,
+            {
+              duration: durations[voice.id],
+              pitch: 1,
+              decay: 1,
+              noise: 1,
+              drive: 1,
+            },
+          ]),
+        );
+      }
+      function findPackRegion(regionId) {
+        for (const track of state.tracks) {
+          const region = track.regions.find((item) => item.id === regionId);
+          if (region) return { track, region };
+        }
+        return null;
+      }
+      function selectedPackAssetIds(kind) {
+        return [
+          ...document.querySelectorAll(`[data-pack-asset="${kind}"]:checked`),
+        ].map((input) => input.value);
+      }
+      function grooveInstrumentForExport(track, instrumentKeys) {
+        if (instrumentKeys.has(track.id)) return instrumentKeys.get(track.id);
+        const definition = INSTRUMENTS[track.instrument];
+        if (!definition) return "synth";
+        if (definition.packId)
+          return definition.kind === "sample"
+            ? definition.recipe || "grand"
+            : "synth";
+        return track.instrument;
+      }
+      function grooveKitForExport(track, kitKeys) {
+        if (kitKeys.has(track.id)) return kitKeys.get(track.id);
+        const definition = KITS[track.kit];
+        if (definition?.packId) return definition.baseKit || "acoustic";
+        return track.kit || "acoustic";
+      }
+      function buildExpansionPackFromSession() {
+        if (!$("packTitle"))
+          throw new Error("Open Sound Pack Creator before building a pack.");
+        const title = $("packTitle").value.trim();
+        if (!title) throw new Error("Give the pack a title before exporting.");
+        const instrumentIds = selectedPackAssetIds("instrument");
+        const kitIds = selectedPackAssetIds("kit");
+        const regionIds = selectedPackAssetIds("region");
+        if (!instrumentIds.length && !kitIds.length && !regionIds.length)
+          throw new Error(
+            "Select at least one instrument patch, drum kit, or MIDI region.",
+          );
+        if (
+          instrumentIds.length > 32 ||
+          kitIds.length > 16 ||
+          regionIds.length > 64
+        )
+          throw new Error(
+            "Packs support up to 32 patches, 16 kits, and 64 MIDI grooves.",
+          );
+        const color = /^#[0-9a-f]{6}$/i.test($("packAccent").value)
+          ? $("packAccent").value
+          : "#55e6ff";
+        const pack = {
+          format: "muzuka-pack",
+          version: 1,
+          id: packSlug(title),
+          name: title,
+          author: $("packAuthor").value.trim().slice(0, 80),
+          genre: $("packGenre").value,
+          description: $("packDescription").value.trim().slice(0, 240),
+          color,
+          instruments: {},
+          kits: {},
+          grooves: [],
+        };
+        const instrumentKeys = new Map();
+        const kitKeys = new Map();
+        instrumentIds.forEach((trackId) => {
+          const track = state.tracks.find((item) => item.id === trackId);
+          if (!track || track.type !== "synth")
+            throw new Error(
+              "A selected instrument track is no longer available.",
+            );
+          const key = `track-${track.id}`;
+          instrumentKeys.set(track.id, key);
+          const definition = INSTRUMENTS[track.instrument];
+          if (isSynthInstrument(track))
+            pack.instruments[key] = {
+              name: `${track.name} Patch`,
+              kind: "synth",
+              patch: exportTrackPatch(track, true),
+            };
+          else
+            pack.instruments[key] = {
+              name: `${track.name} Patch`,
+              kind: "sample",
+              recipe:
+                definition?.recipe ||
+                ([
+                  "grand",
+                  "epiano",
+                  "bass",
+                  "pad",
+                  "pluck",
+                  "guitar",
+                  "strings",
+                ].includes(track.instrument)
+                  ? track.instrument
+                  : "grand"),
+              bases: clone(definition?.bases || [36, 48, 60, 72]),
+              duration: definition?.duration || 2.8,
+              gate: Boolean(definition?.gate),
+              patch: exportTrackPatch(track),
+            };
+        });
+        kitIds.forEach((trackId) => {
+          const track = state.tracks.find((item) => item.id === trackId);
+          if (!track || track.type !== "drum")
+            throw new Error("A selected drum track is no longer available.");
+          const key = `kit-${track.id}`;
+          kitKeys.set(track.id, key);
+          const definition = KITS[track.kit] || KITS.acoustic;
+          const baseKit =
+            definition.baseKit ||
+            (["acoustic", "808", "lofi"].includes(track.kit)
+              ? track.kit
+              : "acoustic");
+          pack.kits[key] = {
+            name: `${track.name} Kit`,
+            baseKit,
+            recipe: definition.recipe
+              ? clone(definition.recipe)
+              : defaultExpansionKitRecipe(baseKit),
+          };
+        });
+        regionIds.forEach((regionId) => {
+          const found = findPackRegion(regionId);
+          if (!found || found.region.type !== "midi")
+            throw new Error("A selected MIDI region is no longer available.");
+          const { track, region } = found;
+          if (region.notes.length > 1024)
+            throw new Error(
+              `${region.name || track.name} exceeds the 1024-note pack limit.`,
+            );
+          pack.grooves.push({
+            id: region.id,
+            name: region.name || `${track.name} Groove`,
+            beats: region.length,
+            trackType: track.type === "drum" ? "drum" : "synth",
+            instrument: grooveInstrumentForExport(track, instrumentKeys),
+            kit: grooveKitForExport(track, kitKeys),
+            color: track.color,
+            notes: region.notes.map((note) => ({
+              pitch: note.pitch,
+              start: note.start,
+              duration: note.duration,
+              velocity: note.velocity,
+            })),
+          });
+        });
+        return pack;
+      }
+      function packCreatorAssetRow(
+        kind,
+        id,
+        title,
+        meta,
+        checked,
+        preview = false,
+        disabled = false,
+      ) {
+        return `<div class="pack-asset"><label><input type="checkbox" data-pack-asset="${kind}" value="${escapeHtml(id)}" ${checked ? "checked" : ""} ${disabled ? "disabled" : ""}><span><strong>${escapeHtml(title)}</strong><small>${escapeHtml(meta)}</small></span></label>${preview ? `<button class="preview-button" type="button" data-pack-preview-region="${escapeHtml(id)}" title="Preview MIDI region" ${disabled ? "disabled" : ""}>▶</button>` : ""}</div>`;
+      }
+      function packCreatorHtml() {
+        const instruments = state.tracks.filter(
+          (track) => track.type === "synth",
+        );
+        const kits = state.tracks.filter((track) => track.type === "drum");
+        const regions = state.tracks.flatMap((track) =>
+          track.regions
+            .filter((region) => region.type === "midi")
+            .map((region) => ({ track, region })),
+        );
+        const title =
+          state.name === "Muzuka Neon Sketch"
+            ? "Neon Nights Vol. 1"
+            : state.name;
+        const genres = [
+          "Lo-Fi",
+          "Synthwave",
+          "Trap",
+          "House",
+          "Ambient",
+          "Custom",
+        ];
+        const selected =
+          instruments.filter(trackPatchModified).length +
+          kits.filter(trackPatchModified).length;
+        return `<button class="icon-button modal-close" data-close-modal aria-label="Close">×</button><h2>Sound Pack Creator</h2><p>Bundle current-session patches, drum recipes, and MIDI regions into a shareable Muzuka Expansion Pack.</p><form id="packCreatorForm"><div class="pack-creator-grid"><section class="pack-creator-section"><h3>Pack Metadata</h3><label class="field">Pack Title<input id="packTitle" type="text" maxlength="80" required value="${escapeHtml(title)}"></label><label class="field">Author / Producer Name<input id="packAuthor" type="text" maxlength="80" placeholder="Producer or alias"></label></section><section class="pack-creator-section"><h3>Style & Notes</h3><label class="field">Genre Tag<select id="packGenre">${genres
+          .map(
+            (genre) =>
+              `<option value="${genre}" ${genre === "Custom" ? "selected" : ""}>${genre}</option>`,
+          )
+          .join(
+            "",
+          )}</select></label><label class="field">Accent Color<input id="packAccent" type="color" value="#55e6ff"></label><label class="field">Short Description<textarea id="packDescription" maxlength="240" placeholder="A short note about this pack"></textarea></label></section><section class="pack-creator-section"><div class="pack-asset-toolbar"><h3>Instrument Patches</h3><span><button class="tool-button" type="button" data-pack-select="instrument" data-select-value="true">All</button><button class="tool-button" type="button" data-pack-select="instrument" data-select-value="false">Clear</button></span></div><div class="pack-asset-list">${
+          instruments
+            .map((track) => {
+              const modified = trackPatchModified(track);
+              return packCreatorAssetRow(
+                "instrument",
+                track.id,
+                track.name,
+                `${INSTRUMENTS[track.instrument]?.name || track.instrument} · ${modified ? "Modified" : "Factory"} · filter ${Math.round(track.filter.frequency)} Hz`,
+                modified,
+              );
+            })
+            .join("") ||
+          '<p class="pro-fine">No instrument tracks in this session.</p>'
+        }</div></section><section class="pack-creator-section"><div class="pack-asset-toolbar"><h3>Drum Kits</h3><span><button class="tool-button" type="button" data-pack-select="kit" data-select-value="true">All</button><button class="tool-button" type="button" data-pack-select="kit" data-select-value="false">Clear</button></span></div><div class="pack-asset-list">${
+          kits
+            .map((track) => {
+              const modified = trackPatchModified(track);
+              const definition = KITS[track.kit];
+              return packCreatorAssetRow(
+                "kit",
+                track.id,
+                track.name,
+                `${definition?.name || track.kit} · ${definition?.baseKit || track.kit} base · ${modified ? "Modified" : "Factory"}`,
+                modified,
+              );
+            })
+            .join("") ||
+          '<p class="pro-fine">No drum tracks in this session.</p>'
+        }</div></section><section class="pack-creator-section" style="grid-column:1/-1"><div class="pack-asset-toolbar"><h3>MIDI Clips & Loops</h3><span><button class="tool-button" type="button" data-pack-select="region" data-select-value="true">All</button><button class="tool-button" type="button" data-pack-select="region" data-select-value="false">Clear</button></span></div><div class="pack-asset-list">${
+          regions
+            .map(({ track, region }, index) => {
+              const disabled = region.notes.length > 1024;
+              return packCreatorAssetRow(
+                "region",
+                region.id,
+                region.name || `${track.name} · Region ${index + 1}`,
+                `${track.name} · ${region.length} beats · ${region.notes.length} notes${disabled ? " · over 1024-note limit" : ""}`,
+                false,
+                true,
+                disabled,
+              );
+            })
+            .join("") ||
+          '<p class="pro-fine">No MIDI regions in this session.</p>'
+        }</div></section></div><p class="pro-fine">Exports parameter and MIDI data only. Recorded or imported audio buffers are not embedded. Select a track’s patch or kit alongside its MIDI regions to preserve their exact sound.</p><div class="pack-creator-footer"><label><input id="packTestInstall" type="checkbox"> Test Install in My Library</label><button id="generatePackBtn" class="tool-button accent" type="submit">Generate & Download .json Pack</button><span id="packCreatorStatus" class="pack-creator-status" role="status">${selected} selected · ${escapeHtml(packSlug(title))}.json</span></div></form>`;
+      }
+      function updatePackCreatorStatus() {
+        const status = $("packCreatorStatus");
+        if (!status) return;
+        const count = ["instrument", "kit", "region"].reduce(
+          (sum, kind) => sum + selectedPackAssetIds(kind).length,
+          0,
+        );
+        const title = $("packTitle")?.value.trim() || "pack";
+        status.textContent = `${count} selected · ${packSlug(title)}.json`;
+      }
+      let packPreviewSources = [];
+      function stopPackPreview() {
+        for (const source of packPreviewSources) {
+          try {
+            source.stop();
+          } catch {}
+        }
+        packPreviewSources = [];
+      }
+      async function previewPackRegion(regionId) {
+        const found = findPackRegion(regionId);
+        if (
+          !found ||
+          found.region.type !== "midi" ||
+          !found.region.notes.length
+        ) {
+          toast("This MIDI region has no notes to preview.", "error");
+          return false;
+        }
+        stopPackPreview();
+        engine.pause();
+        showcasePlayer.pause();
+        updateShowcaseControls();
+        await engine.ensure();
+        const start = engine.context.currentTime + 0.03;
+        const secondsPerBeat = 60 / state.bpm;
+        found.region.notes.slice(0, 256).forEach((note) => {
+          const sources = playNote(
+            engine.context,
+            engine.graph,
+            state,
+            found.track,
+            note,
+            start + note.start * secondsPerBeat,
+            note.duration,
+            (source, cleanup) => engine.register(source, cleanup),
+          );
+          sources.forEach((source) => {
+            packPreviewSources.push(source);
+            source.addEventListener(
+              "ended",
+              () => {
+                packPreviewSources = packPreviewSources.filter(
+                  (item) => item !== source,
+                );
+              },
+              { once: true },
+            );
+          });
+        });
+        if (found.region.notes.length > 256)
+          toast("Previewing the first 256 notes · export includes up to 1024");
+        return true;
+      }
+      function generateExpansionPackDownload() {
+        try {
+          const pack = normalizeExpansionPack(buildExpansionPackFromSession());
+          downloadBlob(
+            new Blob([JSON.stringify(pack, null, 2)], {
+              type: "application/json",
+            }),
+            `${packSlug(pack.name)}.json`,
+          );
+          if ($("packTestInstall").checked) {
+            registerExpansionPack(pack);
+            renderLibrary();
+            renderAll();
+            $("library").classList.remove("collapsed");
+            updateTransportUI();
+            closeModal();
+            toast(`${pack.name} downloaded and installed in your library`);
+          } else {
+            $("packCreatorStatus").textContent =
+              `Downloaded ${packSlug(pack.name)}.json · ${Object.keys(pack.instruments).length} patches · ${Object.keys(pack.kits).length} kits · ${pack.grooves.length} grooves`;
+            toast(`${pack.name} downloaded`);
+          }
+          return pack;
+        } catch (error) {
+          if ($("packCreatorStatus"))
+            $("packCreatorStatus").textContent = error.message;
+          toast(error.message, "error");
+          return null;
+        }
+      }
+      function openPackCreator() {
+        stopPackPreview();
+        openModal("pack-creator");
+      }
+      function bindPackCreatorEvents() {
+        $("createPackBtn").addEventListener("click", openPackCreator);
+        $("modal").addEventListener("submit", (event) => {
+          if (event.target.id !== "packCreatorForm") return;
+          event.preventDefault();
+          generateExpansionPackDownload();
+        });
+        $("modal").addEventListener("click", (event) => {
+          const preview = event.target.closest("[data-pack-preview-region]");
+          if (preview) {
+            previewPackRegion(preview.dataset.packPreviewRegion).catch(
+              (error) => toast(error.message, "error"),
+            );
+            return;
+          }
+          const button = event.target.closest("[data-pack-select]");
+          if (!button) return;
+          const kind = button.dataset.packSelect;
+          const checked = button.dataset.selectValue === "true";
+          document
+            .querySelectorAll(`[data-pack-asset="${kind}"]`)
+            .forEach((input) => {
+              if (!input.disabled) input.checked = checked;
+            });
+          updatePackCreatorStatus();
+        });
+        $("modal").addEventListener("input", (event) => {
+          if (
+            event.target.matches("[data-pack-asset]") ||
+            event.target.id === "packTitle"
+          )
+            updatePackCreatorStatus();
+        });
       }
       function initMonetizationState() {
         proActivation = loadProActivation();
@@ -8173,6 +8766,7 @@ SOFTWARE.
         } else if (type === "typing") modal.innerHTML = typingModalHtml();
         else if (type === "pro") modal.innerHTML = proModalHtml();
         else if (type === "packs") modal.innerHTML = expansionStoreHtml();
+        else if (type === "pack-creator") modal.innerHTML = packCreatorHtml();
         else if (type === "shortcuts")
           modal.innerHTML = `<button class="icon-button modal-close" data-close-modal>×</button><h2>Keyboard Shortcuts</h2><div class="shortcut-grid">${[
             ["Space", "Play / Stop"],
@@ -8201,12 +8795,14 @@ SOFTWARE.
           modal.innerHTML = `<button class="icon-button modal-close" data-close-modal>×</button><h2>Muzuka · ムザカ</h2><p>A zero-dependency, single-file browser digital audio workstation built with the native Web Audio API.</p><h3>MIT License</h3><p>Copyright © 2026 Muzuka contributors</p><p>Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the “Software”), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:</p><p>The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.</p><p>THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</p><h3>Audio & Privacy</h3><p>Built-in instruments, impulse responses, and loops are generated locally from mathematical synthesis; no built-in audio files or external samples are included. Audio you import or record is processed locally, and you are responsible for having the rights to use it. Projects, expansion packs, and the minimal Pro activation flag stay on this device unless you export them. Muzuka uses zero cookies, zero analytics, and zero audio uploads. Optional Pro verification sends only license-verification fields to a configured HTTPS endpoint; store and support links open only when clicked. Browser-only activation is not tamper-proof DRM, and Lemon Squeezy, Gumroad, and other provider secret keys must never be embedded in this file.</p><p>The MIT notice is embedded at the top of this file and in the accompanying LICENSE file.</p>`;
         ui.modalType = type;
         modal.classList.toggle("engine-modal", type === "engine");
+        modal.classList.toggle("pack-creator-modal", type === "pack-creator");
         $("modalBackdrop").hidden = false;
         if (type === "engine") requestAnimationFrame(drawEngineEditor);
         if (type === "pro" && !isProActive())
           requestAnimationFrame(() => $("proLicenseInput")?.focus());
       }
       function closeModal() {
+        stopPackPreview();
         for (const code of [...engine.live.keys()]) engine.liveNoteOff(code);
         ui.modalType = null;
         $("modalBackdrop").hidden = true;
@@ -11634,6 +12230,7 @@ SOFTWARE.
       bindStage2Events();
       bindStage3Events();
       bindMonetizationEvents();
+      bindPackCreatorEvents();
       initPersistence();
       renderAll();
       syncProUI();
@@ -11675,6 +12272,12 @@ SOFTWARE.
           normalize: normalizeExpansionPack,
           list: () => clone(expansionPacks),
           grooves: GROOVES,
+        },
+        packCreator: {
+          open: openPackCreator,
+          build: buildExpansionPackFromSession,
+          generate: generateExpansionPackDownload,
+          preview: previewPackRegion,
         },
       };
       function createShowcaseProject() {
