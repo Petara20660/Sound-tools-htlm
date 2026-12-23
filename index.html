@@ -1149,6 +1149,26 @@
           height: 66px;
         }
       }
+      .engine-icon{color:var(--cyan);flex:none}
+      .engine-modal{width:min(860px,96vw)}
+      .engine-heading{display:flex;justify-content:space-between;align-items:start;border-bottom:1px solid var(--line);padding-bottom:12px}
+      .engine-heading h2{margin:0}
+      .engine-heading p{margin:4px 0 0}
+      .engine-heading>span{color:var(--cyan);font:11px ui-monospace,monospace;letter-spacing:2px}
+      .engine-section-title{margin:16px 0 8px;color:var(--amber);font-size:9px;letter-spacing:2px}
+      .engine-knob-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+      .engine-knob-wrap{display:flex;flex-direction:column;align-items:center;gap:3px;background:#151a24;border:1px solid #303a4b;border-radius:8px;padding:8px}
+      .engine-knob-wrap strong{font-size:10px;color:#dbe2ee}
+      .engine-knob-wrap span{font:9px ui-monospace,monospace;color:var(--muted)}
+      .engine-knob{width:84px;height:84px;cursor:ns-resize;touch-action:none}
+      .engine-route{display:flex;align-items:end;gap:12px;margin-top:12px;flex-wrap:wrap}
+      .engine-route>span{margin-right:auto;color:var(--muted);font:10px ui-monospace,monospace}
+      .engine-waveform{display:block;width:100%;height:130px;background:#0c1119;border:1px solid #303a4b;border-radius:7px;cursor:ew-resize;touch-action:none}
+      .mastering-chain{display:flex;flex-direction:column;gap:6px;padding:8px;border:1px solid #3b4658;border-radius:7px;background:#151a24}
+      .mastering-chain>strong{color:var(--amber);font-size:9px;letter-spacing:1px}
+      .loudness-meter{display:grid;grid-template-columns:1fr 1fr;gap:4px;color:var(--cyan);font:9px ui-monospace,monospace}
+      .loudness-meter .meter{grid-column:1/-1;height:7px}
+      @media(max-width:700px){.engine-knob-grid{grid-template-columns:repeat(2,1fr)}}
     </style>
   </head>
   <body>
@@ -1742,6 +1762,8 @@
             release: 0.2,
           },
           saturation: { drive: 0, wet: 0 },
+          lfo: { rate: 2, depth: 0, destination: "pitch" },
+          sample: { trimStart: 0, trimEnd: 1, reverse: false },
           regions: [],
         };
       }
@@ -1892,6 +1914,7 @@
           snap: 0.25,
           zoom: 1,
           masterVolume: 0.8,
+          mastering: normalizeMastering(null),
           metronome: false,
           recordArmed: false,
           loop: { enabled: true, start: 0, end: 8 },
@@ -1923,6 +1946,7 @@
               : clamp(Number(data.snap) || 0.25, 0.25, 16),
           zoom: clamp(Number(data.zoom) || 1, 0.45, 2.8),
           masterVolume: clamp(Number(data.masterVolume ?? 0.8), 0, 1.2),
+          mastering: normalizeMastering(data.mastering),
           metronome: Boolean(data.metronome),
           recordArmed: false,
           loop: {
@@ -2554,6 +2578,11 @@
         const saturationWet = context.createGain();
         const output = context.createGain();
         const analyser = context.createAnalyser();
+        const lfo = context.createOscillator();
+        const lfoDepth = context.createGain();
+        lfo.type = "sine";
+        lfo.connect(lfoDepth);
+        lfo.start(context.currentTime);
         low.type = "lowshelf";
         low.frequency.value = 220;
         mid.type = "peaking";
@@ -2606,6 +2635,9 @@
           saturationWet,
           output,
           analyser,
+          lfo,
+          lfoDepth,
+          lfoDestination: null,
           reverbDecay: -1,
           saturationDrive: -1,
         };
@@ -2644,6 +2676,13 @@
           set(nodes.panner.positionY, 0);
           set(nodes.panner.positionZ, 1 - Math.abs(track.pan));
         }
+        set(nodes.lfo.frequency, track.lfo.rate);
+        set(nodes.lfoDepth.gain, track.lfo.depth * (track.lfo.destination === "filter" ? 5000 : 100));
+        if (nodes.lfoDestination !== track.lfo.destination) {
+          nodes.lfoDepth.disconnect();
+          if (track.lfo.destination === "filter") nodes.lfoDepth.connect(nodes.filter.frequency);
+          nodes.lfoDestination = track.lfo.destination;
+        }
         const dynamics = track.dynamics;
         set(
           nodes.compressor.threshold,
@@ -2670,27 +2709,10 @@
       function createGraph(context, project) {
         const masterInput = context.createGain();
         const masterGain = context.createGain();
-        const masterLimiter = context.createDynamicsCompressor();
-        const masterAnalyser = context.createAnalyser();
-        masterLimiter.threshold.value = -8;
-        masterLimiter.knee.value = 4;
-        masterLimiter.ratio.value = 16;
-        masterLimiter.attack.value = 0.003;
-        masterLimiter.release.value = 0.2;
-        masterInput.connect(masterGain);
-        masterGain.connect(masterLimiter);
-        masterLimiter.connect(masterAnalyser);
-        masterAnalyser.connect(context.destination);
-        masterAnalyser.fftSize = 2048;
-        masterAnalyser.smoothingTimeConstant = 0.72;
         masterGain.gain.value = project.masterVolume;
-        const graph = {
-          masterInput,
-          masterGain,
-          masterLimiter,
-          masterAnalyser,
-          tracks: new Map(),
-        };
+        masterInput.connect(masterGain);
+        const mastering = buildMasteringChain(context, project, masterGain);
+        const graph = { masterInput, masterGain, ...mastering, tracks: new Map() };
         project.tracks.forEach((track) =>
           graph.tracks.set(
             track.id,
@@ -2724,7 +2746,8 @@
             DRUM_VOICES[0];
           const source = context.createBufferSource();
           const gain = context.createGain();
-          source.buffer = getDrumBuffer(context, track.kit, voice.id, velocity);
+          source.buffer = processSampleBuffer(context, getDrumBuffer(context, track.kit, voice.id, velocity), track.sample, `${track.id}:drum:${track.kit}:${voice.id}:${velocityLayer(velocity)}`);
+          if (track.lfo.destination === "pitch" && track.lfo.depth > 0 && source.detune) nodes.lfoDepth.connect(source.detune);
           gain.gain.value = velocity;
           source.connect(gain);
           gain.connect(nodes.input);
@@ -2762,6 +2785,7 @@
             oscillator.type = track.waveform;
             oscillator.frequency.value = midiFrequency(note.pitch);
             oscillator.detune.value = detune;
+            if (track.lfo.destination === "pitch" && track.lfo.depth > 0) nodes.lfoDepth.connect(oscillator.detune);
             oscillator.connect(gain);
             registerSource(oscillator, () => {
               oscillator.disconnect();
@@ -2773,16 +2797,18 @@
             );
           });
         } else {
-          const { buffer, rate, definition } = getPitchedBuffer(
+          const { buffer: rawBuffer, rate, definition } = getPitchedBuffer(
             context,
             track.instrument,
             note.pitch,
             velocity,
           );
+          const buffer = processSampleBuffer(context, rawBuffer, track.sample, `${track.id}:${track.instrument}:${note.pitch}:${velocityLayer(velocity)}`);
           const source = context.createBufferSource();
           const gain = context.createGain();
           source.buffer = buffer;
           source.playbackRate.value = rate;
+          if (track.lfo.destination === "pitch" && track.lfo.depth > 0 && source.detune) nodes.lfoDepth.connect(source.detune);
           source.connect(gain);
           gain.connect(nodes.input);
           gain.gain.value = 0.9;
@@ -2945,6 +2971,7 @@
             this.context.currentTime,
             0.015,
           );
+          applyMasteringNodes(this.context, this.graph, state);
           if (this.playing)
             this.scheduleAutomation(
               this.rawPosition(),
@@ -2958,6 +2985,7 @@
             this.graph.masterInput.disconnect();
             this.graph.masterGain.disconnect();
             this.graph.masterLimiter.disconnect();
+            this.graph.masterBrickwall.disconnect();
             for (const nodes of this.graph.tracks.values()) {
               nodes.input.disconnect();
               nodes.output.disconnect();
@@ -3676,7 +3704,7 @@
               (
                 track,
               ) => `<div class="track-header ${track.id === ui.selectedTrackId ? "selected" : ""}" data-track-id="${escapeHtml(track.id)}" style="--track-color:${track.color}">
- <div class="track-line"><input class="track-name" data-field="name" value="${escapeHtml(track.name)}" aria-label="Track name"><span class="track-type">${track.type === "drum" ? "DRUM" : track.type === "audio" ? "AUDIO" : escapeHtml(INSTRUMENTS[track.instrument]?.name || "SYNTH")}</span></div>
+ <div class="track-line"><button class="mini-button engine-icon" data-action="engine" title="Open Muzuka Engine" ${track.type === "audio" ? "disabled" : ""}>◈</button><input class="track-name" data-field="name" value="${escapeHtml(track.name)}" aria-label="Track name"><span class="track-type">${track.type === "drum" ? "DRUM" : track.type === "audio" ? "AUDIO" : escapeHtml(INSTRUMENTS[track.instrument]?.name || "SYNTH")}</span></div>
  <div class="track-line"><button class="mini-button ${track.mute ? "active" : ""}" data-action="mute" title="Mute">M</button><button class="mini-button ${track.solo ? "active" : ""}" data-action="solo" title="Solo">S</button><button class="mini-button ${track.armed ? "active" : ""}" data-action="arm" title="Arm recording / microphone">●</button><button class="mini-button" data-action="add-region" title="Add region" ${track.type === "audio" ? "disabled" : ""}>＋</button><button class="mini-button delete-track" data-action="delete-track" title="Delete track">×</button></div>
  <div class="track-line"><span class="fader-label">V</span><input data-field="volume" type="range" min="0" max="1.2" step="0.01" value="${track.volume}" aria-label="${escapeHtml(track.name)} volume"><span class="fader-label">P</span><input data-field="pan" type="range" min="-1" max="1" step="0.01" value="${track.pan}" aria-label="${escapeHtml(track.name)} pan"></div></div>`,
             )
@@ -4520,7 +4548,7 @@
  <details><summary style="cursor:pointer;color:var(--muted)">Delay / Reverb</summary><label class="field">Delay Time<input data-delay="time" type="range" min="0.02" max="1.5" step="0.01" value="${track.delay.time}"></label><label class="field">Feedback<input data-delay="feedback" type="range" min="0" max="0.85" step="0.01" value="${track.delay.feedback}"></label><label class="field">Delay Wet<input data-delay="wet" type="range" min="0" max="1" step="0.01" value="${track.delay.wet}"></label><label class="field">Reverb Wet<input data-reverb="wet" type="range" min="0" max="1" step="0.01" value="${track.reverb.wet}"></label><label class="field">Reverb Decay<input data-reverb="decay" type="range" min="0.2" max="5" step="0.1" value="${track.reverb.decay}"></label></details>${renderChannelProControls(track)}</section>`,
             )
             .join("") +
-          `<section style="min-width:240px;background:#1a1e27;border:1px solid #465066;border-top:3px solid var(--cyan);border-radius:7px;padding:10px;display:flex;flex-direction:column;gap:10px"><strong>MASTER OUT · FFT</strong><canvas id="spectrumCanvas" class="spectrum-canvas" aria-label="Master spectrum analyzer"></canvas><div class="meter" style="height:100px;transform:rotate(180deg)"><div class="meter-fill" data-meter="master" style="transform-origin:center bottom;transform:scaleY(0)"></div></div><label class="field">Master Volume<input data-master-volume type="range" min="0" max="1.2" step="0.01" value="${state.masterVolume}"></label><span style="color:var(--muted);font-size:10px">Stereo · 32-bit float engine<br>WAV export · 16-bit PCM</span></section>`;
+          `<section style="min-width:240px;background:#1a1e27;border:1px solid #465066;border-top:3px solid var(--cyan);border-radius:7px;padding:10px;display:flex;flex-direction:column;gap:10px"><strong>MASTER OUT · FFT</strong><canvas id="spectrumCanvas" class="spectrum-canvas" aria-label="Master spectrum analyzer"></canvas>${renderMasteringControls()}<div class="meter" style="height:100px;transform:rotate(180deg)"><div class="meter-fill" data-meter="master" style="transform-origin:center bottom;transform:scaleY(0)"></div></div><label class="field">Master Volume<input data-master-volume type="range" min="0" max="1.2" step="0.01" value="${state.masterVolume}"></label><span style="color:var(--muted);font-size:10px">Stereo · 32-bit float engine<br>WAV export · 16-bit PCM</span></section>`;
       }
       function renderLibrary() {
         const categories = [...new Set(LOOPS.map((loop) => loop.category))];
@@ -4579,7 +4607,8 @@
       }
       function openModal(type) {
         const modal = $("modal");
-        if (type === "typing") modal.innerHTML = typingModalHtml();
+        if (type === "engine") modal.innerHTML = engineModalHtml(selectedTrack());
+        else if (type === "typing") modal.innerHTML = typingModalHtml();
         else if (type === "shortcuts")
           modal.innerHTML = `<button class="icon-button modal-close" data-close-modal>×</button><h2>Keyboard Shortcuts</h2><div class="shortcut-grid">${[
             ["Space", "Play / Stop"],
@@ -4607,7 +4636,9 @@
         else
           modal.innerHTML = `<button class="icon-button modal-close" data-close-modal>×</button><h2>Muzuka · ムザカ</h2><p>A zero-dependency, single-file browser digital audio workstation built with the native Web Audio API.</p><h3>MIT License</h3><p>Copyright © 2026 Muzuka contributors</p><p>Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the “Software”), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:</p><p>The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.</p><p>THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</p><h3>Audio & Privacy</h3><p>All instruments, impulse responses, and loops are synthesized locally. Muzuka makes no network requests and stores no personal data. Project JSON and WAV files are created directly in your browser.</p>`;
         ui.modalType = type;
+        modal.classList.toggle("engine-modal", type === "engine");
         $("modalBackdrop").hidden = false;
+        if (type === "engine") requestAnimationFrame(drawEngineEditor);
       }
       function closeModal() {
         for (const code of [...engine.live.keys()]) engine.liveNoteOff(code);
@@ -4834,6 +4865,8 @@
         updateMeters();
         audioRecorder.update();
         drawSpectrum();
+        updateLoudness();
+        if (ui.modalType === "engine") drawEngineEditor();
         if (engine.playing || ui.dirty) {
           drawTimeline();
           if (ui.bottomView === "editor") {
@@ -4963,6 +4996,10 @@
           const action = event.target.dataset.action;
           if (!action) {
             selectTrack(track.id);
+            return;
+          }
+          if (action === "engine") {
+            openEngine(track);
             return;
           }
           if (action === "add-region") {
@@ -5514,6 +5551,17 @@
           drive: clamp(Number(rawTrack.saturation?.drive) || 0, 0, 1),
           wet: clamp(Number(rawTrack.saturation?.wet) || 0, 0, 1),
         };
+        track.lfo = {
+          rate: clamp(Number(rawTrack.lfo?.rate ?? 2), 0.05, 20),
+          depth: clamp(Number(rawTrack.lfo?.depth) || 0, 0, 1),
+          destination: rawTrack.lfo?.destination === "filter" ? "filter" : "pitch",
+        };
+        track.sample = {
+          trimStart: clamp(Number(rawTrack.sample?.trimStart) || 0, 0, 0.95),
+          trimEnd: clamp(Number(rawTrack.sample?.trimEnd ?? 1), 0.05, 1),
+          reverse: Boolean(rawTrack.sample?.reverse),
+        };
+        if (track.sample.trimEnd <= track.sample.trimStart + 0.05) track.sample.trimEnd = Math.min(1, track.sample.trimStart + 0.05);
       }
       function automationValueAt(points, beat, fallback) {
         if (!points.length) return fallback;
@@ -6632,6 +6680,287 @@
         );
         updateHistoryUI();
       }
+      const processedSampleCaches = new WeakMap();
+      const ENGINE_KNOBS = {
+        attack: { label: "Attack", min: 0.001, max: 2, step: 0.001, get: (t) => t.adsr.attack, set: (t, v) => (t.adsr.attack = v), format: (v) => `${Math.round(v * 1000)} ms` },
+        decay: { label: "Decay", min: 0.01, max: 2, step: 0.01, get: (t) => t.adsr.decay, set: (t, v) => (t.adsr.decay = v), format: (v) => `${Math.round(v * 1000)} ms` },
+        sustain: { label: "Sustain", min: 0, max: 1, step: 0.01, get: (t) => t.adsr.sustain, set: (t, v) => (t.adsr.sustain = v), format: (v) => `${Math.round(v * 100)}%` },
+        release: { label: "Release", min: 0.02, max: 3, step: 0.01, get: (t) => t.adsr.release, set: (t, v) => (t.adsr.release = v), format: (v) => `${Math.round(v * 1000)} ms` },
+        cutoff: { label: "Cutoff", min: 80, max: 20000, step: 10, get: (t) => t.filter.frequency, set: (t, v) => (t.filter.frequency = v), format: (v) => v >= 1000 ? `${(v / 1000).toFixed(1)} kHz` : `${Math.round(v)} Hz` },
+        resonance: { label: "Resonance", min: 0.1, max: 12, step: 0.1, get: (t) => t.filter.q, set: (t, v) => (t.filter.q = v), format: (v) => v.toFixed(1) },
+        lfoRate: { label: "LFO Rate", min: 0.05, max: 20, step: 0.05, get: (t) => t.lfo.rate, set: (t, v) => (t.lfo.rate = v), format: (v) => `${v.toFixed(2)} Hz` },
+        lfoDepth: { label: "LFO Depth", min: 0, max: 1, step: 0.01, get: (t) => t.lfo.depth, set: (t, v) => (t.lfo.depth = v), format: (v) => `${Math.round(v * 100)}%` },
+      };
+      function processSampleBuffer(context, buffer, sample, key) {
+        const trimStart = clamp(sample?.trimStart ?? 0, 0, 0.95);
+        const trimEnd = clamp(sample?.trimEnd ?? 1, trimStart + 0.05, 1);
+        const reverse = Boolean(sample?.reverse);
+        const cacheKey = `${key}:${trimStart}:${trimEnd}:${reverse}`;
+        let cache = processedSampleCaches.get(context);
+        if (!cache) { cache = new Map(); processedSampleCaches.set(context, cache); }
+        if (cache.has(cacheKey)) return cache.get(cacheKey);
+        const start = Math.floor(trimStart * buffer.length);
+        const end = Math.max(start + 1, Math.floor(trimEnd * buffer.length));
+        const length = end - start;
+        const processed = context.createBuffer(buffer.numberOfChannels, length, buffer.sampleRate);
+        for (let channel = 0; channel < buffer.numberOfChannels; channel++) {
+          const input = buffer.getChannelData(channel);
+          const output = processed.getChannelData(channel);
+          for (let index = 0; index < length; index++) output[index] = input[reverse ? end - 1 - index : start + index];
+        }
+        cache.set(cacheKey, processed);
+        return processed;
+      }
+      function engineKnobHtml(id) {
+        const config = ENGINE_KNOBS[id];
+        return `<div class="engine-knob-wrap"><canvas class="engine-knob" data-knob="${id}" width="84" height="84" aria-label="${config.label}"></canvas><strong>${config.label}</strong><span data-knob-value="${id}"></span></div>`;
+      }
+      function engineModalHtml(track) {
+        if (!track) return '<div class="editor-empty">Select an instrument track first.</div>';
+        const sample = INSTRUMENTS[track.instrument]?.kind === "sample";
+        return `<button class="icon-button modal-close" data-close-modal>×</button><div class="engine-heading"><div><h2>MUZUKA ENGINE</h2><p>${escapeHtml(track.name)} · ${escapeHtml(INSTRUMENTS[track.instrument]?.name || track.instrument)}</p></div><span>μK–03</span></div><div class="engine-section-title">ENVELOPE</div><div class="engine-knob-grid">${["attack", "decay", "sustain", "release"].map(engineKnobHtml).join("")}</div><div class="engine-section-title">FILTER & MODULATION</div><div class="engine-knob-grid">${["cutoff", "resonance", "lfoRate", "lfoDepth"].map(engineKnobHtml).join("")}</div><div class="engine-route"><label class="field">LFO Destination<select data-engine-route><option value="pitch" ${track.lfo.destination === "pitch" ? "selected" : ""}>Pitch</option><option value="filter" ${track.lfo.destination === "filter" ? "selected" : ""}>Filter</option></select></label>${track.instrument === "synth" ? `<label class="field">Oscillator<select data-engine-wave>${["sine", "triangle", "sawtooth", "square"].map((wave) => `<option ${track.waveform === wave ? "selected" : ""}>${wave}</option>`).join("")}</select></label>` : ""}<button class="tool-button" data-engine-action="reset">Reset Engine</button></div>${sample ? `<div class="engine-section-title">SAMPLE TRIM & REVERSE</div><canvas id="engineWaveform" class="engine-waveform" height="130"></canvas><div class="engine-route"><span id="engineTrimLabel"></span><button class="tool-button ${track.sample.reverse ? "active" : ""}" data-engine-action="reverse">${track.sample.reverse ? "Reverse On" : "Reverse Off"}</button></div>` : ""}`;
+      }
+      function drawEngineKnob(canvas, track) {
+        const id = canvas.dataset.knob;
+        const config = ENGINE_KNOBS[id];
+        const value = config.get(track);
+        const amount = clamp((value - config.min) / (config.max - config.min), 0, 1);
+        const context = canvas.getContext("2d");
+        const ratio = Math.min(2, window.devicePixelRatio || 1);
+        if (canvas.width !== Math.round(84 * ratio)) { canvas.width = Math.round(84 * ratio); canvas.height = Math.round(84 * ratio); }
+        context.setTransform(ratio, 0, 0, ratio, 0, 0);
+        context.clearRect(0, 0, 84, 84);
+        const center = 42;
+        context.lineCap = "round";
+        context.lineWidth = 6;
+        context.strokeStyle = "#303949";
+        context.beginPath(); context.arc(center, center, 29, Math.PI * 0.75, Math.PI * 2.25); context.stroke();
+        context.strokeStyle = track.color;
+        context.beginPath(); context.arc(center, center, 29, Math.PI * 0.75, Math.PI * 0.75 + Math.PI * 1.5 * amount); context.stroke();
+        const angle = Math.PI * 0.75 + Math.PI * 1.5 * amount;
+        context.strokeStyle = "#f3f6fb"; context.lineWidth = 2;
+        context.beginPath(); context.moveTo(center, center); context.lineTo(center + Math.cos(angle) * 22, center + Math.sin(angle) * 22); context.stroke();
+        context.fillStyle = "#121318"; context.beginPath(); context.arc(center, center, 5, 0, Math.PI * 2); context.fill();
+        const label = document.querySelector(`[data-knob-value="${id}"]`);
+        if (label) label.textContent = config.format(value);
+      }
+      function getEngineSampleBuffer(track) {
+        if (!engine.context || INSTRUMENTS[track.instrument]?.kind !== "sample") return null;
+        return getPitchedBuffer(engine.context, track.instrument, 60, 0.8).buffer;
+      }
+      function drawEngineWaveform(track) {
+        const canvas = $("engineWaveform");
+        if (!canvas || !track) return;
+        const buffer = getEngineSampleBuffer(track);
+        const ratio = Math.min(2, window.devicePixelRatio || 1);
+        const width = Math.max(400, canvas.clientWidth || 600);
+        canvas.width = Math.round(width * ratio); canvas.height = Math.round(130 * ratio);
+        const context = canvas.getContext("2d"); context.setTransform(ratio, 0, 0, ratio, 0, 0);
+        context.fillStyle = "#0c1119"; context.fillRect(0, 0, width, 130);
+        if (!buffer) return;
+        const peaks = computeAudioPeaks(buffer, 240);
+        const startX = track.sample.trimStart * width;
+        const endX = track.sample.trimEnd * width;
+        context.fillStyle = "#05070bbb"; context.fillRect(0, 0, startX, 130); context.fillRect(endX, 0, width - endX, 130);
+        context.strokeStyle = track.color; context.lineWidth = 1;
+        context.beginPath();
+        peaks.forEach((peak, index) => { const x = index / (peaks.length - 1) * width; const y = 65 - peak * 52; if (index === 0) context.moveTo(x, y); else context.lineTo(x, y); });
+        context.stroke();
+        context.beginPath(); peaks.forEach((peak, index) => { const x = index / (peaks.length - 1) * width; const y = 65 + peak * 52; if (index === 0) context.moveTo(x, y); else context.lineTo(x, y); }); context.stroke();
+        for (const [x, label] of [[startX, "IN"], [endX, "OUT"]]) { context.strokeStyle = "#ffbf69"; context.beginPath(); context.moveTo(x, 0); context.lineTo(x, 130); context.stroke(); context.fillStyle = "#ffbf69"; context.fillText(label, x + 4, 14); }
+        $("engineTrimLabel").textContent = `Trim ${(track.sample.trimStart * 100).toFixed(0)}–${(track.sample.trimEnd * 100).toFixed(0)}% ${track.sample.reverse ? "· reversed" : ""}`;
+      }
+      function drawEngineEditor() {
+        const track = selectedTrack();
+        if (!track || ui.modalType !== "engine") return;
+        document.querySelectorAll("[data-knob]").forEach((canvas) => drawEngineKnob(canvas, track));
+        drawEngineWaveform(track);
+      }
+      function openEngine(track) {
+        ui.selectedTrackId = track.id;
+        engine.ensure().then(() => { openModal("engine"); requestAnimationFrame(drawEngineEditor); }).catch((error) => toast(error.message, "error"));
+      }
+      function bindEngineEvents() {
+        $("modal").addEventListener("pointerdown", (event) => {
+          const canvas = event.target.closest("[data-knob]");
+          if (canvas) {
+            const track = selectedTrack(); const config = ENGINE_KNOBS[canvas.dataset.knob];
+            ui.engineKnobDrag = { canvas, track, config, y: event.clientY, value: config.get(track), before: clone(state) };
+            canvas.setPointerCapture(event.pointerId); event.preventDefault(); return;
+          }
+          const waveform = event.target.closest("#engineWaveform");
+          if (waveform) {
+            const track = selectedTrack(); const rect = waveform.getBoundingClientRect(); const x = (event.clientX - rect.left) / rect.width;
+            const startDistance = Math.abs(x - track.sample.trimStart); const endDistance = Math.abs(x - track.sample.trimEnd);
+            ui.engineTrimDrag = { track, edge: startDistance < endDistance ? "trimStart" : "trimEnd", before: clone(state) };
+            waveform.setPointerCapture(event.pointerId); event.preventDefault();
+          }
+        });
+        $("modal").addEventListener("pointermove", (event) => {
+          if (ui.engineKnobDrag) {
+            const drag = ui.engineKnobDrag; const { config, track } = drag;
+            const range = config.max - config.min;
+            config.set(track, clamp(drag.value + (drag.y - event.clientY) / 150 * range, config.min, config.max));
+            engine.syncGraph(); drawEngineEditor(); markDirty();
+          }
+          if (ui.engineTrimDrag) {
+            const drag = ui.engineTrimDrag; const rect = $("engineWaveform").getBoundingClientRect(); const value = clamp((event.clientX - rect.left) / rect.width, 0, 1);
+            if (drag.edge === "trimStart") drag.track.sample.trimStart = clamp(value, 0, drag.track.sample.trimEnd - 0.05);
+            else drag.track.sample.trimEnd = clamp(value, drag.track.sample.trimStart + 0.05, 1);
+            drawEngineWaveform(drag.track); markDirty();
+          }
+        });
+        const endEngineDrag = () => {
+          if (ui.engineKnobDrag) { commitHistory(ui.engineKnobDrag.before, "Edit Muzuka Engine"); ui.engineKnobDrag = null; }
+          if (ui.engineTrimDrag) { commitHistory(ui.engineTrimDrag.before, "Trim sample"); ui.engineTrimDrag = null; }
+        };
+        $("modal").addEventListener("pointerup", endEngineDrag);
+        $("modal").addEventListener("pointercancel", endEngineDrag);
+        $("modal").addEventListener("input", (event) => {
+          const track = selectedTrack(); if (!track) return;
+          if (event.target.hasAttribute("data-engine-route")) { track.lfo.destination = event.target.value; engine.syncGraph(); engine.restart(); }
+          if (event.target.hasAttribute("data-engine-wave")) track.waveform = event.target.value;
+        });
+        $("modal").addEventListener("click", (event) => {
+          const action = event.target.dataset.engineAction; const track = selectedTrack(); if (!action || !track) return;
+          if (action === "reverse") performHistory("Reverse sample", () => (track.sample.reverse = !track.sample.reverse));
+          if (action === "reset") performHistory("Reset Muzuka Engine", () => { track.adsr = { attack: 0.01, decay: 0.2, sustain: 0.7, release: 0.25 }; track.filter = { frequency: 18000, q: 0.7 }; track.lfo = { rate: 2, depth: 0, destination: "pitch" }; track.sample = { trimStart: 0, trimEnd: 1, reverse: false }; });
+          engine.syncGraph(); openModal("engine"); requestAnimationFrame(drawEngineEditor);
+        });
+      }
+      const loudnessState = { blocks: [], lastBlock: 0, peak: 0, integrated: -70, momentary: -70 };
+      function normalizeMastering(raw) {
+        return {
+          width: clamp(Number(raw?.width ?? 1), 0, 2),
+          style: ["clean", "warm", "club"].includes(raw?.style) ? raw.style : "clean",
+          threshold: clamp(Number(raw?.threshold ?? -3), -12, 0),
+          ceiling: clamp(Number(raw?.ceiling ?? 0.89), 0.5, 1),
+          release: clamp(Number(raw?.release ?? 0.08), 0.01, 1),
+        };
+      }
+      function makeBrickwallCurve(ceiling) {
+        const curve = new Float32Array(4096);
+        for (let index = 0; index < curve.length; index++) {
+          const value = index * 2 / (curve.length - 1) - 1;
+          curve[index] = clamp(value, -ceiling, ceiling);
+        }
+        return curve;
+      }
+      function buildMasteringChain(context, project, masterGain) {
+        const splitter = context.createChannelSplitter(2);
+        const merger = context.createChannelMerger(2);
+        const midSum = context.createGain();
+        const sideSum = context.createGain();
+        const width = context.createGain();
+        const sideInvert = context.createGain();
+        const leftMid = context.createGain();
+        const rightMid = context.createGain();
+        const leftSide = context.createGain();
+        const rightSide = context.createGain();
+        leftMid.gain.value = 0.5; rightMid.gain.value = 0.5; leftSide.gain.value = 0.5; rightSide.gain.value = -0.5; sideInvert.gain.value = -1;
+        masterGain.connect(splitter);
+        splitter.connect(leftMid, 0); leftMid.connect(midSum);
+        splitter.connect(rightMid, 1); rightMid.connect(midSum);
+        midSum.connect(merger, 0, 0); midSum.connect(merger, 0, 1);
+        splitter.connect(leftSide, 0); leftSide.connect(sideSum);
+        splitter.connect(rightSide, 1); rightSide.connect(sideSum);
+        sideSum.connect(width); width.connect(merger, 0, 0); width.connect(sideInvert); sideInvert.connect(merger, 0, 1);
+        const eqLow = context.createBiquadFilter(); const eqMid = context.createBiquadFilter(); const eqHigh = context.createBiquadFilter();
+        eqLow.type = "lowshelf"; eqMid.type = "peaking"; eqHigh.type = "highshelf";
+        merger.connect(eqLow); eqLow.connect(eqMid); eqMid.connect(eqHigh);
+        const masterLimiter = context.createDynamicsCompressor();
+        const masterBrickwall = context.createWaveShaper();
+        const masterAnalyser = context.createAnalyser();
+        masterBrickwall.oversample = "4x";
+        eqHigh.connect(masterLimiter); masterLimiter.connect(masterBrickwall); masterBrickwall.connect(masterAnalyser); masterAnalyser.connect(context.destination);
+        masterAnalyser.fftSize = 2048; masterAnalyser.smoothingTimeConstant = 0.72;
+        const loudnessSplitter = context.createChannelSplitter(2);
+        const loudnessAnalysers = [];
+        masterBrickwall.connect(loudnessSplitter);
+        for (let channel = 0; channel < 2; channel++) {
+          const shelf = context.createBiquadFilter(); const highPass = context.createBiquadFilter(); const analyser = context.createAnalyser();
+          shelf.type = "highshelf"; shelf.frequency.value = 1500; shelf.gain.value = 4;
+          highPass.type = "highpass"; highPass.frequency.value = 38; highPass.Q.value = 0.5;
+          analyser.fftSize = 2048;
+          loudnessSplitter.connect(shelf, channel); shelf.connect(highPass); highPass.connect(analyser); loudnessAnalysers.push(analyser);
+        }
+        const graph = { masterLimiter, masterBrickwall, masterAnalyser, masterWidth: width, eqLow, eqMid, eqHigh, loudnessAnalysers, brickwallCeiling: -1, masteringStyle: null };
+        applyMasteringNodes(context, graph, project);
+        return graph;
+      }
+      function applyMasteringNodes(context, graph, project) {
+        const mastering = normalizeMastering(project.mastering);
+        const offline = typeof OfflineAudioContext !== "undefined" && context instanceof OfflineAudioContext;
+        const set = (param, value) => { if (offline) param.setValueAtTime(value, context.currentTime); else param.setTargetAtTime(value, context.currentTime, 0.015); };
+        set(graph.masterWidth.gain, mastering.width);
+        const presets = {
+          clean: { low: 0, mid: 0, high: 0, lowFreq: 120, midFreq: 1000, highFreq: 8000, q: 0.7 },
+          warm: { low: 3, mid: -1.5, high: -2, lowFreq: 180, midFreq: 900, highFreq: 9000, q: 0.6 },
+          club: { low: 4, mid: 2.5, high: 3, lowFreq: 100, midFreq: 2500, highFreq: 10000, q: 0.9 },
+        };
+        const preset = presets[mastering.style];
+        set(graph.eqLow.gain, preset.low); set(graph.eqMid.gain, preset.mid); set(graph.eqHigh.gain, preset.high);
+        set(graph.eqLow.frequency, preset.lowFreq); set(graph.eqMid.frequency, preset.midFreq); set(graph.eqHigh.frequency, preset.highFreq); set(graph.eqMid.Q, preset.q);
+        set(graph.masterLimiter.threshold, mastering.threshold); set(graph.masterLimiter.knee, 0); set(graph.masterLimiter.ratio, 20); set(graph.masterLimiter.attack, 0.001); set(graph.masterLimiter.release, mastering.release);
+        if (Math.abs(graph.brickwallCeiling - mastering.ceiling) > 0.0001) { graph.masterBrickwall.curve = makeBrickwallCurve(mastering.ceiling); graph.brickwallCeiling = mastering.ceiling; }
+        graph.masteringStyle = mastering.style;
+      }
+      function renderMasteringControls() {
+        const mastering = normalizeMastering(state.mastering);
+        return `<div class="mastering-chain"><strong>MASTERING ASSISTANT</strong><label class="field">EQ Style<select data-mastering="style"><option value="clean" ${mastering.style === "clean" ? "selected" : ""}>Clean</option><option value="warm" ${mastering.style === "warm" ? "selected" : ""}>Warm Analog</option><option value="club" ${mastering.style === "club" ? "selected" : ""}>Club Punch</option></select></label><label class="field">Stereo Width<input data-mastering="width" type="range" min="0" max="2" step="0.01" value="${mastering.width}"></label><label class="field">Limiter Threshold<input data-mastering="threshold" type="range" min="-12" max="0" step="0.1" value="${mastering.threshold}"></label><label class="field">Brickwall Ceiling<input data-mastering="ceiling" type="range" min="0.5" max="1" step="0.01" value="${mastering.ceiling}"></label><div class="loudness-meter"><span id="lufsValue">−∞ LUFS</span><span id="peakValue">−∞ dBFS</span><div class="meter"><div id="loudnessFill" class="meter-fill"></div></div></div><button class="tool-button" data-mastering-reset>Reset Loudness</button></div>`;
+      }
+      function updateLoudness() {
+        if (!engine.context || !engine.graph?.loudnessAnalysers) return;
+        const now = engine.context.currentTime;
+        const arrays = engine.graph.loudnessAnalysers.map((analyser) => new Float32Array(analyser.fftSize));
+        let energy = 0; let peak = 0;
+        const peakArray = new Float32Array(engine.graph.masterAnalyser.fftSize);
+        engine.graph.masterAnalyser.getFloatTimeDomainData(peakArray);
+        for (const sample of peakArray) peak = Math.max(peak, Math.abs(sample));
+        engine.graph.loudnessAnalysers.forEach((analyser, channel) => {
+          analyser.getFloatTimeDomainData(arrays[channel]);
+          let channelEnergy = 0;
+          for (const sample of arrays[channel]) channelEnergy += sample * sample;
+          energy += channelEnergy / arrays[channel].length;
+        });
+        energy /= 2;
+        loudnessState.peak = Math.max(loudnessState.peak, peak);
+        if (now - loudnessState.lastBlock >= 0.4) {
+          loudnessState.lastBlock = now;
+          loudnessState.momentary = energy > 0 ? -0.691 + 10 * Math.log10(energy) : -70;
+          loudnessState.blocks.push({ energy, loudness: loudnessState.momentary });
+          if (loudnessState.blocks.length > 300) loudnessState.blocks.shift();
+          const audible = loudnessState.blocks.filter((block) => block.loudness > -70);
+          if (audible.length) {
+            const mean = audible.reduce((sum, block) => sum + block.energy, 0) / audible.length;
+            const relative = -0.691 + 10 * Math.log10(mean) - 10;
+            const gated = audible.filter((block) => block.loudness > relative);
+            const energyMean = gated.reduce((sum, block) => sum + block.energy, 0) / gated.length;
+            loudnessState.integrated = -0.691 + 10 * Math.log10(energyMean);
+          }
+        }
+        const lufs = $("lufsValue"); const peakLabel = $("peakValue");
+        if (lufs) lufs.textContent = `${loudnessState.integrated <= -70 ? "−∞" : loudnessState.integrated.toFixed(1)} LUFS`;
+        if (peakLabel) peakLabel.textContent = `${loudnessState.peak > 0 ? (20 * Math.log10(loudnessState.peak)).toFixed(1) : "−∞"} dBFS`;
+        const fill = $("loudnessFill");
+        if (fill) fill.style.transform = `scaleX(${clamp((loudnessState.momentary + 60) / 60, 0, 1)})`;
+      }
+      function bindMasteringEvents() {
+        $("mixerStrips").addEventListener("input", (event) => {
+          const field = event.target.dataset.mastering;
+          if (!field) return;
+          state.mastering = normalizeMastering({ ...state.mastering, [field]: event.target.type === "range" ? Number(event.target.value) : event.target.value });
+          engine.syncGraph();
+        });
+        $("mixerStrips").addEventListener("click", (event) => {
+          if (!event.target.hasAttribute("data-mastering-reset")) return;
+          loudnessState.blocks = []; loudnessState.peak = 0; loudnessState.integrated = -70; loudnessState.momentary = -70; loudnessState.lastBlock = engine.context?.currentTime || 0;
+        });
+      }
+      function bindStage3Events() {
+        bindEngineEvents();
+        bindMasteringEvents();
+      }
       function applyLoadedProject(data) {
         engine.stop();
         state = normalizeProject(data);
@@ -6650,6 +6979,7 @@
       renderLibrary();
       bindEvents();
       bindStage2Events();
+      bindStage3Events();
       renderAll();
       requestAnimationFrame(frame);
       window.Muzuka = {
