@@ -5,6 +5,8 @@ Muzuka is a zero-dependency, single-file browser digital audio workstation built
 ## Showcase and embedded studio
 
 - The original DAW remains intact inside `#app`, wrapped by the responsive landing page and `#studioFrame`. Use **Open Full Studio** or **Launch Muzuka Studio** for the fullscreen workspace; Escape exits when no modal is open.
+- **Vibe Mode** direct links using `#studio`, `#vibe`, or `?mode=studio` hide the marketing sections and open a 100vw × 100vh Studio. **Back to Overview** clears the direct route and restores the landing page; browser Back/Forward navigation is supported.
+- **Copy Direct Studio Link** in the top navigation copies a canonical `#vibe` URL, with a local-file clipboard fallback, button confirmation, and toast.
 - The landing page includes the hero, sticky navigation, interactive **Midnight Pulse** five-stem mixer, tabbed workflow previews, architecture notes, searchable guide, shortcuts, FAQ, and MIT footer.
 - The showcase mixer uses a separate five-track procedural project and the same synthesis, graph, scheduling, and analyser functions as the DAW. It does not alter the editable four-track demo project or its saved state.
 - An inline AudioWorklet monitor is used when the browser permits inline worklet modules; `file://` and restricted browsers fall back to AnalyserNode metering.

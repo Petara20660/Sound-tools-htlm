@@ -1633,6 +1633,19 @@ SOFTWARE.
         font-size: 10px;
         white-space: nowrap;
       }
+      .frame-actions {
+        display: flex;
+        align-items: center;
+        flex: none;
+        gap: 8px;
+      }
+      #copyStudioLinkBtn {
+        white-space: nowrap;
+      }
+      #copyStudioLinkBtn[data-copied="true"] {
+        border-color: var(--site-green);
+        color: var(--site-green);
+      }
       .studio-app-mount {
         height: calc(100% - 42px);
         min-height: 0;
@@ -1657,11 +1670,26 @@ SOFTWARE.
         inset: 0;
         z-index: 100;
         width: 100vw;
+        height: 100vh;
         height: 100dvh;
         min-height: 0;
         max-height: none;
         border: 0;
         border-radius: 0;
+      }
+      body.studio-direct .site-nav,
+      body.studio-direct .skip-link,
+      body.studio-direct #main-content > :not(.studio-section),
+      body.studio-direct .studio-section > .section-heading,
+      body.studio-direct .site-footer {
+        display: none !important;
+      }
+      body.studio-direct #main-content,
+      body.studio-direct .studio-section {
+        width: 100%;
+        max-width: none;
+        margin: 0;
+        padding: 0;
       }
       .modal-backdrop {
         z-index: 200;
@@ -2437,10 +2465,28 @@ SOFTWARE.
           flex-direction: column;
         }
       }
+      @media (max-width: 600px) {
+        .nav-actions [data-studio-launch] {
+          display: none;
+        }
+        body.studio-fullscreen .frame-status {
+          display: none;
+        }
+        body.studio-fullscreen .studio-frame-bar {
+          justify-content: flex-end;
+        }
+        .frame-actions {
+          gap: 5px;
+        }
+      }
       @media (max-width: 480px) {
         .nav-inner {
           padding-right: 12px;
           padding-left: 12px;
+        }
+        #copyStudioLinkBtn {
+          padding: 8px;
+          font-size: 10px;
         }
         .site-brand {
           font-size: 12px;
@@ -2535,6 +2581,15 @@ SOFTWARE.
           <button class="mit-badge" type="button" data-open-license>
             MIT · OPEN SOURCE
           </button>
+          <button
+            class="site-button secondary"
+            id="copyStudioLinkBtn"
+            type="button"
+            aria-label="Copy Direct Studio Link"
+            title="Copy a #vibe link that opens directly in full-screen Studio mode"
+          >
+            Copy Direct Studio Link
+          </button>
           <button class="site-button primary" type="button" data-studio-launch>
             Launch Muzuka Studio <span aria-hidden="true">→</span>
           </button>
@@ -2587,14 +2642,24 @@ SOFTWARE.
               <span class="frame-dot"></span><span>LIVE WORKSPACE</span
               ><span>·</span><span>native Web Audio · zero dependencies</span>
             </div>
-            <button
-              class="frame-button"
-              id="studioModeBtn"
-              type="button"
-              aria-pressed="false"
-            >
-              Full screen ↗
-            </button>
+            <div class="frame-actions">
+              <button
+                class="frame-button"
+                id="backToOverviewBtn"
+                type="button"
+                hidden
+              >
+                ← Back to Overview
+              </button>
+              <button
+                class="frame-button"
+                id="studioModeBtn"
+                type="button"
+                aria-pressed="false"
+              >
+                Full screen ↗
+              </button>
+            </div>
           </div>
           <div class="studio-app-mount">
             <div id="app">
@@ -3706,7 +3771,7 @@ SOFTWARE.
     <div id="modalBackdrop" class="modal-backdrop" hidden>
       <div id="modal" class="modal" role="dialog" aria-modal="true"></div>
     </div>
-    <div id="toastContainer"></div>
+    <div id="toastContainer" role="status" aria-live="polite"></div>
     <script>
       "use strict";
       const $ = (id) => document.getElementById(id);
@@ -10919,12 +10984,30 @@ SOFTWARE.
         }
         updateShowcaseControls();
       }
-      function setStudioMode(enabled) {
+      let directStudioActive = false;
+      let copyLinkResetTimer = null;
+      function directStudioLink() {
+        const url = new URL(window.location.href);
+        url.searchParams.delete("mode");
+        url.hash = "vibe";
+        return url.href;
+      }
+      function isDirectStudioRoute() {
+        const hash = window.location.hash.slice(1).toLowerCase();
+        const mode = new URLSearchParams(window.location.search)
+          .get("mode")
+          ?.toLowerCase();
+        return hash === "studio" || hash === "vibe" || mode === "studio";
+      }
+      function setStudioMode(enabled, direct = false) {
+        directStudioActive = Boolean(enabled && direct);
         document.body.classList.toggle("studio-fullscreen", enabled);
+        document.body.classList.toggle("studio-direct", directStudioActive);
         $("studioModeBtn").textContent = enabled
           ? "Exit full screen ↙"
           : "Full screen ↗";
         $("studioModeBtn").setAttribute("aria-pressed", String(enabled));
+        $("backToOverviewBtn").hidden = !enabled;
         $("heroStudioBtn").innerHTML = enabled
           ? 'Exit Full Studio <span aria-hidden="true">↙</span>'
           : 'Open Full Studio <span aria-hidden="true">↗</span>';
@@ -10933,6 +11016,111 @@ SOFTWARE.
           resizePiano();
           markDirty();
         });
+      }
+      function writeStudioLocation(url) {
+        try {
+          window.history.pushState(null, "", url.href);
+          return true;
+        } catch {
+          return false;
+        }
+      }
+      function showStudioOverview() {
+        const url = new URL(window.location.href);
+        url.searchParams.delete("mode");
+        url.hash = "top";
+        if (!writeStudioLocation(url)) {
+          window.location.assign(url.href);
+          return;
+        }
+        setStudioMode(false);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        $("heroStudioBtn").focus({ preventScroll: true });
+      }
+      function exitStudioMode() {
+        if (directStudioActive) showStudioOverview();
+        else setStudioMode(false);
+      }
+      function applyStudioRoute() {
+        const direct = isDirectStudioRoute();
+        if (direct) {
+          if (!directStudioActive && showcasePlayer.playing) {
+            showcasePlayer.pause();
+            updateShowcaseControls();
+            setShowcaseStatus("Direct Studio mode · demo paused");
+          }
+          setStudioMode(true, true);
+        } else if (directStudioActive) {
+          setStudioMode(false);
+          const target = document.getElementById(window.location.hash.slice(1));
+          if (target)
+            requestAnimationFrame(() =>
+              target.scrollIntoView({ block: "start" }),
+            );
+        }
+        return direct;
+      }
+      function resetCopyLinkButton() {
+        const button = $("copyStudioLinkBtn");
+        button.textContent = "Copy Direct Studio Link";
+        button.setAttribute("aria-label", "Copy Direct Studio Link");
+        delete button.dataset.copied;
+      }
+      async function copyTextToClipboard(text) {
+        if (navigator.clipboard?.writeText) {
+          try {
+            await navigator.clipboard.writeText(text);
+            return;
+          } catch {}
+        }
+        const field = document.createElement("textarea");
+        field.value = text;
+        field.readOnly = true;
+        field.style.position = "fixed";
+        field.style.top = "0";
+        field.style.left = "-9999px";
+        document.body.appendChild(field);
+        let copied = false;
+        try {
+          field.focus({ preventScroll: true });
+          field.select();
+          field.setSelectionRange(0, field.value.length);
+          copied = Boolean(document.execCommand?.("copy"));
+        } catch {
+          copied = false;
+        } finally {
+          field.remove();
+        }
+        if (!copied) throw new Error("Clipboard unavailable");
+      }
+      async function copyDirectStudioLink() {
+        const button = $("copyStudioLinkBtn");
+        clearTimeout(copyLinkResetTimer);
+        resetCopyLinkButton();
+        button.disabled = true;
+        try {
+          await copyTextToClipboard(directStudioLink());
+          button.dataset.copied = "true";
+          button.textContent = "✓ Link Copied";
+          button.setAttribute("aria-label", "Direct Studio link copied");
+          toast("Direct Studio link copied · #vibe");
+          copyLinkResetTimer = setTimeout(resetCopyLinkButton, 1800);
+        } catch {
+          toast(
+            "Clipboard access failed. Open #vibe and copy the address from your browser.",
+            "error",
+          );
+        } finally {
+          button.disabled = false;
+          button.focus({ preventScroll: true });
+        }
+      }
+      function initStudioRouting() {
+        $("copyStudioLinkBtn").addEventListener("click", copyDirectStudioLink);
+        $("backToOverviewBtn").addEventListener("click", showStudioOverview);
+        window.addEventListener("hashchange", applyStudioRoute);
+        window.addEventListener("popstate", applyStudioRoute);
+        applyStudioRoute();
       }
       function selectShowcaseTab(name, focus = false) {
         document.querySelectorAll("[data-showcase-tab]").forEach((button) => {
@@ -10967,9 +11155,11 @@ SOFTWARE.
         $("heroStudioBtn").addEventListener("click", () =>
           setStudioMode(!document.body.classList.contains("studio-fullscreen")),
         );
-        $("studioModeBtn").addEventListener("click", () =>
-          setStudioMode(!document.body.classList.contains("studio-fullscreen")),
-        );
+        $("studioModeBtn").addEventListener("click", () => {
+          if (document.body.classList.contains("studio-fullscreen"))
+            exitStudioMode();
+          else setStudioMode(true);
+        });
         $("heroDemoBtn").addEventListener("click", () => {
           toggleShowcasePlayback();
           $("demo").scrollIntoView({ behavior: "smooth", block: "start" });
@@ -11135,7 +11325,7 @@ SOFTWARE.
               document.body.classList.contains("studio-fullscreen") &&
               $("modalBackdrop").hidden
             )
-              setStudioMode(false);
+              exitStudioMode();
           },
           true,
         );
@@ -11381,11 +11571,16 @@ SOFTWARE.
       }
       initShowcase();
       initProductionSafeguards();
+      initStudioRouting();
       window.Muzuka.showcase = {
         project: showcaseProject,
         player: showcasePlayer,
         setStudioMode,
         selectShowcaseTab,
+        applyStudioRoute,
+        showStudioOverview,
+        directStudioLink,
+        copyDirectStudioLink,
       };
       function requestShowcaseFrame() {
         if (showcaseFrameHandle === null)
