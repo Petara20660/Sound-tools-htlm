@@ -3689,7 +3689,8 @@ SOFTWARE.
               embedded local audio after reload. Expansion packs and the minimal
               Pro activation flag use localStorage. There is no account,
               analytics endpoint, or audio upload. Optional license verification
-              sends only the entered key to a configured HTTPS endpoint.
+              sends only license-verification fields to a configured HTTPS
+              endpoint.
             </p>
           </article>
         </div>
@@ -3858,8 +3859,8 @@ SOFTWARE.
           ><span
             >Zero cookies · zero analytics · zero audio uploads. Audio
             processing, projects, packs, and activation stay on your device.
-            Optional Pro verification sends only the entered license key to the
-            configured HTTPS endpoint.</span
+            Optional Pro verification sends only license-verification fields,
+            never audio or projects, to the configured HTTPS endpoint.</span
           >
         </div>
         <div class="faq-list">
@@ -3879,8 +3880,8 @@ SOFTWARE.
               No audio is uploaded by the application. Built-in sounds are
               generated locally, and projects are stored in IndexedDB on your
               device. Audio leaves only when you explicitly export or share a
-              file. Optional Pro verification sends only the entered license
-              key, never your project or audio.
+              file. Optional Pro verification sends only license-verification
+              fields, never your project or audio.
             </p>
           </details>
           <details>
@@ -3898,8 +3899,9 @@ SOFTWARE.
               directly, or place it on any static host such as GitHub Pages. No
               build step or backend is required for the core Studio and offline
               demo activation. Optional remote verification needs a separate
-              HTTPS endpoint with CORS enabled; never embed Stripe secret keys.
-              Use HTTPS for microphone access.
+              HTTPS endpoint with CORS enabled; never embed Lemon Squeezy,
+              Gumroad, or other provider secret keys. Use HTTPS for microphone
+              access.
             </p>
           </details>
         </div>
@@ -3918,7 +3920,7 @@ SOFTWARE.
           ><span
             >Zero cookies · zero analytics · zero audio uploads.<br />Projects,
             packs, and activation stay on device. Optional Pro verification
-            sends only the license key.</span
+            sends only verification fields.</span
           >
         </div>
         <div class="footer-links">
@@ -3987,11 +3989,19 @@ SOFTWARE.
       ];
       const FREE_TRACK_LIMIT = 6;
       const PRO_STORAGE_KEY = "muzuka.pro.activation.v1";
+      const PRO_INSTANCE_KEY = "muzuka.pro.instance.v1";
       const PACK_STORAGE_KEY = "muzuka.expansion-packs.v1";
       const MAX_PACK_BYTES = 1024 * 1024;
+      const PROVIDER_ENDPOINTS = {
+        gumroad: "https://api.gumroad.com/v2/licenses/verify",
+        lemonsqueezy: "https://api.lemonsqueezy.com/v1/licenses/activate",
+      };
       const MUZUKA_PRO = {
         demoKey: "MUZUKA-PRO-DEMO",
+        provider: "custom",
         verificationEndpoint: "",
+        productId: "",
+        instanceName: "",
       };
       const MUZUKA_LINKS = {
         pro: "",
@@ -7458,7 +7468,7 @@ SOFTWARE.
         const close =
           '<button class="icon-button modal-close" data-close-modal aria-label="Close">×</button>';
         if (isProActive())
-          return `${close}<h2>Muzuka Pro</h2><span class="pro-active-badge">✓ Active on this device</span><p>Your ${escapeHtml(proActivation.method)} activation is available offline. No raw license key is stored.</p><div class="pro-benefits"><span><strong>Unlimited tracks</strong> beyond the six-track free tier</span><span><strong>Multi-track stem export</strong> as individual WAV files</span><span><strong>Advanced mastering</strong> with Mid/Side width and custom LUFS targeting</span></div><p class="pro-fine">Activated ${new Date(proActivation.activatedAt).toLocaleDateString()}. Activation is origin-scoped local storage, not tamper-proof DRM.</p><div class="pro-actions"><button class="tool-button" type="button" data-pro-deactivate>Deactivate on this device</button>${configuredLink("support", "Buy Me a Coffee")}${configuredLink("sponsors", "GitHub Sponsors")}</div>`;
+          return `${close}<h2>Muzuka Pro</h2><span class="pro-active-badge">✓ Active on this device</span><p>Your ${escapeHtml(proProviderName(proActivation.provider || proActivation.method))} activation is available offline. No raw license key is stored.</p><div class="pro-benefits"><span><strong>Unlimited tracks</strong> beyond the six-track free tier</span><span><strong>Multi-track stem export</strong> as individual WAV files</span><span><strong>Advanced mastering</strong> with Mid/Side width and custom LUFS targeting</span></div><p class="pro-fine">Activated ${new Date(proActivation.activatedAt).toLocaleDateString()}. Activation is origin-scoped local storage, not tamper-proof DRM.</p><div class="pro-actions"><button class="tool-button" type="button" data-pro-deactivate>Deactivate on this device</button>${configuredLink("support", "Buy Me a Coffee")}${configuredLink("sponsors", "GitHub Sponsors")}</div>`;
         const reasons = {
           tracks:
             "The free Studio includes up to 6 tracks. Upgrade for unlimited tracks while keeping your current project intact.",
@@ -7469,14 +7479,95 @@ SOFTWARE.
           general:
             "Support ongoing development with a one-time lifetime unlock. The core Studio remains free.",
         };
-        return `${close}<h2>Activate Muzuka Pro</h2><p>${escapeHtml(reasons[proModalReason] || reasons.general)}</p><div class="pro-benefits"><span><strong>Unlimited tracks</strong> · create beyond 6 tracks</span><span><strong>Stem export</strong> · individual track WAV files</span><span><strong>Advanced mastering</strong> · Mid/Side width + custom LUFS target</span><span><strong>Offline activation</strong> · no account or subscription</span></div><form id="proLicenseForm" class="pro-form"><label class="field">License key<input id="proLicenseInput" name="licenseKey" type="text" maxlength="256" autocomplete="off" autocapitalize="characters" spellcheck="false" required placeholder="Enter your license key"></label><button class="tool-button accent" type="submit">Verify & Activate Pro</button></form><div class="pro-actions"><button class="tool-button" type="button" data-pro-demo>Use offline demo key</button>${configuredLink("pro", "Buy lifetime Pro")}</div><p id="proActivationStatus" role="status" class="pro-fine">Demo key: ${escapeHtml(MUZUKA_PRO.demoKey)}</p><p class="pro-fine">Remote verification is optional and uses only the configured HTTPS endpoint. Never embed Stripe secret keys in this file. Browser-only activation is a convenience unlock, not tamper-proof DRM; localStorage never contains your raw key.</p><div class="pro-actions">${configuredLink("support", "Buy Me a Coffee")}${configuredLink("sponsors", "GitHub Sponsors")}</div>`;
+        return `${close}<h2>Activate Muzuka Pro</h2><p>${escapeHtml(reasons[proModalReason] || reasons.general)}</p><div class="pro-benefits"><span><strong>Unlimited tracks</strong> · create beyond 6 tracks</span><span><strong>Stem export</strong> · individual track WAV files</span><span><strong>Advanced mastering</strong> · Mid/Side width + custom LUFS target</span><span><strong>Offline activation</strong> · no account or subscription</span></div><form id="proLicenseForm" class="pro-form"><label class="field">License key<input id="proLicenseInput" name="licenseKey" type="text" maxlength="256" autocomplete="off" autocapitalize="characters" spellcheck="false" required placeholder="Enter your license key"></label><button class="tool-button accent" type="submit">Verify & Activate Pro</button></form><div class="pro-actions"><button class="tool-button" type="button" data-pro-demo>Use offline demo key</button>${configuredLink("pro", "Buy lifetime Pro")}</div><p id="proActivationStatus" role="status" class="pro-fine">Demo key: ${escapeHtml(MUZUKA_PRO.demoKey)}</p><p class="pro-fine">Remote verification is optional and uses only the configured HTTPS endpoint. Never embed Lemon Squeezy, Gumroad, or other provider secret keys in this file. Browser-only activation is a convenience unlock, not tamper-proof DRM; localStorage never contains your raw key.</p><div class="pro-actions">${configuredLink("support", "Buy Me a Coffee")}${configuredLink("sponsors", "GitHub Sponsors")}</div>`;
+      }
+      function proProviderName(provider) {
+        return (
+          {
+            custom: "Custom",
+            gumroad: "Gumroad",
+            lemonsqueezy: "Lemon Squeezy",
+            demo: "Offline demo",
+          }[provider] || "Custom"
+        );
+      }
+      function proInstanceName() {
+        const configured = String(MUZUKA_PRO.instanceName || "").trim();
+        if (configured) return configured.slice(0, 160);
+        try {
+          const stored = localStorage.getItem(PRO_INSTANCE_KEY);
+          if (stored) return stored.slice(0, 160);
+          const generated =
+            `Muzuka-${window.crypto?.randomUUID?.() || uid("instance")}`.slice(
+              0,
+              160,
+            );
+          localStorage.setItem(PRO_INSTANCE_KEY, generated);
+          return generated;
+        } catch {
+          return `Muzuka-${uid("instance")}`;
+        }
+      }
+      function proVerificationRequest(key) {
+        const provider = MUZUKA_PRO.provider || "custom";
+        if (!["custom", "gumroad", "lemonsqueezy"].includes(provider))
+          throw new Error("Unknown license verification provider.");
+        if (provider === "gumroad") {
+          const productId = String(MUZUKA_PRO.productId || "").trim();
+          if (!productId)
+            throw new Error(
+              "Set MUZUKA_PRO.productId for Gumroad verification.",
+            );
+          return {
+            headers: {
+              "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8",
+            },
+            body: new URLSearchParams({
+              product_id: productId,
+              license_key: key,
+            }).toString(),
+          };
+        }
+        if (provider === "lemonsqueezy")
+          return {
+            headers: {
+              "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8",
+            },
+            body: new URLSearchParams({
+              license_key: key,
+              instance_name: proInstanceName(),
+            }).toString(),
+          };
+        return {
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ licenseKey: key, product: "muzuka-pro" }),
+        };
+      }
+      function proVerificationAccepted(result) {
+        const status =
+          result?.license_key?.status || result?.data?.attributes?.status;
+        return (
+          [
+            result?.active,
+            result?.valid,
+            result?.success,
+            result?.activated,
+            result?.data?.attributes?.activated,
+          ].some((value) => value === true) ||
+          ["active", "activated"].includes(status)
+        );
       }
       async function verifyProLicense(licenseKey) {
         const key = String(licenseKey || "").trim();
         if (key.length < 3 || key.length > 256)
           throw new Error("Enter a valid license key.");
         if (key.toUpperCase() === MUZUKA_PRO.demoKey) return "demo";
-        const endpoint = String(MUZUKA_PRO.verificationEndpoint || "").trim();
+        const provider = MUZUKA_PRO.provider || "custom";
+        if (!["custom", "gumroad", "lemonsqueezy"].includes(provider))
+          throw new Error("Unknown license verification provider.");
+        const endpoint = String(
+          MUZUKA_PRO.verificationEndpoint || PROVIDER_ENDPOINTS[provider] || "",
+        ).trim();
         if (!endpoint)
           throw new Error(
             `Use ${MUZUKA_PRO.demoKey} for offline testing or configure an HTTPS verification endpoint.`,
@@ -7497,13 +7588,14 @@ SOFTWARE.
           throw new Error(
             "Remote verification requires HTTPS or loopback HTTP.",
           );
+        const request = proVerificationRequest(key);
         const controller = new AbortController();
         const timeout = setTimeout(() => controller.abort(), 10000);
         try {
           const response = await fetch(url.href, {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ licenseKey: key, product: "muzuka-pro" }),
+            headers: request.headers,
+            body: request.body,
             credentials: "omit",
             mode: "cors",
             referrerPolicy: "no-referrer",
@@ -7519,7 +7611,7 @@ SOFTWARE.
           } catch {
             throw new Error("The verification service returned invalid JSON.");
           }
-          if (result?.active !== true && result?.valid !== true)
+          if (!proVerificationAccepted(result))
             throw new Error("This license key was not accepted.");
           return "remote";
         } catch (error) {
@@ -7541,6 +7633,8 @@ SOFTWARE.
           version: 1,
           active: true,
           method,
+          provider:
+            method === "demo" ? "demo" : MUZUKA_PRO.provider || "custom",
           activatedAt: Date.now(),
         };
         let persisted = true;
@@ -8104,7 +8198,7 @@ SOFTWARE.
               "",
             )}</div><h3>Mouse</h3><p>Drag regions to move them and their edges to resize. Drag empty instrument lanes to create a region. In the piano roll, drag empty space to draw, drag notes to move, and use the right edge to resize. Right-click notes or regions to delete.</p>`;
         else
-          modal.innerHTML = `<button class="icon-button modal-close" data-close-modal>×</button><h2>Muzuka · ムザカ</h2><p>A zero-dependency, single-file browser digital audio workstation built with the native Web Audio API.</p><h3>MIT License</h3><p>Copyright © 2026 Muzuka contributors</p><p>Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the “Software”), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:</p><p>The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.</p><p>THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</p><h3>Audio & Privacy</h3><p>Built-in instruments, impulse responses, and loops are generated locally from mathematical synthesis; no built-in audio files or external samples are included. Audio you import or record is processed locally, and you are responsible for having the rights to use it. Projects, expansion packs, and the minimal Pro activation flag stay on this device unless you export them. Muzuka uses zero cookies, zero analytics, and zero audio uploads. Optional Pro verification sends only the entered license key to a configured HTTPS endpoint; store and support links open only when clicked. Browser-only activation is not tamper-proof DRM, and Stripe secret keys must never be embedded in this file.</p><p>The MIT notice is embedded at the top of this file and in the accompanying LICENSE file.</p>`;
+          modal.innerHTML = `<button class="icon-button modal-close" data-close-modal>×</button><h2>Muzuka · ムザカ</h2><p>A zero-dependency, single-file browser digital audio workstation built with the native Web Audio API.</p><h3>MIT License</h3><p>Copyright © 2026 Muzuka contributors</p><p>Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the “Software”), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:</p><p>The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.</p><p>THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</p><h3>Audio & Privacy</h3><p>Built-in instruments, impulse responses, and loops are generated locally from mathematical synthesis; no built-in audio files or external samples are included. Audio you import or record is processed locally, and you are responsible for having the rights to use it. Projects, expansion packs, and the minimal Pro activation flag stay on this device unless you export them. Muzuka uses zero cookies, zero analytics, and zero audio uploads. Optional Pro verification sends only license-verification fields to a configured HTTPS endpoint; store and support links open only when clicked. Browser-only activation is not tamper-proof DRM, and Lemon Squeezy, Gumroad, and other provider secret keys must never be embedded in this file.</p><p>The MIT notice is embedded at the top of this file and in the accompanying LICENSE file.</p>`;
         ui.modalType = type;
         modal.classList.toggle("engine-modal", type === "engine");
         $("modalBackdrop").hidden = false;
