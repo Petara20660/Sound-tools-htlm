@@ -1477,6 +1477,131 @@ SOFTWARE.
         color: var(--site-cyan);
         border-color: #55e6ff55;
       }
+      .support-pill {
+        min-height: 34px;
+        padding: 7px 12px;
+        border: 1px solid #ffbf6955;
+        border-radius: 999px;
+        background: #ffbf6909;
+        color: var(--site-amber);
+        cursor: pointer;
+        font-size: 10px;
+        font-weight: 750;
+        white-space: nowrap;
+      }
+      .support-pill:hover,
+      body.pro-active .support-pill {
+        border-color: var(--site-green);
+        color: var(--site-green);
+      }
+      .support-compact {
+        display: none;
+      }
+      .pro-tag {
+        display: inline-flex;
+        align-items: center;
+        margin-left: 5px;
+        padding: 2px 5px;
+        border: 1px solid #ffbf6966;
+        border-radius: 4px;
+        color: var(--site-amber);
+        font-size: 8px;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        vertical-align: middle;
+      }
+      .pro-locked {
+        opacity: 0.58;
+      }
+      .pro-benefits {
+        display: grid;
+        gap: 8px;
+        margin: 16px 0;
+        padding: 14px;
+        border: 1px solid #55e6ff33;
+        border-radius: 10px;
+        background: #55e6ff08;
+        color: #c5cddb;
+        font-size: 12px;
+      }
+      .pro-benefits strong {
+        color: var(--site-cyan);
+      }
+      .pro-form {
+        display: grid;
+        gap: 10px;
+        margin-top: 14px;
+      }
+      .pro-form input {
+        width: 100%;
+        box-sizing: border-box;
+      }
+      .pro-actions,
+      .library-pack-actions,
+      .pack-store-grid {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .pro-actions {
+        margin-top: 12px;
+      }
+      .pro-fine {
+        color: var(--muted) !important;
+        font-size: 10px;
+      }
+      .pro-active-badge {
+        display: inline-flex;
+        padding: 7px 10px;
+        border: 1px solid #72f1b866;
+        border-radius: 999px;
+        color: var(--site-green);
+        font-size: 11px;
+        font-weight: 750;
+      }
+      .pack-store-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        margin: 14px 0;
+      }
+      .pack-store-card {
+        display: grid;
+        gap: 9px;
+        padding: 15px;
+        border: 1px solid var(--site-line);
+        border-radius: 10px;
+        background: #12151b;
+      }
+      .pack-store-card strong {
+        color: var(--site-text);
+      }
+      .pack-store-card span {
+        color: var(--site-muted);
+        font-size: 11px;
+        line-height: 1.5;
+      }
+      .library-pack-actions {
+        padding: 0 10px 10px;
+      }
+      .library-pack-actions .tool-button {
+        flex: 1;
+        white-space: nowrap;
+      }
+      .pack-summary {
+        display: grid;
+        gap: 3px;
+        padding: 9px;
+        border-bottom: 1px solid #303644;
+      }
+      .pack-summary strong {
+        color: var(--site-amber);
+        font-size: 11px;
+      }
+      .pack-summary span {
+        color: var(--muted);
+        font-size: 9px;
+      }
       .mit-badge {
         min-height: 34px;
         padding: 7px 10px;
@@ -2469,6 +2594,19 @@ SOFTWARE.
         .nav-actions [data-studio-launch] {
           display: none;
         }
+        .support-full {
+          display: none;
+        }
+        .support-compact {
+          display: inline;
+        }
+        .support-pill {
+          padding-right: 9px;
+          padding-left: 9px;
+        }
+        .pack-store-grid {
+          grid-template-columns: 1fr;
+        }
         body.studio-fullscreen .frame-status {
           display: none;
         }
@@ -2580,6 +2718,16 @@ SOFTWARE.
         <div class="nav-actions">
           <button class="mit-badge" type="button" data-open-license>
             MIT · OPEN SOURCE
+          </button>
+          <button
+            class="support-pill"
+            id="supportProBtn"
+            type="button"
+            data-open-pro
+            aria-label="Support or activate Muzuka Pro"
+          >
+            <span class="support-full">Support / Get Pro</span
+            ><span class="support-compact">Get Pro</span>
           </button>
           <button
             class="site-button secondary"
@@ -2959,6 +3107,25 @@ SOFTWARE.
                   <div class="library-subtitle">
                     Original procedural audio · generated locally<br />Click ▶
                     to preview · drag loops to timeline
+                  </div>
+                  <div class="library-pack-actions">
+                    <button
+                      id="expansionPacksBtn"
+                      class="tool-button accent"
+                      type="button"
+                    >
+                      Get Expansion Packs
+                    </button>
+                    <button
+                      id="importPackBtn"
+                      class="tool-button"
+                      type="button"
+                    >
+                      Import Pack
+                    </button>
+                  </div>
+                  <div class="library-drop-hint">
+                    Drop .muzuka-pack / .json anywhere to install
                   </div>
                   <div id="libraryList"></div>
                 </aside>
@@ -3519,9 +3686,10 @@ SOFTWARE.
             <h3>Local-first privacy & storage</h3>
             <p>
               Debounced <code>IndexedDB</code> persistence restores projects and
-              embedded local audio after reload. There is no account, backend,
-              analytics endpoint, or audio upload. Exporting is always an
-              explicit action.
+              embedded local audio after reload. Expansion packs and the minimal
+              Pro activation flag use localStorage. There is no account,
+              analytics endpoint, or audio upload. Optional license verification
+              sends only the entered key to a configured HTTPS endpoint.
             </p>
           </article>
         </div>
@@ -3686,21 +3854,23 @@ SOFTWARE.
         <div class="section-kicker">06 · FAQ</div>
         <h2 class="section-title" id="faq-title">Questions, answered.</h2>
         <div class="privacy-note">
-          <strong>100% Local &amp; Private</strong
+          <strong>100% Local Audio</strong
           ><span
-            >Zero cookies · zero analytics · zero cloud servers. All audio
-            processing and IndexedDB storage happen strictly on your
-            device.</span
+            >Zero cookies · zero analytics · zero audio uploads. Audio
+            processing, projects, packs, and activation stay on your device.
+            Optional Pro verification sends only the entered license key to the
+            configured HTTPS endpoint.</span
           >
         </div>
         <div class="faq-list">
           <details>
             <summary>Is Muzuka completely free?</summary>
             <p>
-              Yes. Muzuka is distributed under the MIT License. You can use,
-              study, modify, and share it subject to the license notice. The
-              application has no account, subscription, or paid rendering
-              service.
+              The core Studio is free with up to 6 tracks, built-in sounds,
+              stereo WAV export, and local saving. Optional Muzuka Pro adds
+              unlimited tracks, stem export, and advanced mastering through a
+              one-time lifetime unlock. The MIT-licensed code has no account,
+              subscription, or paid rendering service.
             </p>
           </details>
           <details>
@@ -3709,7 +3879,8 @@ SOFTWARE.
               No audio is uploaded by the application. Built-in sounds are
               generated locally, and projects are stored in IndexedDB on your
               device. Audio leaves only when you explicitly export or share a
-              file.
+              file. Optional Pro verification sends only the entered license
+              key, never your project or audio.
             </p>
           </details>
           <details>
@@ -3725,8 +3896,10 @@ SOFTWARE.
             <p>
               Download this single <strong>index.html</strong> file and open it
               directly, or place it on any static host such as GitHub Pages. No
-              build step, backend, API key, or package install is required. Use
-              HTTPS for microphone access.
+              build step or backend is required for the core Studio and offline
+              demo activation. Optional remote verification needs a separate
+              HTTPS endpoint with CORS enabled; never embed Stripe secret keys.
+              Use HTTPS for microphone access.
             </p>
           </details>
         </div>
@@ -3741,14 +3914,17 @@ SOFTWARE.
           >
         </div>
         <div class="footer-privacy">
-          <strong>100% Local &amp; Private</strong
+          <strong>100% Local Audio</strong
           ><span
-            >Zero cookies · zero analytics · zero cloud servers.<br />Audio
-            processing and IndexedDB storage stay on your device.</span
+            >Zero cookies · zero analytics · zero audio uploads.<br />Projects,
+            packs, and activation stay on device. Optional Pro verification
+            sends only the license key.</span
           >
         </div>
         <div class="footer-links">
-          <a href="#studio">Studio</a><a href="#guide">Guide</a
+          <a href="#pro" data-open-pro id="footerSupportLink"
+            >Support Muzuka · Buy Me a Coffee / Sponsors</a
+          ><a href="#studio">Studio</a><a href="#guide">Guide</a
           ><a href="#architecture">Architecture</a
           ><button type="button" data-open-license>MIT License</button
           ><a href="#top">Back to top ↑</a>
@@ -3765,6 +3941,13 @@ SOFTWARE.
       id="audioInput"
       type="file"
       accept=".wav,.mp3,.ogg,audio/*"
+      multiple
+      hidden
+    />
+    <input
+      id="packInput"
+      type="file"
+      accept=".muzuka-pack,.json,application/json"
       multiple
       hidden
     />
@@ -3802,6 +3985,22 @@ SOFTWARE.
         "#7aa7ff",
         "#f6d365",
       ];
+      const FREE_TRACK_LIMIT = 6;
+      const PRO_STORAGE_KEY = "muzuka.pro.activation.v1";
+      const PACK_STORAGE_KEY = "muzuka.expansion-packs.v1";
+      const MAX_PACK_BYTES = 1024 * 1024;
+      const MUZUKA_PRO = {
+        demoKey: "MUZUKA-PRO-DEMO",
+        verificationEndpoint: "",
+      };
+      const MUZUKA_LINKS = {
+        pro: "",
+        support: "",
+        sponsors: "",
+        gumroad: "",
+        lemonSqueezy: "",
+      };
+      const GROOVES = [];
       const DRUM_VOICES = [
         { id: "kick", name: "Kick", pitch: 36, color: "#ff6b7a" },
         { id: "snare", name: "Snare", pitch: 38, color: "#ffbf69" },
@@ -3982,6 +4181,9 @@ SOFTWARE.
       const bufferCaches = new WeakMap();
       const peakCaches = new WeakMap();
       let state;
+      let proActivation = null;
+      let expansionPacks = [];
+      let proModalReason = "general";
       let ui = {
         selectedTrackId: null,
         selectedRegionId: null,
@@ -4380,7 +4582,7 @@ SOFTWARE.
         if (project.loop.end <= project.loop.start)
           project.loop.end = project.loop.start + barBeats(project);
         const usedTrackIds = new Set();
-        data.tracks.slice(0, 64).forEach((rawTrack, index) => {
+        data.tracks.forEach((rawTrack, index) => {
           if (!rawTrack || !["synth", "drum", "audio"].includes(rawTrack.type))
             return;
           const track = defaultTrack(rawTrack.type, index);
@@ -4592,8 +4794,9 @@ SOFTWARE.
       }
       function renderPitchedSample(context, instrumentId, note, layer) {
         const definition = INSTRUMENTS[instrumentId];
+        const recipe = definition.recipe || instrumentId;
         const sampleRate = context.sampleRate;
-        const duration = definition.duration;
+        const duration = clamp(Number(definition.duration) || 2.8, 0.1, 8);
         const length = Math.ceil(duration * sampleRate);
         const buffer = context.createBuffer(2, length, sampleRate);
         const frequency = midiFrequency(note);
@@ -4601,9 +4804,9 @@ SOFTWARE.
           hashString(`${instrumentId}:${note}:${layer}`),
         );
         const level = [0.42, 0.7, 1][layer];
-        if (instrumentId === "pluck" || instrumentId === "guitar") {
+        if (recipe === "pluck" || recipe === "guitar") {
           const period = Math.max(2, Math.round(sampleRate / frequency));
-          const decay = instrumentId === "guitar" ? 0.996 : 0.992;
+          const decay = recipe === "guitar" ? 0.996 : 0.992;
           for (let channel = 0; channel < 2; channel++) {
             const data = buffer.getChannelData(channel);
             const ring = new Float32Array(period);
@@ -4622,7 +4825,7 @@ SOFTWARE.
               const body = current * envelope * level * 0.75;
               previous += 0.35 * (body - previous);
               data[i] = Math.tanh(
-                (instrumentId === "guitar" ? previous : body) * 1.4,
+                (recipe === "guitar" ? previous : body) * 1.4,
               );
             }
           }
@@ -4638,7 +4841,7 @@ SOFTWARE.
             const remaining = (length - i) / sampleRate;
             let sample = 0;
             let envelope = 1;
-            if (instrumentId === "grand") {
+            if (recipe === "grand") {
               envelope =
                 Math.min(1, t / 0.004) *
                 Math.exp(-t * 1.25) *
@@ -4649,7 +4852,7 @@ SOFTWARE.
                   Math.pow(h, -1.35) *
                   Math.exp(-t * (h - 1) * 0.32);
               sample += (random() * 2 - 1) * Math.exp(-t * 90) * 0.18;
-            } else if (instrumentId === "epiano") {
+            } else if (recipe === "epiano") {
               envelope =
                 Math.min(1, t / 0.006) *
                 Math.exp(-t * 1.55) *
@@ -4662,7 +4865,7 @@ SOFTWARE.
                     Math.exp(-t * 2) +
                   0.13 * Math.sin(2 * Math.PI * frequency * 3 * t)) *
                 tremolo;
-            } else if (instrumentId === "bass") {
+            } else if (recipe === "bass") {
               envelope =
                 Math.min(1, t / 0.008) *
                 Math.min(1, remaining / 0.12) *
@@ -4671,14 +4874,14 @@ SOFTWARE.
                 sample += Math.sin(2 * Math.PI * frequency * h * t) / h;
               lowpass += 0.22 * (sample - lowpass);
               sample = lowpass * 1.8;
-            } else if (instrumentId === "pad") {
+            } else if (recipe === "pad") {
               envelope = Math.min(1, t / 0.55) * Math.min(1, remaining / 0.85);
               const f = frequency * (1 + detune * 0.0025);
               for (let h = 1; h <= 5; h++)
                 sample +=
                   Math.sin(2 * Math.PI * f * h * t + detune * h * 0.2) / h;
               sample *= 0.55;
-            } else if (instrumentId === "strings") {
+            } else if (recipe === "strings") {
               envelope = Math.min(1, t / 0.32) * Math.min(1, remaining / 0.65);
               phase +=
                 (2 *
@@ -4707,6 +4910,8 @@ SOFTWARE.
         return cache.get(key);
       }
       function renderDrumSample(context, kit, voice, layer) {
+        const voiceRecipe = KITS[kit]?.recipe?.[voice] || null;
+        const pitchScale = voiceRecipe?.pitch || 1;
         const durations = {
           kick: kit === "808" ? 1.25 : 0.65,
           snare: 0.48,
@@ -4715,7 +4920,11 @@ SOFTWARE.
           tom: 0.65,
           crash: 2.1,
         };
-        const duration = durations[voice];
+        const duration = clamp(
+          Number(voiceRecipe?.duration ?? durations[voice]),
+          0.03,
+          4,
+        );
         const sampleRate = context.sampleRate;
         const length = Math.ceil(duration * sampleRate);
         const buffer = context.createBuffer(2, length, sampleRate);
@@ -4734,9 +4943,10 @@ SOFTWARE.
             let sample = 0;
             if (voice === "kick") {
               const f =
-                (kit === "808" ? 42 : 48) +
-                (kit === "808" ? 95 : 125) *
-                  Math.exp(-t * (kit === "808" ? 18 : 32));
+                ((kit === "808" ? 42 : 48) +
+                  (kit === "808" ? 95 : 125) *
+                    Math.exp(-t * (kit === "808" ? 18 : 32))) *
+                pitchScale;
               phase += (2 * Math.PI * f) / sampleRate;
               sample =
                 Math.sin(phase) * Math.exp(-t * (kit === "808" ? 3.8 : 8));
@@ -4745,14 +4955,16 @@ SOFTWARE.
             } else if (voice === "snare")
               sample =
                 highpass * 0.55 * Math.exp(-t * (kit === "lofi" ? 12 : 17)) +
-                Math.sin(2 * Math.PI * (kit === "808" ? 210 : 185) * t) *
+                Math.sin(
+                  2 * Math.PI * (kit === "808" ? 210 : 185) * pitchScale * t,
+                ) *
                   0.55 *
                   Math.exp(-t * 20);
             else if (voice === "hihat")
               sample =
                 (highpass * 0.55 +
-                  Math.sin(2 * Math.PI * 6173 * t) * 0.12 +
-                  Math.sin(2 * Math.PI * 8211 * t) * 0.08) *
+                  Math.sin(2 * Math.PI * 6173 * pitchScale * t) * 0.12 +
+                  Math.sin(2 * Math.PI * 8211 * pitchScale * t) * 0.08) *
                 Math.exp(-t * (kit === "lofi" ? 45 : 28));
             else if (voice === "clap") {
               const burst =
@@ -4766,16 +4978,22 @@ SOFTWARE.
               lowpass += 0.18 * (noise - lowpass);
               sample = (noise - lowpass) * burst * 0.65;
             } else if (voice === "tom") {
-              const f = 95 + 85 * Math.exp(-t * 18);
+              const f = (95 + 85 * Math.exp(-t * 18)) * pitchScale;
               phase += (2 * Math.PI * f) / sampleRate;
               sample = (Math.sin(phase) + 0.18 * noise) * Math.exp(-t * 6.5);
             } else if (voice === "crash")
               sample =
                 (highpass * 0.42 +
-                  Math.sin(2 * Math.PI * 5237 * t) * 0.08 +
-                  Math.sin(2 * Math.PI * 7391 * t) * 0.06) *
+                  Math.sin(2 * Math.PI * 5237 * pitchScale * t) * 0.08 +
+                  Math.sin(2 * Math.PI * 7391 * pitchScale * t) * 0.06) *
                 Math.exp(-t * 2.1) *
                 Math.min(1, t / 0.004);
+            if (voiceRecipe) {
+              sample *= Math.exp(-t * (voiceRecipe.decay - 1) * 5);
+              sample +=
+                noise * Math.exp(-t * 25) * (voiceRecipe.noise - 1) * 0.15;
+              sample = Math.tanh(sample * voiceRecipe.drive);
+            }
             if (kit === "lofi") {
               lowpass += 0.16 * (sample - lowpass);
               sample = lowpass * 1.25;
@@ -5218,7 +5436,7 @@ SOFTWARE.
           });
           source.start(time);
           source.stop(time + source.buffer.duration + 0.03);
-        } else if (track.instrument === "synth") {
+        } else if (isSynthInstrument(track)) {
           const gain = context.createGain();
           const adsr = track.adsr;
           const attack = Math.max(0.002, adsr.attack);
@@ -5391,7 +5609,7 @@ SOFTWARE.
                   track.sample,
                   `${track.id}:drum:${track.kit}:${voice.id}:${velocityLayer(velocity)}`,
                 );
-              } else if (track.instrument !== "synth") {
+              } else if (!isSynthInstrument(track)) {
                 const { buffer: rawBuffer } = getPitchedBuffer(
                   context,
                   track.instrument,
@@ -5944,22 +6162,28 @@ SOFTWARE.
           gain.gain.value = 0.65;
           gain.connect(this.graph.masterInput);
           let source;
-          if (instrumentId === "synth") {
+          const definition = INSTRUMENTS[instrumentId];
+          if (definition?.kind === "synth") {
+            const patch = definition.patch;
+            const attack = Math.max(0.002, patch?.adsr?.attack || 0.02);
+            const release = Math.max(0.02, patch?.adsr?.release || 0.05);
             source = this.context.createOscillator();
-            source.type = "sawtooth";
+            source.type = patch?.waveform || "sawtooth";
             source.frequency.value = midiFrequency(60);
             source.connect(gain);
             gain.gain.setValueAtTime(0.0001, this.context.currentTime);
             gain.gain.linearRampToValueAtTime(
               0.35,
-              this.context.currentTime + 0.02,
+              this.context.currentTime + attack,
             );
             gain.gain.exponentialRampToValueAtTime(
               0.0001,
-              this.context.currentTime + 0.8,
+              this.context.currentTime + attack + 0.8 + release,
             );
             source.start();
-            source.stop(this.context.currentTime + 0.85);
+            source.stop(
+              this.context.currentTime + attack + 0.8 + release + 0.05,
+            );
           } else {
             const { buffer, rate } = getPitchedBuffer(
               this.context,
@@ -6219,7 +6443,7 @@ SOFTWARE.
       }
       function renderTrackHeaders() {
         $("trackHeaders").innerHTML =
-          `<div class="ruler-spacer"><span>TRACKS · ${state.tracks.length}</span><span>VOL / PAN</span></div>` +
+          `<div class="ruler-spacer"><span>TRACKS · ${state.tracks.length}${isProActive() ? "" : ` / ${FREE_TRACK_LIMIT}`}</span><span>VOL / PAN</span></div>` +
           state.tracks
             .map(
               (
@@ -6263,6 +6487,7 @@ SOFTWARE.
             : "No track selected";
       }
       function addTrack(type) {
+        if (!requireTrackCapacity()) return;
         const before = clone(state);
         const track = defaultTrack(type, state.tracks.length);
         state.tracks.forEach((item) => (item.armed = false));
@@ -6650,7 +6875,7 @@ SOFTWARE.
         return Object.entries(INSTRUMENTS)
           .map(
             ([id, definition]) =>
-              `<option value="${id}" ${track.instrument === id ? "selected" : ""}>${definition.name}</option>`,
+              `<option value="${id}" ${track.instrument === id ? "selected" : ""}>${escapeHtml(definition.name)}</option>`,
           )
           .join("");
       }
@@ -6693,7 +6918,7 @@ SOFTWARE.
           )
             .map(
               ([id, kit]) =>
-                `<option value="${id}" ${track.kit === id ? "selected" : ""}>${kit.name}</option>`,
+                `<option value="${id}" ${track.kit === id ? "selected" : ""}>${escapeHtml(kit.name)}</option>`,
             )
             .join(
               "",
@@ -6706,7 +6931,7 @@ SOFTWARE.
           return;
         }
         toolbar.innerHTML = `<span class="tool-label">Piano Roll</span><label class="field">Instrument<select data-editor="instrument">${instrumentOptions(track)}</select></label>${
-          track.instrument === "synth"
+          isSynthInstrument(track)
             ? `<label class="field">Wave<select data-editor="waveform">${["sine", "triangle", "sawtooth", "square"].map((wave) => `<option ${track.waveform === wave ? "selected" : ""}>${wave}</option>`).join("")}</select></label>${[
                 ["attack", "A"],
                 ["decay", "D"],
@@ -7120,18 +7345,23 @@ SOFTWARE.
         html += `<details class="library-category"><summary>Drum One Shots</summary><div style="padding:4px"><select id="oneShotKit" style="width:100%;background:#11141b;border:1px solid #383e4c;padding:5px">${Object.entries(
           KITS,
         )
-          .map(([id, kit]) => `<option value="${id}">${kit.name}</option>`)
+          .map(
+            ([id, kit]) =>
+              `<option value="${id}">${escapeHtml(kit.name)}</option>`,
+          )
           .join(
             "",
           )}</select></div><div>${DRUM_VOICES.map((voice) => `<div class="library-item" draggable="true" data-one-shot="${voice.id}" style="--item-color:${voice.color}"><span class="library-swatch"></span><span class="library-item-text"><span class="library-item-name">${voice.name}</span><span class="library-item-meta">Procedural one shot</span></span><button class="preview-button" data-one-shot-preview="${voice.id}">▶</button></div>`).join("")}</div></details>`;
         html += `<details class="library-category"><summary>Instrument Presets</summary>${Object.entries(
           INSTRUMENTS,
         )
+          .filter(([, definition]) => !definition.packId)
           .map(
             ([id, definition], index) =>
-              `<div class="library-item" data-instrument-preset="${id}" style="--item-color:${TRACK_COLORS[index % TRACK_COLORS.length]};cursor:pointer"><span class="library-swatch"></span><span class="library-item-text"><span class="library-item-name">${definition.name}</span><span class="library-item-meta">${definition.kind === "synth" ? "Polyphonic ADSR synth" : "Multi-sample · 3 velocities"}</span></span><button class="preview-button" data-instrument-preview="${id}">▶</button></div>`,
+              `<div class="library-item" data-instrument-preset="${id}" style="--item-color:${TRACK_COLORS[index % TRACK_COLORS.length]};cursor:pointer"><span class="library-swatch"></span><span class="library-item-text"><span class="library-item-name">${escapeHtml(definition.name)}</span><span class="library-item-meta">${definition.kind === "synth" ? "Polyphonic ADSR synth" : "Multi-sample · 3 velocities"}</span></span><button class="preview-button" data-instrument-preview="${id}">▶</button></div>`,
           )
           .join("")}</details>`;
+        html += renderExpansionLibrary();
         html += renderUserAudioLibrary();
         $("libraryList").innerHTML = html;
       }
@@ -7157,6 +7387,688 @@ SOFTWARE.
         ui.bottomView = view;
         renderBottomView();
       }
+      function isProActive() {
+        return Boolean(proActivation?.active);
+      }
+      function loadProActivation() {
+        try {
+          const record = JSON.parse(
+            localStorage.getItem(PRO_STORAGE_KEY) || "null",
+          );
+          if (
+            record?.version === 1 &&
+            record.active === true &&
+            ["demo", "remote"].includes(record.method) &&
+            Number.isFinite(record.activatedAt)
+          )
+            return record;
+        } catch {}
+        return null;
+      }
+      function safeExternalUrl(value) {
+        try {
+          const url = new URL(String(value || ""));
+          return url.protocol === "https:" ? url.href : null;
+        } catch {
+          return null;
+        }
+      }
+      function configuredLink(key, label) {
+        const href = safeExternalUrl(MUZUKA_LINKS[key]);
+        if (href)
+          return `<a class="tool-button accent" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(label)} ↗</a>`;
+        return `<button class="tool-button" type="button" disabled title="Set MUZUKA_LINKS.${escapeHtml(key)} in index.html">${escapeHtml(label)} · URL not configured</button>`;
+      }
+      function syncProUI() {
+        const active = isProActive();
+        document.body.classList.toggle("pro-active", active);
+        const support = $("supportProBtn");
+        if (support) {
+          support.innerHTML = active
+            ? "✓ Pro Active"
+            : '<span class="support-full">Support / Get Pro</span><span class="support-compact">Get Pro</span>';
+          support.setAttribute(
+            "aria-label",
+            active
+              ? "Manage Muzuka Pro activation"
+              : "Support or activate Muzuka Pro",
+          );
+        }
+        const stems = $("stemsBtn");
+        if (stems) {
+          stems.innerHTML = active
+            ? "Export Stems"
+            : 'Export Stems <span class="pro-tag">PRO</span>';
+          stems.classList.toggle("pro-locked", !active);
+          stems.title = active
+            ? "Render individual track WAV files"
+            : "Muzuka Pro · render individual track WAV files";
+        }
+        if (state) {
+          renderTrackHeaders();
+          renderMixer();
+        }
+        if (engine.graph) engine.syncGraph();
+      }
+      function openProModal(reason = "general") {
+        proModalReason = reason;
+        openModal("pro");
+      }
+      function proModalHtml() {
+        const close =
+          '<button class="icon-button modal-close" data-close-modal aria-label="Close">×</button>';
+        if (isProActive())
+          return `${close}<h2>Muzuka Pro</h2><span class="pro-active-badge">✓ Active on this device</span><p>Your ${escapeHtml(proActivation.method)} activation is available offline. No raw license key is stored.</p><div class="pro-benefits"><span><strong>Unlimited tracks</strong> beyond the six-track free tier</span><span><strong>Multi-track stem export</strong> as individual WAV files</span><span><strong>Advanced mastering</strong> with Mid/Side width and custom LUFS targeting</span></div><p class="pro-fine">Activated ${new Date(proActivation.activatedAt).toLocaleDateString()}. Activation is origin-scoped local storage, not tamper-proof DRM.</p><div class="pro-actions"><button class="tool-button" type="button" data-pro-deactivate>Deactivate on this device</button>${configuredLink("support", "Buy Me a Coffee")}${configuredLink("sponsors", "GitHub Sponsors")}</div>`;
+        const reasons = {
+          tracks:
+            "The free Studio includes up to 6 tracks. Upgrade for unlimited tracks while keeping your current project intact.",
+          stems:
+            "Multi-track stem export is a Pro feature. Render each unmuted track as an aligned, individual WAV file.",
+          mastering:
+            "Mid/Side stereo width and custom LUFS targeting are part of the advanced Pro mastering chain.",
+          general:
+            "Support ongoing development with a one-time lifetime unlock. The core Studio remains free.",
+        };
+        return `${close}<h2>Activate Muzuka Pro</h2><p>${escapeHtml(reasons[proModalReason] || reasons.general)}</p><div class="pro-benefits"><span><strong>Unlimited tracks</strong> · create beyond 6 tracks</span><span><strong>Stem export</strong> · individual track WAV files</span><span><strong>Advanced mastering</strong> · Mid/Side width + custom LUFS target</span><span><strong>Offline activation</strong> · no account or subscription</span></div><form id="proLicenseForm" class="pro-form"><label class="field">License key<input id="proLicenseInput" name="licenseKey" type="text" maxlength="256" autocomplete="off" autocapitalize="characters" spellcheck="false" required placeholder="Enter your license key"></label><button class="tool-button accent" type="submit">Verify & Activate Pro</button></form><div class="pro-actions"><button class="tool-button" type="button" data-pro-demo>Use offline demo key</button>${configuredLink("pro", "Buy lifetime Pro")}</div><p id="proActivationStatus" role="status" class="pro-fine">Demo key: ${escapeHtml(MUZUKA_PRO.demoKey)}</p><p class="pro-fine">Remote verification is optional and uses only the configured HTTPS endpoint. Never embed Stripe secret keys in this file. Browser-only activation is a convenience unlock, not tamper-proof DRM; localStorage never contains your raw key.</p><div class="pro-actions">${configuredLink("support", "Buy Me a Coffee")}${configuredLink("sponsors", "GitHub Sponsors")}</div>`;
+      }
+      async function verifyProLicense(licenseKey) {
+        const key = String(licenseKey || "").trim();
+        if (key.length < 3 || key.length > 256)
+          throw new Error("Enter a valid license key.");
+        if (key.toUpperCase() === MUZUKA_PRO.demoKey) return "demo";
+        const endpoint = String(MUZUKA_PRO.verificationEndpoint || "").trim();
+        if (!endpoint)
+          throw new Error(
+            `Use ${MUZUKA_PRO.demoKey} for offline testing or configure an HTTPS verification endpoint.`,
+          );
+        let url;
+        try {
+          url = new URL(endpoint);
+        } catch {
+          throw new Error("The verification endpoint URL is invalid.");
+        }
+        const loopback = ["localhost", "127.0.0.1", "::1", "[::1]"].includes(
+          url.hostname,
+        );
+        if (
+          url.protocol !== "https:" &&
+          !(url.protocol === "http:" && loopback)
+        )
+          throw new Error(
+            "Remote verification requires HTTPS or loopback HTTP.",
+          );
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 10000);
+        try {
+          const response = await fetch(url.href, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ licenseKey: key, product: "muzuka-pro" }),
+            credentials: "omit",
+            mode: "cors",
+            referrerPolicy: "no-referrer",
+            signal: controller.signal,
+          });
+          if (!response.ok)
+            throw new Error(
+              `License verification failed (${response.status}).`,
+            );
+          let result;
+          try {
+            result = await response.json();
+          } catch {
+            throw new Error("The verification service returned invalid JSON.");
+          }
+          if (result?.active !== true && result?.valid !== true)
+            throw new Error("This license key was not accepted.");
+          return "remote";
+        } catch (error) {
+          if (error.name === "AbortError")
+            throw new Error(
+              "License verification timed out. Try again offline later.",
+            );
+          if (error instanceof TypeError)
+            throw new Error(
+              "The verification service could not be reached. Check your connection or use the offline demo key.",
+            );
+          throw error;
+        } finally {
+          clearTimeout(timeout);
+        }
+      }
+      function saveProActivation(method) {
+        proActivation = {
+          version: 1,
+          active: true,
+          method,
+          activatedAt: Date.now(),
+        };
+        let persisted = true;
+        try {
+          localStorage.setItem(PRO_STORAGE_KEY, JSON.stringify(proActivation));
+        } catch {
+          persisted = false;
+        }
+        syncProUI();
+        return persisted;
+      }
+      async function activateProLicense(licenseKey) {
+        const status = $("proActivationStatus");
+        const submit = $("proLicenseForm")?.querySelector(
+          'button[type="submit"]',
+        );
+        if (status) status.textContent = "Verifying license…";
+        if (submit) submit.disabled = true;
+        try {
+          const method = await verifyProLicense(licenseKey);
+          const persisted = saveProActivation(method);
+          openModal("pro");
+          toast(
+            persisted
+              ? "Muzuka Pro activated · offline access saved"
+              : "Pro active for this session · browser storage is unavailable",
+          );
+        } catch (error) {
+          if (status) status.textContent = error.message;
+          toast(error.message, "error");
+        } finally {
+          if (submit?.isConnected) submit.disabled = false;
+        }
+      }
+      function deactivatePro() {
+        try {
+          localStorage.removeItem(PRO_STORAGE_KEY);
+        } catch {}
+        proActivation = null;
+        syncProUI();
+        openModal("pro");
+        toast(
+          "Pro deactivated. Existing tracks are preserved; Pro features are locked.",
+        );
+      }
+      function requirePro(feature) {
+        if (isProActive()) return true;
+        openProModal(feature);
+        return false;
+      }
+      function requireTrackCapacity() {
+        if (isProActive() || state.tracks.length < FREE_TRACK_LIMIT)
+          return true;
+        openProModal("tracks");
+        return false;
+      }
+      function packSlug(value) {
+        return (
+          String(value || "pack")
+            .toLowerCase()
+            .normalize("NFKD")
+            .replace(/[^a-z0-9]+/g, "-")
+            .replace(/^-|-$/g, "")
+            .slice(0, 48) || "pack"
+        );
+      }
+      function packEntryId(key, prefix, fallback) {
+        const value = String(key);
+        return value.startsWith(prefix) &&
+          value.length <= 160 &&
+          /^[a-z0-9-]+$/.test(value)
+          ? value
+          : fallback;
+      }
+      function packNumber(value, fallback, min, max) {
+        const number = Number(value);
+        return Number.isFinite(number) ? clamp(number, min, max) : fallback;
+      }
+      function packEntries(value) {
+        if (Array.isArray(value))
+          return value.map((item, index) => [
+            item?.id || `item-${index + 1}`,
+            item,
+          ]);
+        return value && typeof value === "object" && !Array.isArray(value)
+          ? Object.entries(value)
+          : [];
+      }
+      function normalizeExpansionPack(raw) {
+        if (!raw || raw.format !== "muzuka-pack" || Number(raw.version) !== 1)
+          throw new Error(
+            "Expected a version 1 JSON file with format: muzuka-pack.",
+          );
+        const pack = {
+          format: "muzuka-pack",
+          version: 1,
+          id: packSlug(raw.id || raw.name),
+          name: String(raw.name || "Untitled Expansion").slice(0, 80),
+          instruments: {},
+          kits: {},
+          grooves: [],
+        };
+        const instrumentMap = new Map();
+        const kitMap = new Map();
+        const instrumentEntries = packEntries(raw.instruments).slice(0, 32);
+        const kitEntries = packEntries(raw.kits).slice(0, 16);
+        const grooveEntries = packEntries(raw.grooves || raw.midiGrooves).slice(
+          0,
+          64,
+        );
+        instrumentEntries.forEach(([key, item], index) => {
+          if (!item || typeof item !== "object")
+            throw new Error("Invalid instrument entry in expansion pack.");
+          const kind = item.kind || "synth";
+          if (!["synth", "sample"].includes(kind))
+            throw new Error(`Unsupported instrument kind: ${kind}.`);
+          const id = packEntryId(
+            key,
+            `pack-${pack.id}-instrument-`,
+            `pack-${pack.id}-instrument-${index + 1}-${packSlug(key)}`,
+          );
+          const definition = {
+            name: String(item.name || `Patch ${index + 1}`).slice(0, 80),
+            kind,
+          };
+          if (kind === "sample") {
+            const recipes = [
+              "grand",
+              "epiano",
+              "bass",
+              "pad",
+              "pluck",
+              "guitar",
+              "strings",
+            ];
+            definition.recipe = recipes.includes(item.recipe)
+              ? item.recipe
+              : "grand";
+            definition.bases = (
+              Array.isArray(item.bases) ? item.bases : [36, 48, 60, 72]
+            )
+              .slice(0, 8)
+              .map((note) =>
+                clamp(Math.round(packNumber(note, 60, 0, 127)), 0, 127),
+              );
+            if (!definition.bases.length) definition.bases = [60];
+            definition.duration = packNumber(item.duration, 2.8, 0.1, 8);
+            definition.gate = Boolean(item.gate);
+          } else {
+            const patch =
+              item.patch && typeof item.patch === "object" ? item.patch : item;
+            definition.patch = {
+              waveform: ["sine", "triangle", "sawtooth", "square"].includes(
+                patch.waveform,
+              )
+                ? patch.waveform
+                : "sawtooth",
+              adsr: {
+                attack: packNumber(patch.adsr?.attack, 0.01, 0.001, 5),
+                decay: packNumber(patch.adsr?.decay, 0.2, 0.001, 5),
+                sustain: packNumber(patch.adsr?.sustain, 0.7, 0, 1),
+                release: packNumber(patch.adsr?.release, 0.25, 0.02, 5),
+              },
+              filter: {
+                frequency: packNumber(
+                  patch.filter?.frequency ?? patch.cutoff,
+                  18000,
+                  80,
+                  20000,
+                ),
+                q: packNumber(patch.filter?.q ?? patch.resonance, 0.7, 0.1, 12),
+              },
+              lfo: {
+                rate: packNumber(patch.lfo?.rate, 2, 0.05, 20),
+                depth: packNumber(patch.lfo?.depth, 0, 0, 1),
+                destination: ["pitch", "filter"].includes(
+                  patch.lfo?.destination,
+                )
+                  ? patch.lfo.destination
+                  : "pitch",
+              },
+            };
+          }
+          pack.instruments[id] = definition;
+          instrumentMap.set(String(key), id);
+        });
+        const defaultDurations = {
+          kick: 0.65,
+          snare: 0.48,
+          hihat: 0.22,
+          clap: 0.42,
+          tom: 0.65,
+          crash: 2.1,
+        };
+        kitEntries.forEach(([key, item], index) => {
+          if (!item || typeof item !== "object")
+            throw new Error("Invalid drum kit entry in expansion pack.");
+          const id = packEntryId(
+            key,
+            `pack-${pack.id}-kit-`,
+            `pack-${pack.id}-kit-${index + 1}-${packSlug(key)}`,
+          );
+          const source =
+            item.recipe && typeof item.recipe === "object" ? item.recipe : item;
+          const recipe = {};
+          DRUM_VOICES.forEach((voice) => {
+            const values = source[voice.id] || {};
+            recipe[voice.id] = {
+              duration: packNumber(
+                values.duration,
+                defaultDurations[voice.id],
+                0.03,
+                4,
+              ),
+              pitch: packNumber(values.pitch, 1, 0.25, 4),
+              decay: packNumber(values.decay, 1, 0.1, 4),
+              noise: packNumber(values.noise, 1, 0, 4),
+              drive: packNumber(values.drive, 1, 0.1, 4),
+            };
+          });
+          pack.kits[id] = {
+            name: String(item.name || `Kit ${index + 1}`).slice(0, 80),
+            recipe,
+          };
+          kitMap.set(String(key), id);
+        });
+        grooveEntries.forEach(([key, item], index) => {
+          if (!item || typeof item !== "object")
+            throw new Error("Invalid MIDI groove in expansion pack.");
+          const beats = packNumber(item.beats, 4, 0.25, 64);
+          const notes = (Array.isArray(item.notes) ? item.notes : [])
+            .slice(0, 1024)
+            .map((note) => {
+              const start = packNumber(
+                note?.start,
+                0,
+                0,
+                Math.max(0, beats - 0.01),
+              );
+              return {
+                pitch: Math.round(packNumber(note?.pitch, 60, 0, 127)),
+                start,
+                duration: packNumber(
+                  note?.duration,
+                  0.25,
+                  0.02,
+                  Math.max(0.02, beats - start),
+                ),
+                velocity: packNumber(note?.velocity, 0.8, 0.05, 1),
+              };
+            });
+          const trackType =
+            item.trackType === "drum" || item.type === "drums"
+              ? "drum"
+              : "synth";
+          const rawInstrument = String(item.instrument || "synth");
+          const rawKit = String(item.kit || "acoustic");
+          pack.grooves.push({
+            id: packEntryId(
+              key,
+              `pack-${pack.id}-groove-`,
+              `pack-${pack.id}-groove-${index + 1}-${packSlug(key)}`,
+            ),
+            name: String(item.name || `Groove ${index + 1}`).slice(0, 80),
+            category: "Expansion Grooves",
+            beats,
+            trackType,
+            instrument: instrumentMap.get(rawInstrument) || rawInstrument,
+            kit: kitMap.get(rawKit) || rawKit,
+            color: /^#[0-9a-f]{6}$/i.test(item.color) ? item.color : "#55e6ff",
+            notes,
+          });
+        });
+        if (
+          !Object.keys(pack.instruments).length &&
+          !Object.keys(pack.kits).length &&
+          !pack.grooves.length
+        )
+          throw new Error("The expansion pack is empty.");
+        return pack;
+      }
+      function removeExpansionPack(packId) {
+        for (const [id, definition] of Object.entries(INSTRUMENTS))
+          if (definition.packId === packId) delete INSTRUMENTS[id];
+        for (const [id, definition] of Object.entries(KITS))
+          if (definition.packId === packId) delete KITS[id];
+        for (let index = GROOVES.length - 1; index >= 0; index--)
+          if (GROOVES[index].packId === packId) GROOVES.splice(index, 1);
+        expansionPacks = expansionPacks.filter((pack) => pack.id !== packId);
+      }
+      function saveExpansionPacks() {
+        try {
+          localStorage.setItem(
+            PACK_STORAGE_KEY,
+            JSON.stringify(expansionPacks.slice(0, 16)),
+          );
+          return true;
+        } catch {
+          toast(
+            "Pack installed for this session · browser storage is full or unavailable",
+            "error",
+          );
+          return false;
+        }
+      }
+      function registerExpansionPack(pack, persist = true) {
+        removeExpansionPack(pack.id);
+        for (const [id, definition] of Object.entries(pack.instruments))
+          INSTRUMENTS[id] = {
+            ...definition,
+            packId: pack.id,
+            packName: pack.name,
+          };
+        for (const [id, definition] of Object.entries(pack.kits))
+          KITS[id] = { ...definition, packId: pack.id, packName: pack.name };
+        GROOVES.push(
+          ...pack.grooves.map((groove) => ({
+            ...groove,
+            packId: pack.id,
+            packName: pack.name,
+          })),
+        );
+        expansionPacks.push(pack);
+        while (expansionPacks.length > 16)
+          removeExpansionPack(expansionPacks[0].id);
+        if (persist) saveExpansionPacks();
+        return pack;
+      }
+      function loadExpansionPacks() {
+        expansionPacks = [];
+        try {
+          const records = JSON.parse(
+            localStorage.getItem(PACK_STORAGE_KEY) || "[]",
+          );
+          if (!Array.isArray(records)) return;
+          for (const record of records.slice(0, 16)) {
+            try {
+              registerExpansionPack(normalizeExpansionPack(record), false);
+            } catch {}
+          }
+        } catch {}
+      }
+      async function importExpansionPackFiles(files) {
+        let installed = 0;
+        for (const file of files) {
+          try {
+            if (file.size > MAX_PACK_BYTES)
+              throw new Error(`${file.name} exceeds the 1 MB pack limit.`);
+            const pack = normalizeExpansionPack(JSON.parse(await file.text()));
+            registerExpansionPack(pack);
+            installed++;
+            toast(
+              `${pack.name} installed · ${Object.keys(pack.instruments).length} patches · ${Object.keys(pack.kits).length} kits · ${pack.grooves.length} grooves`,
+            );
+          } catch (error) {
+            toast(`Pack import failed: ${error.message}`, "error");
+          }
+        }
+        if (installed) {
+          renderLibrary();
+          renderAll();
+        }
+        return installed;
+      }
+      function isSynthInstrument(track) {
+        return (
+          track?.type === "synth" &&
+          (track.instrument === "synth" ||
+            INSTRUMENTS[track.instrument]?.kind === "synth")
+        );
+      }
+      function applyInstrumentDefinition(track, instrumentId) {
+        const definition = INSTRUMENTS[instrumentId];
+        if (!definition) return;
+        track.instrument = instrumentId;
+        if (definition.kind === "synth" && definition.patch) {
+          track.waveform = definition.patch.waveform;
+          track.adsr = { ...track.adsr, ...clone(definition.patch.adsr) };
+          track.filter = { ...track.filter, ...clone(definition.patch.filter) };
+          track.lfo = { ...track.lfo, ...clone(definition.patch.lfo) };
+        }
+      }
+      function renderExpansionLibrary() {
+        return expansionPacks
+          .map((pack) => {
+            const instruments = Object.entries(pack.instruments);
+            const kits = Object.entries(pack.kits);
+            return `<details class="library-category" open><summary>${escapeHtml(pack.name)}</summary><div class="pack-summary"><strong>${escapeHtml(pack.name)}</strong><span>${instruments.length} patches · ${kits.length} kits · ${pack.grooves.length} MIDI grooves · stored locally</span></div>${instruments
+              .map(
+                ([id, definition], index) =>
+                  `<div class="library-item" data-instrument-preset="${escapeHtml(id)}" style="--item-color:${TRACK_COLORS[index % TRACK_COLORS.length]};cursor:pointer"><span class="library-swatch"></span><span class="library-item-text"><span class="library-item-name">${escapeHtml(definition.name)}</span><span class="library-item-meta">${definition.kind === "synth" ? "Expansion synth patch" : `Expansion · ${escapeHtml(definition.recipe)} recipe`}</span></span><button class="preview-button" data-instrument-preview="${escapeHtml(id)}" title="Preview ${escapeHtml(definition.name)}">▶</button></div>`,
+              )
+              .join("")}${kits
+              .map(
+                ([id, kit]) =>
+                  `<div class="library-item" style="--item-color:var(--amber)"><span class="library-swatch"></span><span class="library-item-text"><span class="library-item-name">${escapeHtml(kit.name)}</span><span class="library-item-meta">Procedural drum recipe</span></span><button class="preview-button" data-kit-apply="${escapeHtml(id)}" title="Apply to selected drum track">＋</button></div>`,
+              )
+              .join("")}${pack.grooves
+              .map(
+                (groove) =>
+                  `<div class="library-item" draggable="true" data-groove-id="${escapeHtml(groove.id)}" style="--item-color:${escapeHtml(groove.color)}"><span class="library-swatch"></span><span class="library-item-text"><span class="library-item-name">${escapeHtml(groove.name)}</span><span class="library-item-meta">${groove.trackType === "drum" ? "Drum" : "Melodic"} MIDI · ${groove.beats} beats</span></span><button class="preview-button" data-groove-add="${escapeHtml(groove.id)}" title="Add at playhead">＋</button></div>`,
+              )
+              .join("")}</details>`;
+          })
+          .join("");
+      }
+      function expansionStoreHtml() {
+        return `<button class="icon-button modal-close" data-close-modal aria-label="Close">×</button><h2>Expansion Packs</h2><p>Install standalone sound and preset packs by dropping a <strong>.muzuka-pack</strong> or <strong>.json</strong> file anywhere on Muzuka. Packs contain no executable code and stay in this browser.</p><div class="pack-store-grid"><div class="pack-store-card"><strong>Synth & Sample Patches</strong><span>ADSR, oscillator, filter, LFO, and procedural sample recipes.</span>${configuredLink("gumroad", "Open Gumroad")}</div><div class="pack-store-card"><strong>Drum Kits & MIDI Grooves</strong><span>Per-voice synthesis recipes and draggable MIDI templates.</span>${configuredLink("lemonSqueezy", "Open Lemon Squeezy")}</div></div><p class="pro-fine">Store URLs are intentionally unconfigured until the publisher adds valid HTTPS product links to MUZUKA_LINKS. No store request occurs unless you open a configured link. Imported packs are validated, namespaced, and saved in localStorage; audio and projects are never uploaded.</p><div class="pro-actions"><button class="tool-button accent" type="button" data-open-pack-picker>Choose pack files</button></div>`;
+      }
+      function isExpansionPackFile(file) {
+        return /\.(muzuka-pack|json)$/i.test(file?.name || "");
+      }
+      function expansionPackFiles(event) {
+        return [...(event.dataTransfer?.files || [])].filter(
+          isExpansionPackFile,
+        );
+      }
+      function grooveTrackSuitable(track, groove) {
+        return groove.trackType === "drum"
+          ? track?.type === "drum"
+          : track?.type === "synth";
+      }
+      function addGrooveToTimeline(grooveId, startBeat, point = null) {
+        const groove = GROOVES.find((item) => item.id === grooveId);
+        if (!groove) return;
+        const targetTrack = point
+          ? state.tracks[Math.floor((point.y - RULER_H) / ROW_H)]
+          : selectedTrack();
+        if (
+          !grooveTrackSuitable(targetTrack, groove) &&
+          !requireTrackCapacity()
+        )
+          return;
+        performHistory("Add expansion MIDI groove", () => {
+          let track = targetTrack;
+          const suitable = grooveTrackSuitable(track, groove);
+          if (!suitable) {
+            track = defaultTrack(groove.trackType, state.tracks.length);
+            track.name = groove.name;
+            state.tracks.push(track);
+          }
+          if (!suitable || !track.regions.length) {
+            if (groove.trackType === "drum" && KITS[groove.kit])
+              track.kit = groove.kit;
+            else if (INSTRUMENTS[groove.instrument])
+              applyInstrumentDefinition(track, groove.instrument);
+          }
+          const region = makeRegion(
+            "midi",
+            snapValue(Math.max(0, Number(startBeat) || 0)),
+            groove.beats,
+          );
+          region.name = groove.name;
+          groove.notes.forEach((note) =>
+            region.notes.push(
+              makeNote(note.pitch, note.start, note.duration, note.velocity),
+            ),
+          );
+          track.regions.push(region);
+          ui.selectedTrackId = track.id;
+          ui.selectedRegionId = region.id;
+          ui.selectedNoteId = null;
+        });
+        engine.syncGraph();
+        renderAll();
+        toast(`${groove.name} added to timeline`);
+      }
+      function initMonetizationState() {
+        proActivation = loadProActivation();
+        loadExpansionPacks();
+      }
+      function bindMonetizationEvents() {
+        document.querySelectorAll("[data-open-pro]").forEach((button) =>
+          button.addEventListener("click", (event) => {
+            event.preventDefault();
+            openProModal("general");
+          }),
+        );
+        document.addEventListener("click", (event) => {
+          const feature = event.target.closest("[data-pro-feature]");
+          if (!feature) return;
+          event.preventDefault();
+          openProModal(feature.dataset.proFeature || "general");
+        });
+        $("expansionPacksBtn").addEventListener("click", () =>
+          openModal("packs"),
+        );
+        $("importPackBtn").addEventListener("click", () =>
+          $("packInput").click(),
+        );
+        $("packInput").addEventListener("change", (event) => {
+          if (event.target.files.length)
+            importExpansionPackFiles(event.target.files);
+          event.target.value = "";
+        });
+        document.addEventListener(
+          "dragover",
+          (event) => {
+            if (!expansionPackFiles(event).length) return;
+            event.preventDefault();
+            event.dataTransfer.dropEffect = "copy";
+          },
+          true,
+        );
+        document.addEventListener(
+          "drop",
+          (event) => {
+            const files = expansionPackFiles(event);
+            if (!files.length) return;
+            event.preventDefault();
+            event.stopImmediatePropagation();
+            importExpansionPackFiles(files);
+          },
+          true,
+        );
+        $("modal").addEventListener("submit", (event) => {
+          if (event.target.id !== "proLicenseForm") return;
+          event.preventDefault();
+          activateProLicense($("proLicenseInput").value);
+        });
+        $("modal").addEventListener("click", (event) => {
+          if (event.target.hasAttribute("data-pro-demo"))
+            activateProLicense(MUZUKA_PRO.demoKey);
+          if (event.target.hasAttribute("data-pro-deactivate")) deactivatePro();
+          if (event.target.hasAttribute("data-open-pack-picker"))
+            $("packInput").click();
+        });
+      }
       function openModal(type) {
         const modal = $("modal");
         if (type === "engine")
@@ -7165,6 +8077,8 @@ SOFTWARE.
           modal.innerHTML = sessionModalHtml();
           requestAnimationFrame(drawSessionFillKnob);
         } else if (type === "typing") modal.innerHTML = typingModalHtml();
+        else if (type === "pro") modal.innerHTML = proModalHtml();
+        else if (type === "packs") modal.innerHTML = expansionStoreHtml();
         else if (type === "shortcuts")
           modal.innerHTML = `<button class="icon-button modal-close" data-close-modal>×</button><h2>Keyboard Shortcuts</h2><div class="shortcut-grid">${[
             ["Space", "Play / Stop"],
@@ -7190,11 +8104,13 @@ SOFTWARE.
               "",
             )}</div><h3>Mouse</h3><p>Drag regions to move them and their edges to resize. Drag empty instrument lanes to create a region. In the piano roll, drag empty space to draw, drag notes to move, and use the right edge to resize. Right-click notes or regions to delete.</p>`;
         else
-          modal.innerHTML = `<button class="icon-button modal-close" data-close-modal>×</button><h2>Muzuka · ムザカ</h2><p>A zero-dependency, single-file browser digital audio workstation built with the native Web Audio API.</p><h3>MIT License</h3><p>Copyright © 2026 Muzuka contributors</p><p>Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the “Software”), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:</p><p>The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.</p><p>THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</p><h3>Audio & Privacy</h3><p>Built-in instruments, impulse responses, and loops are generated locally from mathematical synthesis; no built-in audio files or external samples are included. Audio you import or record is processed locally, and you are responsible for having the rights to use it. Project data and user audio stay on this device unless you export them. Muzuka uses zero cookies, zero analytics, and zero cloud servers, and makes no network requests.</p><p>The MIT notice is embedded at the top of this file and in the accompanying LICENSE file.</p>`;
+          modal.innerHTML = `<button class="icon-button modal-close" data-close-modal>×</button><h2>Muzuka · ムザカ</h2><p>A zero-dependency, single-file browser digital audio workstation built with the native Web Audio API.</p><h3>MIT License</h3><p>Copyright © 2026 Muzuka contributors</p><p>Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the “Software”), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:</p><p>The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.</p><p>THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</p><h3>Audio & Privacy</h3><p>Built-in instruments, impulse responses, and loops are generated locally from mathematical synthesis; no built-in audio files or external samples are included. Audio you import or record is processed locally, and you are responsible for having the rights to use it. Projects, expansion packs, and the minimal Pro activation flag stay on this device unless you export them. Muzuka uses zero cookies, zero analytics, and zero audio uploads. Optional Pro verification sends only the entered license key to a configured HTTPS endpoint; store and support links open only when clicked. Browser-only activation is not tamper-proof DRM, and Stripe secret keys must never be embedded in this file.</p><p>The MIT notice is embedded at the top of this file and in the accompanying LICENSE file.</p>`;
         ui.modalType = type;
         modal.classList.toggle("engine-modal", type === "engine");
         $("modalBackdrop").hidden = false;
         if (type === "engine") requestAnimationFrame(drawEngineEditor);
+        if (type === "pro" && !isProActive())
+          requestAnimationFrame(() => $("proLicenseInput")?.focus());
       }
       function closeModal() {
         for (const code of [...engine.live.keys()]) engine.liveNoteOff(code);
@@ -7235,18 +8151,8 @@ SOFTWARE.
       async function importProject(file) {
         try {
           const data = JSON.parse(await file.text());
-          engine.stop();
           await decodeProjectAssets(data);
-          const project = normalizeProject(data);
-          state = project;
-          ui.selectedTrackId = state.tracks[0].id;
-          ui.selectedRegionId = state.tracks[0].regions[0]?.id || null;
-          ui.selectedNoteId = null;
-          engine.rebuildGraph();
-          resetHistory();
-          renderLibrary();
-          renderAll();
-          toast(`Loaded ${state.name}`);
+          if (applyLoadedProject(data)) toast(`Loaded ${state.name}`);
         } catch (error) {
           toast(`Import failed: ${error.message}`, "error");
         }
@@ -7728,8 +8634,8 @@ SOFTWARE.
           if (!track || !region) return;
           const field = event.target.dataset.editor;
           if (field === "instrument") {
-            track.instrument = event.target.value;
             if (track.type === "drum") track.type = "synth";
+            applyInstrumentDefinition(track, event.target.value);
             engine.syncGraph();
             renderAll();
           } else if (field === "kit") track.kit = event.target.value;
@@ -7874,6 +8780,13 @@ SOFTWARE.
         $("libraryList").addEventListener("dragstart", (event) => {
           const item = event.target.closest(".library-item");
           if (!item) return;
+          const grooveId = item.dataset.grooveId;
+          if (grooveId) {
+            event.dataTransfer.setData("application/x-muzuka-groove", grooveId);
+            event.dataTransfer.setData("text/plain", `groove:${grooveId}`);
+            event.dataTransfer.effectAllowed = "copy";
+            return;
+          }
           let id = item.dataset.loopId;
           if (item.dataset.oneShot)
             id = `oneshot:${$("oneShotKit").value}:${item.dataset.oneShot}`;
@@ -7887,8 +8800,28 @@ SOFTWARE.
           const preview = event.target.dataset.preview;
           const oneShot = event.target.dataset.oneShotPreview;
           const instrumentPreview = event.target.dataset.instrumentPreview;
+          const grooveAdd = event.target.dataset.grooveAdd;
+          const kitApply = event.target.dataset.kitApply;
           const preset = event.target.closest("[data-instrument-preset]")
             ?.dataset.instrumentPreset;
+          if (grooveAdd) {
+            addGrooveToTimeline(grooveAdd, ui.currentBeat);
+            return;
+          }
+          if (kitApply && KITS[kitApply]) {
+            const track = selectedTrack();
+            if (!track || track.type !== "drum") {
+              toast("Select a drum track first.", "error");
+              return;
+            }
+            const before = clone(state);
+            track.kit = kitApply;
+            commitHistory(before, "Change expansion drum kit");
+            engine.syncGraph();
+            renderAll();
+            toast(`${KITS[kitApply].name} applied to ${track.name}`);
+            return;
+          }
           if (assetPreview) {
             previewAudioAsset(assetPreview).catch((error) =>
               toast(error.message, "error"),
@@ -7914,7 +8847,7 @@ SOFTWARE.
               return;
             }
             const before = clone(state);
-            track.instrument = preset;
+            applyInstrumentDefinition(track, preset);
             commitHistory(before, "Change instrument");
             engine.syncGraph();
             renderAll();
@@ -8462,14 +9395,20 @@ SOFTWARE.
           toast("Drop WAV, MP3, or OGG audio files.", "error");
           return;
         }
+        const targetTrack = point
+          ? state.tracks[Math.floor((point.y - RULER_H) / ROW_H)]
+          : selectedTrack();
+        if (
+          (!targetTrack || targetTrack.type !== "audio") &&
+          !requireTrackCapacity()
+        )
+          return;
         const before = clone(state);
         try {
           const assets = [];
           for (const file of audioFiles)
             assets.push(await decodeAudioFile(file));
-          let track = point
-            ? state.tracks[Math.floor((point.y - RULER_H) / ROW_H)]
-            : selectedTrack();
+          let track = targetTrack;
           if (!track || track.type !== "audio") {
             track = defaultTrack("audio", state.tracks.length);
             track.name = "Imported Audio";
@@ -9060,6 +9999,12 @@ SOFTWARE.
         updateTransportUI();
         markDirty();
       }
+      function audioDropNeedsTrack(point) {
+        const track = point
+          ? state.tracks[Math.floor((point.y - RULER_H) / ROW_H)]
+          : selectedTrack();
+        return !track || track.type !== "audio";
+      }
       function trackForAudioDrop(point) {
         let track = point
           ? state.tracks[Math.floor((point.y - RULER_H) / ROW_H)]
@@ -9080,6 +10025,13 @@ SOFTWARE.
         }
         const point = timelinePoint(event);
         const text = event.dataTransfer.getData("text/plain");
+        const grooveId =
+          event.dataTransfer.getData("application/x-muzuka-groove") ||
+          (text.startsWith("groove:") ? text.slice(7) : "");
+        if (grooveId) {
+          addGrooveToTimeline(grooveId, xToBeat(point.x), point);
+          return;
+        }
         const assetId =
           event.dataTransfer.getData("application/x-muzuka-asset") ||
           (text.startsWith("asset:") ? text.slice(6) : "");
@@ -9087,6 +10039,7 @@ SOFTWARE.
           event.dataTransfer.getData("application/x-muzuka-loop") || text;
         if (assetId && audioAssets.has(assetId)) {
           const asset = audioAssets.get(assetId);
+          if (audioDropNeedsTrack(point) && !requireTrackCapacity()) return;
           performHistory("Drop audio asset", () => {
             const track = trackForAudioDrop(point);
             const region = createAssetRegion(asset, xToBeat(point.x));
@@ -9105,6 +10058,7 @@ SOFTWARE.
           !loopId.startsWith("oneshot:")
         )
           return;
+        if (audioDropNeedsTrack(point) && !requireTrackCapacity()) return;
         performHistory("Drop procedural loop", () => {
           const track = trackForAudioDrop(point);
           const definition = LOOPS.find((loop) => loop.id === loopId);
@@ -9441,7 +10395,7 @@ SOFTWARE.
         if (!track)
           return '<div class="editor-empty">Select an instrument track first.</div>';
         const sample = INSTRUMENTS[track.instrument]?.kind === "sample";
-        return `<button class="icon-button modal-close" data-close-modal>×</button><div class="engine-heading"><div><h2>MUZUKA ENGINE</h2><p>${escapeHtml(track.name)} · ${escapeHtml(INSTRUMENTS[track.instrument]?.name || track.instrument)}</p></div><span>μK–03</span></div><div class="engine-section-title">ENVELOPE</div><div class="engine-knob-grid">${["attack", "decay", "sustain", "release"].map(engineKnobHtml).join("")}</div><div class="engine-section-title">FILTER & MODULATION</div><div class="engine-knob-grid">${["cutoff", "resonance", "lfoRate", "lfoDepth"].map(engineKnobHtml).join("")}</div><div class="engine-route"><label class="field">LFO Destination<select data-engine-route><option value="pitch" ${track.lfo.destination === "pitch" ? "selected" : ""}>Pitch</option><option value="filter" ${track.lfo.destination === "filter" ? "selected" : ""}>Filter</option></select></label>${track.instrument === "synth" ? `<label class="field">Oscillator<select data-engine-wave>${["sine", "triangle", "sawtooth", "square"].map((wave) => `<option ${track.waveform === wave ? "selected" : ""}>${wave}</option>`).join("")}</select></label>` : ""}<button class="tool-button" data-engine-action="reset">Reset Engine</button></div>${sample ? `<div class="engine-section-title">SAMPLE TRIM & REVERSE</div><canvas id="engineWaveform" class="engine-waveform" height="130"></canvas><div class="engine-route"><span id="engineTrimLabel"></span><button class="tool-button ${track.sample.reverse ? "active" : ""}" data-engine-action="reverse">${track.sample.reverse ? "Reverse On" : "Reverse Off"}</button></div>` : ""}`;
+        return `<button class="icon-button modal-close" data-close-modal>×</button><div class="engine-heading"><div><h2>MUZUKA ENGINE</h2><p>${escapeHtml(track.name)} · ${escapeHtml(INSTRUMENTS[track.instrument]?.name || track.instrument)}</p></div><span>μK–03</span></div><div class="engine-section-title">ENVELOPE</div><div class="engine-knob-grid">${["attack", "decay", "sustain", "release"].map(engineKnobHtml).join("")}</div><div class="engine-section-title">FILTER & MODULATION</div><div class="engine-knob-grid">${["cutoff", "resonance", "lfoRate", "lfoDepth"].map(engineKnobHtml).join("")}</div><div class="engine-route"><label class="field">LFO Destination<select data-engine-route><option value="pitch" ${track.lfo.destination === "pitch" ? "selected" : ""}>Pitch</option><option value="filter" ${track.lfo.destination === "filter" ? "selected" : ""}>Filter</option></select></label>${isSynthInstrument(track) ? `<label class="field">Oscillator<select data-engine-wave>${["sine", "triangle", "sawtooth", "square"].map((wave) => `<option ${track.waveform === wave ? "selected" : ""}>${wave}</option>`).join("")}</select></label>` : ""}<button class="tool-button" data-engine-action="reset">Reset Engine</button></div>${sample ? `<div class="engine-section-title">SAMPLE TRIM & REVERSE</div><canvas id="engineWaveform" class="engine-waveform" height="130"></canvas><div class="engine-route"><span id="engineTrimLabel"></span><button class="tool-button ${track.sample.reverse ? "active" : ""}" data-engine-action="reverse">${track.sample.reverse ? "Reverse On" : "Reverse Off"}</button></div>` : ""}`;
       }
       function drawEngineKnob(canvas, track) {
         const id = canvas.dataset.knob;
@@ -9707,6 +10661,8 @@ SOFTWARE.
           ceiling: clamp(Number(raw?.ceiling ?? 0.89), 0.5, 1),
           release: clamp(Number(raw?.release ?? 0.08), 0.01, 1),
           limiterEnabled: raw?.limiterEnabled !== false,
+          lufsTarget: clamp(Number(raw?.lufsTarget ?? -14), -30, -6),
+          makeupGain: clamp(Number(raw?.makeupGain ?? 0), -12, 12),
         };
       }
       function makeBrickwallCurve(ceiling) {
@@ -9759,9 +10715,11 @@ SOFTWARE.
         eqMid.connect(eqHigh);
         const masterLimiter = context.createDynamicsCompressor();
         const masterBrickwall = context.createWaveShaper();
+        const masterMakeup = context.createGain();
         const masterAnalyser = context.createAnalyser();
         masterBrickwall.oversample = "4x";
-        eqHigh.connect(masterLimiter);
+        eqHigh.connect(masterMakeup);
+        masterMakeup.connect(masterLimiter);
         masterLimiter.connect(masterBrickwall);
         masterBrickwall.connect(masterAnalyser);
         masterAnalyser.connect(context.destination);
@@ -9789,6 +10747,7 @@ SOFTWARE.
         const graph = {
           masterLimiter,
           masterBrickwall,
+          masterMakeup,
           masterAnalyser,
           masterWidth: width,
           eqLow,
@@ -9811,7 +10770,12 @@ SOFTWARE.
           if (offline) param.setValueAtTime(value, context.currentTime);
           else param.setTargetAtTime(value, context.currentTime, 0.015);
         };
-        set(graph.masterWidth.gain, mastering.width);
+        const proEnabled = isProActive();
+        set(graph.masterWidth.gain, proEnabled ? mastering.width : 1);
+        set(
+          graph.masterMakeup.gain,
+          proEnabled ? Math.pow(10, mastering.makeupGain / 20) : 1,
+        );
         const presets = {
           clean: {
             low: 0,
@@ -9868,7 +10832,9 @@ SOFTWARE.
       }
       function renderMasteringControls() {
         const mastering = normalizeMastering(state.mastering);
-        return `<div class="mastering-chain"><strong>MASTERING ASSISTANT</strong><label class="inspector-toggle"><input data-mastering="limiterEnabled" type="checkbox" ${mastering.limiterEnabled ? "checked" : ""}> Brickwall Limiter · protected</label><label class="field">EQ Style<select data-mastering="style"><option value="clean" ${mastering.style === "clean" ? "selected" : ""}>Clean</option><option value="warm" ${mastering.style === "warm" ? "selected" : ""}>Warm Analog</option><option value="club" ${mastering.style === "club" ? "selected" : ""}>Club Punch</option></select></label><label class="field">Stereo Width<input data-mastering="width" type="range" min="0" max="2" step="0.01" value="${mastering.width}"></label><label class="field">Limiter Threshold<input data-mastering="threshold" type="range" min="-12" max="0" step="0.1" value="${mastering.threshold}"></label><label class="field">Brickwall Ceiling<input data-mastering="ceiling" type="range" min="0.5" max="1" step="0.01" value="${mastering.ceiling}"></label><div class="loudness-meter"><span id="lufsValue">−∞ LUFS</span><span id="peakValue">−∞ dBFS</span><div class="meter"><div id="loudnessFill" class="meter-fill"></div></div></div><button class="tool-button" data-mastering-reset>Reset Loudness</button></div>`;
+        const locked = !isProActive();
+        const proAttribute = locked ? 'data-pro-feature="mastering"' : "";
+        return `<div class="mastering-chain"><strong>MASTERING ASSISTANT</strong><label class="inspector-toggle"><input data-mastering="limiterEnabled" type="checkbox" ${mastering.limiterEnabled ? "checked" : ""}> Brickwall Limiter · protected</label><label class="field">EQ Style<select data-mastering="style"><option value="clean" ${mastering.style === "clean" ? "selected" : ""}>Clean</option><option value="warm" ${mastering.style === "warm" ? "selected" : ""}>Warm Analog</option><option value="club" ${mastering.style === "club" ? "selected" : ""}>Club Punch</option></select></label><label class="field ${locked ? "pro-locked" : ""}" ${proAttribute}>Mid/Side Stereo Width ${locked ? '<span class="pro-tag">PRO</span>' : ""}<input data-mastering="width" type="range" min="0" max="2" step="0.01" value="${mastering.width}" ${locked ? "disabled" : ""}></label><label class="field ${locked ? "pro-locked" : ""}" ${proAttribute}>Custom LUFS Target ${locked ? '<span class="pro-tag">PRO</span>' : ""}<input data-mastering="lufsTarget" type="number" min="-30" max="-6" step="0.5" value="${mastering.lufsTarget}" ${locked ? "disabled" : ""}></label>${locked ? '<button class="tool-button" type="button" data-pro-feature="mastering">Unlock Advanced Mastering</button>' : `<button class="tool-button" type="button" data-mastering-match>Match LUFS Target</button><span class="pro-fine">Makeup gain · ${mastering.makeupGain.toFixed(1)} dB</span>`}<label class="field">Limiter Threshold<input data-mastering="threshold" type="range" min="-12" max="0" step="0.1" value="${mastering.threshold}"></label><label class="field">Brickwall Ceiling<input data-mastering="ceiling" type="range" min="0.5" max="1" step="0.01" value="${mastering.ceiling}"></label><div class="loudness-meter"><span id="lufsValue">−∞ LUFS</span><span id="peakValue">−∞ dBFS</span><span id="lufsTargetValue">Target · ${mastering.lufsTarget.toFixed(1)} LUFS</span><div class="meter"><div id="loudnessFill" class="meter-fill"></div></div></div><button class="tool-button" data-mastering-reset>Reset Loudness</button></div>`;
       }
       function updateLoudness() {
         if (!engine.context || !engine.graph?.loudnessAnalysers) return;
@@ -9920,20 +10886,64 @@ SOFTWARE.
           lufs.textContent = `${loudnessState.integrated <= -70 ? "−∞" : loudnessState.integrated.toFixed(1)} LUFS`;
         if (peakLabel)
           peakLabel.textContent = `${loudnessState.peak > 0 ? (20 * Math.log10(loudnessState.peak)).toFixed(1) : "−∞"} dBFS`;
+        const targetLabel = $("lufsTargetValue");
+        if (targetLabel)
+          targetLabel.textContent = `Target · ${state.mastering.lufsTarget.toFixed(1)} LUFS · Makeup ${(isProActive() ? state.mastering.makeupGain : 0).toFixed(1)} dB`;
         const fill = $("loudnessFill");
         if (fill)
           fill.style.transform = `scaleX(${clamp((loudnessState.momentary + 60) / 60, 0, 1)})`;
+      }
+      function resetLoudnessMeter() {
+        loudnessState.blocks = [];
+        loudnessState.peak = 0;
+        loudnessState.integrated = -70;
+        loudnessState.momentary = -70;
+        loudnessState.lastBlock = engine.context?.currentTime || 0;
+      }
+      function matchLoudnessTarget() {
+        if (!requirePro("mastering")) return;
+        if (loudnessState.integrated <= -70) {
+          toast(
+            "Play the arrangement to measure loudness before matching.",
+            "error",
+          );
+          return;
+        }
+        const adjustment = clamp(
+          state.mastering.lufsTarget - loudnessState.integrated,
+          -12,
+          12,
+        );
+        state.mastering.makeupGain = clamp(
+          state.mastering.makeupGain + adjustment,
+          -12,
+          12,
+        );
+        resetLoudnessMeter();
+        engine.syncGraph();
+        renderMixer();
+        markDirty();
+        toast(
+          `LUFS target applied · makeup ${state.mastering.makeupGain.toFixed(1)} dB`,
+        );
       }
       function bindMasteringEvents() {
         $("mixerStrips").addEventListener("input", (event) => {
           const field = event.target.dataset.mastering;
           if (!field) return;
+          if (
+            ["width", "lufsTarget"].includes(field) &&
+            !requirePro("mastering")
+          ) {
+            renderMixer();
+            return;
+          }
           state.mastering = normalizeMastering({
             ...state.mastering,
             [field]:
               event.target.type === "checkbox"
                 ? event.target.checked
-                : event.target.type === "range"
+                : ["range", "number"].includes(event.target.type)
                   ? Number(event.target.value)
                   : event.target.value,
           });
@@ -9941,12 +10951,10 @@ SOFTWARE.
           markDirty();
         });
         $("mixerStrips").addEventListener("click", (event) => {
-          if (!event.target.hasAttribute("data-mastering-reset")) return;
-          loudnessState.blocks = [];
-          loudnessState.peak = 0;
-          loudnessState.integrated = -70;
-          loudnessState.momentary = -70;
-          loudnessState.lastBlock = engine.context?.currentTime || 0;
+          if (event.target.hasAttribute("data-mastering-match"))
+            matchLoudnessTarget();
+          if (event.target.hasAttribute("data-mastering-reset"))
+            resetLoudnessMeter();
         });
       }
       function bindStage3Events() {
@@ -10238,6 +11246,14 @@ SOFTWARE.
           complexity: Number($("sessionComplexity").value),
           fill: ui.sessionFill ?? 0.35,
         };
+        const currentTrack = selectedTrack();
+        const needsTrack =
+          (options.type === "drums" && currentTrack?.type !== "drum") ||
+          (options.type !== "drums" &&
+            (!currentTrack ||
+              currentTrack.type === "drum" ||
+              currentTrack.type === "audio"));
+        if (needsTrack && !requireTrackCapacity()) return;
         performHistory("Generate Session Player", () => {
           let track = selectedTrack();
           if (options.type === "drums" && track?.type !== "drum") {
@@ -10371,10 +11387,11 @@ SOFTWARE.
           persistenceReady = true;
           if (record?.project) {
             await decodeProjectAssets(record.project);
-            applyLoadedProject(record.project);
-            if ($("saveStatus"))
-              $("saveStatus").textContent = "Auto-save restored";
-            toast("Restored your local Muzuka session");
+            if (applyLoadedProject(record.project, false)) {
+              if ($("saveStatus"))
+                $("saveStatus").textContent = "Auto-save restored";
+              toast("Restored your local Muzuka session");
+            }
           } else scheduleAutoSave();
         } catch (error) {
           persistenceReady = true;
@@ -10449,11 +11466,12 @@ SOFTWARE.
         return offline.startRendering();
       }
       async function exportStems() {
+        if (!requirePro("stems")) return false;
         const button = $("stemsBtn");
         const tracks = state.tracks.filter((track) => !track.mute);
         if (!tracks.length) {
           toast("No unmuted tracks to export.", "error");
-          return;
+          return false;
         }
         button.disabled = true;
         engine.pause();
@@ -10471,9 +11489,11 @@ SOFTWARE.
           toast(
             `Exported ${tracks.length} stem${tracks.length === 1 ? "" : "s"}`,
           );
+          return true;
         } catch (error) {
           $("renderStatus").textContent = "Stem export failed";
           toast(`Stem export failed: ${error.message}`, "error");
+          return false;
         } finally {
           button.disabled = false;
           setTimeout(() => ($("renderStatus").textContent = ""), 2500);
@@ -10488,9 +11508,19 @@ SOFTWARE.
           }
         });
       }
-      function applyLoadedProject(data) {
+      function applyLoadedProject(data, prompt = true) {
+        const project = normalizeProject(data);
+        if (!isProActive() && project.tracks.length > FREE_TRACK_LIMIT) {
+          if (prompt) openProModal("tracks");
+          else
+            toast(
+              `The saved ${project.tracks.length}-track project requires Pro. Your saved data is unchanged.`,
+              "error",
+            );
+          return false;
+        }
         engine.stop();
-        state = normalizeProject(data);
+        state = project;
         ui.selectedTrackId = state.tracks[0].id;
         ui.selectedRegionId = state.tracks[0].regions[0]?.id || null;
         ui.selectedNoteId = null;
@@ -10498,7 +11528,9 @@ SOFTWARE.
         resetHistory();
         renderLibrary();
         renderAll();
+        return true;
       }
+      initMonetizationState();
       state = demoProject();
       state.tracks.forEach((track, index) => (track.armed = index === 0));
       ui.selectedTrackId = state.tracks[0].id;
@@ -10507,8 +11539,10 @@ SOFTWARE.
       bindEvents();
       bindStage2Events();
       bindStage3Events();
+      bindMonetizationEvents();
       initPersistence();
       renderAll();
+      syncProUI();
       requestRender();
       window.Muzuka = {
         version: "3.0.0",
@@ -10518,7 +11552,7 @@ SOFTWARE.
             return decodeProjectAssets(data).then(() =>
               applyLoadedProject(data),
             );
-          applyLoadedProject(data);
+          return applyLoadedProject(data);
         },
         renderMix,
         encodeWav,
@@ -10534,6 +11568,20 @@ SOFTWARE.
         audioAssets,
         audioRecorder,
         engine,
+        pro: {
+          isActive: isProActive,
+          activate: activateProLicense,
+          deactivate: deactivatePro,
+          verify: verifyProLicense,
+          config: MUZUKA_PRO,
+          links: MUZUKA_LINKS,
+        },
+        packs: {
+          import: importExpansionPackFiles,
+          normalize: normalizeExpansionPack,
+          list: () => clone(expansionPacks),
+          grooves: GROOVES,
+        },
       };
       function createShowcaseProject() {
         const drums = defaultTrack("drum", 1);
@@ -11299,8 +12347,9 @@ SOFTWARE.
             const action = button.dataset.exportAction;
             try {
               if (action === "mix") await exportWav();
-              else if (action === "stems") await exportStems();
-              else await exportProject();
+              else if (action === "stems") {
+                if ((await exportStems()) === false) return;
+              } else await exportProject();
               $("exportWalkthroughStatus").textContent =
                 `${button.textContent} requested for ${state.name}.`;
             } catch (error) {

@@ -14,7 +14,81 @@ Muzuka is a zero-dependency, single-file browser digital audio workstation built
 - New projects and the showcase default to 0.5 master gain (approximately −6 dB) with the brickwall limiter enabled. The limiter can be toggled in Mastering Assistant.
 - Hardware MIDI is opt-in and gracefully disabled with an explanatory tooltip when unavailable. Microphone capture checks `isSecureContext` before requesting permission.
 - Small screens receive a dismissible desktop recommendation. Studio-focused Space/Arrow keys are prevented from scrolling the landing page, and animation frames stop when the workspace is idle.
-- The FAQ, About modal, and footer disclose **100% Local & Private** operation: zero cookies, zero analytics, zero cloud servers, and device-local audio/IndexedDB processing.
+- The FAQ, About modal, and footer disclose **100% Local Audio** operation: zero cookies, zero analytics, zero audio uploads, and device-local project/pack/activation storage. Optional Pro verification sends only the entered license key.
+
+## Free tier, Muzuka Pro, and expansion packs
+
+- The core DAW is free with up to 6 tracks, built-in instruments/samples, stereo WAV mix export, and IndexedDB saving. Track limits apply to manual adds, audio drops/imports, Session Player, and project loading. Over-limit imports leave the current project unchanged; deactivating Pro never deletes existing tracks.
+- **Muzuka Pro** unlocks unlimited tracks, multi-track stem export, Mid/Side stereo width, and custom LUFS targeting with live-match makeup gain. Free rendering forces unity width/gain even when a saved Pro project contains advanced settings.
+- Enter `MUZUKA-PRO-DEMO` in **Support / Get Pro** for offline testing. Activation stores only a minimal versioned flag and timestamp in `localStorage`; the raw license key is never persisted, and startup never requires revalidation.
+- For real verification, set `MUZUKA_PRO.verificationEndpoint` to an HTTPS serverless endpoint with CORS enabled. Muzuka sends `POST { "licenseKey": "...", "product": "muzuka-pro" }` with credentials omitted and accepts `{ "active": true }` or `{ "valid": true }`. Loopback HTTP is allowed for local development. Never embed Stripe or other secret keys in the HTML; payment/license secrets must remain server-side.
+- Browser-only activation is an offline convenience, not tamper-proof DRM. Store and support URLs are configured independently through `MUZUKA_LINKS` (`pro`, `support`, `sponsors`, `gumroad`, and `lemonSqueezy`). Empty links render as disabled configuration notices and make no request.
+- Drop `.muzuka-pack` or `.json` files anywhere, or use **Import Pack** in the Sound Library. Packs are validated, namespaced, limited to 1 MB each, and persisted in localStorage. Reimporting the same pack ID replaces it. Projects referencing pack content require that pack to be installed.
+
+### Expansion pack JSON
+
+```json
+{
+  "format": "muzuka-pack",
+  "version": 1,
+  "id": "neon-essentials",
+  "name": "Neon Essentials",
+  "instruments": {
+    "glass-keys": {
+      "name": "Glass Keys",
+      "kind": "synth",
+      "patch": {
+        "waveform": "triangle",
+        "adsr": {
+          "attack": 0.01,
+          "decay": 0.3,
+          "sustain": 0.6,
+          "release": 0.4
+        },
+        "filter": { "frequency": 4200, "q": 1.2 },
+        "lfo": { "rate": 3, "depth": 0.15, "destination": "filter" }
+      }
+    },
+    "warm-keys": {
+      "name": "Warm Keys",
+      "kind": "sample",
+      "recipe": "epiano",
+      "bases": [40, 52, 64, 76],
+      "duration": 2.6,
+      "gate": false
+    }
+  },
+  "kits": {
+    "tight": {
+      "name": "Tight Kit",
+      "recipe": {
+        "kick": {
+          "duration": 0.5,
+          "pitch": 1.2,
+          "decay": 1.4,
+          "noise": 0.8,
+          "drive": 1.3
+        }
+      }
+    }
+  },
+  "grooves": [
+    {
+      "id": "boot",
+      "name": "Boot",
+      "beats": 4,
+      "trackType": "drum",
+      "kit": "tight",
+      "notes": [
+        { "pitch": 36, "start": 0, "duration": 0.2, "velocity": 0.9 },
+        { "pitch": 38, "start": 1, "duration": 0.2, "velocity": 0.8 }
+      ]
+    }
+  ]
+}
+```
+
+Instrument and kit collections may be objects or arrays. Sample recipes support `grand`, `epiano`, `bass`, `pad`, `pluck`, `guitar`, and `strings`. Drum recipes support per-voice `duration`, `pitch`, `decay`, `noise`, and `drive`; omitted voices use safe defaults. Grooves can be dragged to the timeline or added at the playhead.
 
 ## Stage 1 foundation
 
@@ -72,7 +146,7 @@ Drag empty instrument lanes to create regions. Drag region edges to resize. In t
 
 All HTML, CSS, and JavaScript lives in `index.html`. The showcase shell, five-stem ShowcasePlayer, project normalization, procedural synthesis, audio-graph construction, scheduling, automation, MIDI FX, the Muzuka Engine, mastering, tempo-fit processing, Session Players, canvas rendering, editors, mixer UI, history, local assets, microphone capture, IndexedDB persistence, stem rendering, and WAV encoding are separate function groups. `window.Muzuka` exposes project loading, offline master/stem rendering, serialization, automation/event helpers, history, local assets, persistence, the microphone recorder, the audio engine, and the independent showcase player for debugging and extension.
 
-Built-in instruments, impulse responses, and loops are synthesized locally from mathematical algorithms; no built-in audio files or external samples are included. Audio is synthesized or processed locally, and Muzuka makes no network requests. Microphone audio and imported audio remain on the device unless you explicitly export them. You are responsible for ensuring that you have the necessary rights to any audio you import or record.
+Built-in instruments, impulse responses, and loops are synthesized locally from mathematical algorithms; no built-in audio files or external samples are included. Audio is synthesized or processed locally. Microphone audio, imported audio, projects, packs, and activation data remain on the device unless you explicitly export them. Muzuka uses zero cookies, zero analytics, and zero audio uploads. The only automatic outbound request is optional, user-initiated Pro license verification to the configured HTTPS endpoint; it contains only the entered license key and product name. Store/support links open only when clicked. You are responsible for ensuring that you have the necessary rights to any audio, packs, or grooves you import or record.
 
 ## License
 
