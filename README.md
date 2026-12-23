@@ -8,6 +8,11 @@ Muzuka is a zero-dependency, single-file browser digital audio workstation built
 - The landing page includes the hero, sticky navigation, interactive **Midnight Pulse** five-stem mixer, tabbed workflow previews, architecture notes, searchable guide, shortcuts, FAQ, and MIT footer.
 - The showcase mixer uses a separate five-track procedural project and the same synthesis, graph, scheduling, and analyser functions as the DAW. It does not alter the editable four-track demo project or its saved state.
 - An inline AudioWorklet monitor is used when the browser permits inline worklet modules; `file://` and restricted browsers fall back to AnalyserNode metering.
+- First-time visitors receive a 32-beat (8-bar) Chords/Drums/Bass/Lead demo with the original track IDs and audio lane preserved. Saved IndexedDB projects still take precedence.
+- New projects and the showcase default to 0.5 master gain (approximately −6 dB) with the brickwall limiter enabled. The limiter can be toggled in Mastering Assistant.
+- Hardware MIDI is opt-in and gracefully disabled with an explanatory tooltip when unavailable. Microphone capture checks `isSecureContext` before requesting permission.
+- Small screens receive a dismissible desktop recommendation. Studio-focused Space/Arrow keys are prevented from scrolling the landing page, and animation frames stop when the workspace is idle.
+- The FAQ, About modal, and footer disclose **100% Local & Private** operation: zero cookies, zero analytics, zero cloud servers, and device-local audio/IndexedDB processing.
 
 ## Stage 1 foundation
 
