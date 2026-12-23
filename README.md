@@ -40,6 +40,7 @@ Muzuka is a zero-dependency, single-file browser digital audio workstation built
   "genre": "Synthwave",
   "description": "Procedural keys, drums, and MIDI grooves",
   "color": "#55e6ff",
+  "bpm": 120,
   "instruments": {
     "glass-keys": {
       "name": "Glass Keys",
@@ -85,6 +86,7 @@ Muzuka is a zero-dependency, single-file browser digital audio workstation built
       "id": "boot",
       "name": "Boot",
       "beats": 4,
+      "bpm": 120,
       "trackType": "drum",
       "kit": "tight",
       "notes": [
@@ -98,12 +100,14 @@ Muzuka is a zero-dependency, single-file browser digital audio workstation built
 
 Instrument and kit collections may be objects or arrays. Sample recipes support `grand`, `epiano`, `bass`, `pad`, `pluck`, `guitar`, and `strings`. Drum recipes support per-voice `duration`, `pitch`, `decay`, `noise`, and `drive`; omitted voices use safe defaults. `baseKit` preserves the `acoustic`, `808`, or `lofi` synthesis character. Grooves can be dragged to the timeline or added at the playhead.
 
+Optional `bpm` metadata preserves a pack's intended tempo (60–200). Root BPM supplies the default for grooves that omit their own BPM, and a groove-level value overrides it. Inserting a tempo-tagged groove into a project at a different BPM scales its region and notes to preserve the original duration in seconds; at the intended BPM, its beat notation is unchanged. Packs without BPM retain the original behavior and use the project timeline unchanged. Sound Pack Creator exports include the current project BPM.
+
 ### Sound Pack Creator
 
 - Choose **Create Pack** beside **Import Pack** in the Sound Library. The creator scans the current session and provides title, author, genre, description, and accent-color metadata fields.
 - Instrument and drum-kit rows default to modified/factory-aware selections. Every MIDI region is listed with a preview button and an independent checkbox. Selection controls support quick All/Clear actions, and empty exports are rejected.
 - **Generate & Download .json Pack** runs the same normalization and validation as the drag-and-drop importer, then downloads `[pack-slug].json`. **Test Install in My Library** additionally installs the normalized pack immediately with its metadata and accent badge.
-- Creator exports preserve ADSR, filter, LFO, saturation, sample trim/reverse, drum recipes and base kits, and MIDI notes. Selected patches/kits are linked to their grooves; unselected custom content falls back to built-in recipes for standalone use.
+- Creator exports preserve the project BPM, ADSR, filter, LFO, saturation, sample trim/reverse, drum recipes and base kits, and MIDI notes. Selected patches/kits are linked to their grooves; unselected custom content falls back to built-in recipes for standalone use.
 - Limits match the importer: 32 instrument patches, 16 drum kits, 64 grooves, and 1024 notes per groove. Preview plays up to 256 notes. Recorded or imported audio buffers are never embedded.
 
 ## Stage 1 foundation

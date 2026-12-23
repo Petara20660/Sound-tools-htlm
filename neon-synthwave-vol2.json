@@ -1,0 +1,413 @@
+{
+  "format": "muzuka-pack",
+  "version": 1,
+  "id": "neon-synthwave-vol2",
+  "name": "Neon Synthwave Vol. 2 — 80s & Outrun",
+  "author": "Muzuka Contributors",
+  "genre": "Synthwave",
+  "description": "Five procedural synthwave patches, a gated electronic kit, and four expressive 118 BPM MIDI loops in E minor.",
+  "color": "#FF2A85",
+  "bpm": 118,
+  "instruments": {
+    "turbo-arp": {
+      "name": "Turbo Arpeggio Saw",
+      "kind": "synth",
+      "patch": {
+        "waveform": "sawtooth",
+        "adsr": {
+          "attack": 0.005,
+          "decay": 0.18,
+          "sustain": 0.35,
+          "release": 0.12
+        },
+        "filter": {
+          "frequency": 6500,
+          "q": 2.5
+        },
+        "lfo": {
+          "rate": 6,
+          "depth": 0.25,
+          "destination": "filter"
+        },
+        "saturation": {
+          "drive": 0.35,
+          "wet": 0.25
+        },
+        "sample": {
+          "trimStart": 0,
+          "trimEnd": 1,
+          "reverse": false
+        }
+      }
+    },
+    "reese-bass": {
+      "name": "Analog Reese Bass",
+      "kind": "synth",
+      "patch": {
+        "waveform": "sawtooth",
+        "adsr": {
+          "attack": 0.01,
+          "decay": 0.4,
+          "sustain": 0.8,
+          "release": 0.25
+        },
+        "filter": {
+          "frequency": 700,
+          "q": 1.2
+        },
+        "lfo": {
+          "rate": 0.4,
+          "depth": 0.15,
+          "destination": "filter"
+        },
+        "saturation": {
+          "drive": 0.55,
+          "wet": 0.35
+        },
+        "sample": {
+          "trimStart": 0,
+          "trimEnd": 1,
+          "reverse": false
+        }
+      }
+    },
+    "fm-brass": {
+      "name": "Sunset FM Brass",
+      "kind": "sample",
+      "recipe": "epiano",
+      "bases": [
+        48,
+        55,
+        60,
+        67,
+        72
+      ],
+      "duration": 1.2,
+      "gate": true,
+      "patch": {
+        "adsr": {
+          "attack": 0.02,
+          "decay": 0.25,
+          "sustain": 0.65,
+          "release": 0.35
+        },
+        "filter": {
+          "frequency": 4200,
+          "q": 1
+        },
+        "lfo": {
+          "rate": 2.2,
+          "depth": 0.08,
+          "destination": "pitch"
+        },
+        "saturation": {
+          "drive": 0.25,
+          "wet": 0.2
+        },
+        "sample": {
+          "trimStart": 0,
+          "trimEnd": 1,
+          "reverse": false
+        }
+      }
+    },
+    "glass-bell": {
+      "name": "Cybernetic Glass Bell",
+      "kind": "sample",
+      "recipe": "epiano",
+      "bases": [
+        60,
+        67,
+        72,
+        79
+      ],
+      "duration": 4.5,
+      "gate": false,
+      "patch": {
+        "adsr": {
+          "attack": 0.003,
+          "decay": 0.8,
+          "sustain": 0.15,
+          "release": 1.8
+        },
+        "filter": {
+          "frequency": 9000,
+          "q": 2
+        },
+        "lfo": {
+          "rate": 3,
+          "depth": 0.1,
+          "destination": "pitch"
+        },
+        "saturation": {
+          "drive": 0.15,
+          "wet": 0.15
+        },
+        "sample": {
+          "trimStart": 0,
+          "trimEnd": 1,
+          "reverse": false
+        }
+      }
+    },
+    "tape-strings": {
+      "name": "Midnight Tape Strings",
+      "kind": "sample",
+      "recipe": "strings",
+      "bases": [
+        48,
+        55,
+        60,
+        64,
+        67,
+        72
+      ],
+      "duration": 5.5,
+      "gate": true,
+      "patch": {
+        "adsr": {
+          "attack": 0.8,
+          "decay": 1.2,
+          "sustain": 0.75,
+          "release": 1.8
+        },
+        "filter": {
+          "frequency": 3800,
+          "q": 0.8
+        },
+        "lfo": {
+          "rate": 0.35,
+          "depth": 0.2,
+          "destination": "pitch"
+        },
+        "saturation": {
+          "drive": 0.2,
+          "wet": 0.25
+        },
+        "sample": {
+          "trimStart": 0.03,
+          "trimEnd": 0.98,
+          "reverse": false
+        }
+      }
+    }
+  },
+  "kits": {
+    "linn-1984": {
+      "name": "1984 Linn-Style Gated Kit",
+      "baseKit": "808",
+      "recipe": {
+        "kick": {
+          "duration": 0.55,
+          "pitch": 0.9,
+          "decay": 1.2,
+          "noise": 0.65,
+          "drive": 1.4
+        },
+        "snare": {
+          "duration": 0.32,
+          "pitch": 1.1,
+          "decay": 2.8,
+          "noise": 1.1,
+          "drive": 1.5
+        },
+        "hihat": {
+          "duration": 0.12,
+          "pitch": 1.4,
+          "decay": 1.8,
+          "noise": 0.8,
+          "drive": 1.2
+        },
+        "clap": {
+          "duration": 0.25,
+          "pitch": 1.1,
+          "decay": 2.2,
+          "noise": 1.2,
+          "drive": 1.3
+        },
+        "tom": {
+          "duration": 0.38,
+          "pitch": 0.85,
+          "decay": 1.4,
+          "noise": 0.7,
+          "drive": 1.4
+        },
+        "crash": {
+          "duration": 1.4,
+          "pitch": 1.2,
+          "decay": 1.5,
+          "noise": 0.9,
+          "drive": 1.1
+        }
+      }
+    }
+  },
+  "grooves": [
+    {
+      "id": "outrun-bass",
+      "name": "Driving 16th-note Outrun Bassline",
+      "beats": 8,
+      "bpm": 118,
+      "trackType": "synth",
+      "color": "#FF2A85",
+      "notes": [
+        {"pitch": 40, "start": 0.0, "duration": 0.18, "velocity": 0.88},
+        {"pitch": 40, "start": 0.25, "duration": 0.18, "velocity": 0.71},
+        {"pitch": 47, "start": 0.5, "duration": 0.18, "velocity": 0.82},
+        {"pitch": 40, "start": 0.75, "duration": 0.22, "velocity": 0.695},
+        {"pitch": 43, "start": 1.0, "duration": 0.18, "velocity": 0.925},
+        {"pitch": 40, "start": 1.25, "duration": 0.18, "velocity": 0.68},
+        {"pitch": 45, "start": 1.5, "duration": 0.18, "velocity": 0.79},
+        {"pitch": 47, "start": 1.75, "duration": 0.22, "velocity": 0.74},
+        {"pitch": 40, "start": 2.0, "duration": 0.18, "velocity": 0.895},
+        {"pitch": 40, "start": 2.25, "duration": 0.18, "velocity": 0.725},
+        {"pitch": 47, "start": 2.5, "duration": 0.18, "velocity": 0.76},
+        {"pitch": 50, "start": 2.75, "duration": 0.22, "velocity": 0.71},
+        {"pitch": 43, "start": 3.0, "duration": 0.18, "velocity": 0.94},
+        {"pitch": 45, "start": 3.25, "duration": 0.18, "velocity": 0.695},
+        {"pitch": 47, "start": 3.5, "duration": 0.18, "velocity": 0.805},
+        {"pitch": 52, "start": 3.75, "duration": 0.22, "velocity": 0.68},
+        {"pitch": 40, "start": 4.0, "duration": 0.18, "velocity": 0.925},
+        {"pitch": 40, "start": 4.25, "duration": 0.18, "velocity": 0.68},
+        {"pitch": 47, "start": 4.5, "duration": 0.18, "velocity": 0.79},
+        {"pitch": 40, "start": 4.75, "duration": 0.22, "velocity": 0.74},
+        {"pitch": 43, "start": 5.0, "duration": 0.18, "velocity": 0.895},
+        {"pitch": 43, "start": 5.25, "duration": 0.18, "velocity": 0.725},
+        {"pitch": 50, "start": 5.5, "duration": 0.18, "velocity": 0.76},
+        {"pitch": 43, "start": 5.75, "duration": 0.22, "velocity": 0.71},
+        {"pitch": 45, "start": 6.0, "duration": 0.18, "velocity": 0.94},
+        {"pitch": 45, "start": 6.25, "duration": 0.18, "velocity": 0.695},
+        {"pitch": 52, "start": 6.5, "duration": 0.18, "velocity": 0.805},
+        {"pitch": 45, "start": 6.75, "duration": 0.22, "velocity": 0.68},
+        {"pitch": 47, "start": 7.0, "duration": 0.18, "velocity": 0.91},
+        {"pitch": 50, "start": 7.25, "duration": 0.18, "velocity": 0.74},
+        {"pitch": 52, "start": 7.5, "duration": 0.18, "velocity": 0.775},
+        {"pitch": 55, "start": 7.75, "duration": 0.22, "velocity": 0.725}
+      ],
+      "instrument": "reese-bass"
+    },
+    {
+      "id": "nostalgic-chords",
+      "name": "Nostalgic Synthwave Chord Progression",
+      "beats": 16,
+      "bpm": 118,
+      "trackType": "synth",
+      "color": "#55E6FF",
+      "notes": [
+        {"pitch": 52, "start": 0, "duration": 3.75, "velocity": 0.5},
+        {"pitch": 55, "start": 0, "duration": 3.75, "velocity": 0.535},
+        {"pitch": 59, "start": 0, "duration": 3.75, "velocity": 0.57},
+        {"pitch": 64, "start": 0, "duration": 3.75, "velocity": 0.605},
+        {"pitch": 67, "start": 0.5, "duration": 0.35, "velocity": 0.5},
+        {"pitch": 71, "start": 1.5, "duration": 0.35, "velocity": 0.62},
+        {"pitch": 76, "start": 2.5, "duration": 0.35, "velocity": 0.5},
+        {"pitch": 64, "start": 3.5, "duration": 0.35, "velocity": 0.62},
+        {"pitch": 48, "start": 4, "duration": 3.75, "velocity": 0.5},
+        {"pitch": 52, "start": 4, "duration": 3.75, "velocity": 0.535},
+        {"pitch": 55, "start": 4, "duration": 3.75, "velocity": 0.57},
+        {"pitch": 60, "start": 4, "duration": 3.75, "velocity": 0.605},
+        {"pitch": 64, "start": 4.5, "duration": 0.35, "velocity": 0.5},
+        {"pitch": 67, "start": 5.5, "duration": 0.35, "velocity": 0.62},
+        {"pitch": 72, "start": 6.5, "duration": 0.35, "velocity": 0.5},
+        {"pitch": 60, "start": 7.5, "duration": 0.35, "velocity": 0.62},
+        {"pitch": 55, "start": 8, "duration": 3.75, "velocity": 0.5},
+        {"pitch": 59, "start": 8, "duration": 3.75, "velocity": 0.535},
+        {"pitch": 62, "start": 8, "duration": 3.75, "velocity": 0.57},
+        {"pitch": 67, "start": 8, "duration": 3.75, "velocity": 0.605},
+        {"pitch": 71, "start": 8.5, "duration": 0.35, "velocity": 0.5},
+        {"pitch": 74, "start": 9.5, "duration": 0.35, "velocity": 0.62},
+        {"pitch": 79, "start": 10.5, "duration": 0.35, "velocity": 0.5},
+        {"pitch": 67, "start": 11.5, "duration": 0.35, "velocity": 0.62},
+        {"pitch": 50, "start": 12, "duration": 3.75, "velocity": 0.5},
+        {"pitch": 54, "start": 12, "duration": 3.75, "velocity": 0.535},
+        {"pitch": 57, "start": 12, "duration": 3.75, "velocity": 0.57},
+        {"pitch": 62, "start": 12, "duration": 3.75, "velocity": 0.605},
+        {"pitch": 66, "start": 12.5, "duration": 0.35, "velocity": 0.5},
+        {"pitch": 69, "start": 13.5, "duration": 0.35, "velocity": 0.62},
+        {"pitch": 74, "start": 14.5, "duration": 0.35, "velocity": 0.5},
+        {"pitch": 62, "start": 15.5, "duration": 0.35, "velocity": 0.62}
+      ],
+      "instrument": "tape-strings"
+    },
+    {
+      "id": "retro-drums",
+      "name": "Retro Drum Beat",
+      "beats": 8,
+      "bpm": 118,
+      "trackType": "drum",
+      "color": "#FFB86B",
+      "notes": [
+        {"pitch": 49, "start": 0, "duration": 0.3, "velocity": 0.55},
+        {"pitch": 36, "start": 0, "duration": 0.22, "velocity": 0.94},
+        {"pitch": 36, "start": 1, "duration": 0.22, "velocity": 0.82},
+        {"pitch": 36, "start": 2, "duration": 0.22, "velocity": 0.82},
+        {"pitch": 36, "start": 3, "duration": 0.22, "velocity": 0.82},
+        {"pitch": 38, "start": 1, "duration": 0.18, "velocity": 0.88},
+        {"pitch": 39, "start": 1, "duration": 0.12, "velocity": 0.42},
+        {"pitch": 38, "start": 3, "duration": 0.18, "velocity": 0.88},
+        {"pitch": 39, "start": 3, "duration": 0.12, "velocity": 0.42},
+        {"pitch": 42, "start": 0.0, "duration": 0.1, "velocity": 0.62},
+        {"pitch": 42, "start": 0.5, "duration": 0.1, "velocity": 0.4},
+        {"pitch": 42, "start": 1.0, "duration": 0.1, "velocity": 0.62},
+        {"pitch": 42, "start": 1.5, "duration": 0.1, "velocity": 0.4},
+        {"pitch": 42, "start": 2.0, "duration": 0.1, "velocity": 0.62},
+        {"pitch": 42, "start": 2.5, "duration": 0.1, "velocity": 0.4},
+        {"pitch": 42, "start": 3.0, "duration": 0.1, "velocity": 0.62},
+        {"pitch": 42, "start": 3.5, "duration": 0.1, "velocity": 0.4},
+        {"pitch": 36, "start": 4, "duration": 0.22, "velocity": 0.94},
+        {"pitch": 36, "start": 5, "duration": 0.22, "velocity": 0.82},
+        {"pitch": 36, "start": 6, "duration": 0.22, "velocity": 0.82},
+        {"pitch": 36, "start": 7, "duration": 0.22, "velocity": 0.82},
+        {"pitch": 38, "start": 5, "duration": 0.18, "velocity": 0.88},
+        {"pitch": 39, "start": 5, "duration": 0.12, "velocity": 0.42},
+        {"pitch": 42, "start": 4.0, "duration": 0.1, "velocity": 0.62},
+        {"pitch": 42, "start": 4.5, "duration": 0.1, "velocity": 0.4},
+        {"pitch": 42, "start": 5.0, "duration": 0.1, "velocity": 0.62},
+        {"pitch": 42, "start": 5.5, "duration": 0.1, "velocity": 0.4},
+        {"pitch": 42, "start": 6.0, "duration": 0.1, "velocity": 0.62},
+        {"pitch": 42, "start": 6.5, "duration": 0.1, "velocity": 0.4},
+        {"pitch": 42, "start": 7.0, "duration": 0.1, "velocity": 0.62},
+        {"pitch": 42, "start": 7.5, "duration": 0.1, "velocity": 0.4},
+        {"pitch": 45, "start": 7.0, "duration": 0.12, "velocity": 0.5},
+        {"pitch": 45, "start": 7.25, "duration": 0.12, "velocity": 0.6},
+        {"pitch": 45, "start": 7.5, "duration": 0.12, "velocity": 0.7},
+        {"pitch": 45, "start": 7.75, "duration": 0.12, "velocity": 0.8},
+        {"pitch": 42, "start": 7.25, "duration": 0.06, "velocity": 0.34},
+        {"pitch": 42, "start": 7.75, "duration": 0.06, "velocity": 0.34}
+      ],
+      "kit": "linn-1984"
+    },
+    {
+      "id": "heroic-lead",
+      "name": "Heroic Lead Melody",
+      "beats": 16,
+      "bpm": 118,
+      "trackType": "synth",
+      "color": "#A78BFA",
+      "notes": [
+        {"pitch": 64, "start": 0, "duration": 0.75, "velocity": 0.72},
+        {"pitch": 67, "start": 0.75, "duration": 0.75, "velocity": 0.78},
+        {"pitch": 71, "start": 1.5, "duration": 1.5, "velocity": 0.88},
+        {"pitch": 67, "start": 1.5, "duration": 1.5, "velocity": 0.42},
+        {"pitch": 74, "start": 3, "duration": 1, "velocity": 0.9},
+        {"pitch": 76, "start": 4, "duration": 1.5, "velocity": 0.95},
+        {"pitch": 74, "start": 5.5, "duration": 0.5, "velocity": 0.78},
+        {"pitch": 71, "start": 6, "duration": 1, "velocity": 0.84},
+        {"pitch": 67, "start": 7, "duration": 0.75, "velocity": 0.72},
+        {"pitch": 69, "start": 7.75, "duration": 0.25, "velocity": 0.65},
+        {"pitch": 66, "start": 8, "duration": 0.75, "velocity": 0.75},
+        {"pitch": 69, "start": 8.75, "duration": 0.75, "velocity": 0.8},
+        {"pitch": 74, "start": 9.5, "duration": 1.5, "velocity": 0.9},
+        {"pitch": 69, "start": 9.5, "duration": 1.5, "velocity": 0.4},
+        {"pitch": 78, "start": 11, "duration": 1, "velocity": 0.92},
+        {"pitch": 74, "start": 12, "duration": 0.75, "velocity": 0.86},
+        {"pitch": 71, "start": 12.75, "duration": 0.75, "velocity": 0.8},
+        {"pitch": 67, "start": 13.5, "duration": 1, "velocity": 0.78},
+        {"pitch": 69, "start": 14.5, "duration": 0.5, "velocity": 0.72},
+        {"pitch": 71, "start": 15, "duration": 0.75, "velocity": 0.86},
+        {"pitch": 74, "start": 15.75, "duration": 0.25, "velocity": 0.92}
+      ],
+      "instrument": "turbo-arp"
+    }
+  ]
+}

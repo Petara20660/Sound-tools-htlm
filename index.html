@@ -7913,6 +7913,10 @@ SOFTWARE.
           throw new Error(
             "Expected a version 1 JSON file with format: muzuka-pack.",
           );
+        const bpm =
+          raw.bpm == null || raw.bpm === ""
+            ? 0
+            : packNumber(raw.bpm, 0, 60, 200);
         const pack = {
           format: "muzuka-pack",
           version: 1,
@@ -7922,6 +7926,7 @@ SOFTWARE.
           genre: String(raw.genre || "Custom").slice(0, 40),
           description: String(raw.description || "").slice(0, 240),
           color: /^#[0-9a-f]{6}$/i.test(raw.color) ? raw.color : "#55e6ff",
+          ...(bpm ? { bpm } : {}),
           instruments: {},
           kits: {},
           grooves: [],
@@ -8036,6 +8041,10 @@ SOFTWARE.
           if (!item || typeof item !== "object")
             throw new Error("Invalid MIDI groove in expansion pack.");
           const beats = packNumber(item.beats, 4, 0.25, 64);
+          const bpm =
+            item.bpm == null || item.bpm === ""
+              ? pack.bpm || 0
+              : packNumber(item.bpm, pack.bpm || 0, 60, 200);
           const notes = (Array.isArray(item.notes) ? item.notes : [])
             .slice(0, 1024)
             .map((note) => {
@@ -8072,6 +8081,7 @@ SOFTWARE.
             name: String(item.name || `Groove ${index + 1}`).slice(0, 80),
             category: "Expansion Grooves",
             beats,
+            ...(bpm ? { bpm } : {}),
             trackType,
             instrument: instrumentMap.get(rawInstrument) || rawInstrument,
             kit: kitMap.get(rawKit) || rawKit,
@@ -8194,7 +8204,7 @@ SOFTWARE.
           .map((pack) => {
             const instruments = Object.entries(pack.instruments);
             const kits = Object.entries(pack.kits);
-            return `<details class="library-category" open><summary><span class="pack-genre-badge" style="--pack-accent:${escapeHtml(pack.color)}">${escapeHtml(pack.genre)}</span>${escapeHtml(pack.name)}</summary><div class="pack-summary" style="--pack-accent:${escapeHtml(pack.color)}"><strong>${escapeHtml(pack.name)}</strong><span>${escapeHtml(pack.author || "Independent producer")} · ${escapeHtml(pack.genre)}</span>${pack.description ? `<span>${escapeHtml(pack.description)}</span>` : ""}<span>${instruments.length} patches · ${kits.length} kits · ${pack.grooves.length} MIDI grooves · stored locally</span></div>${instruments
+            return `<details class="library-category" open><summary><span class="pack-genre-badge" style="--pack-accent:${escapeHtml(pack.color)}">${escapeHtml(pack.genre)}</span>${escapeHtml(pack.name)}</summary><div class="pack-summary" style="--pack-accent:${escapeHtml(pack.color)}"><strong>${escapeHtml(pack.name)}</strong><span>${escapeHtml(pack.author || "Independent producer")} · ${escapeHtml(pack.genre)}</span>${pack.description ? `<span>${escapeHtml(pack.description)}</span>` : ""}<span>${pack.bpm ? pack.bpm + " BPM · " : ""}${instruments.length} patches · ${kits.length} kits · ${pack.grooves.length} MIDI grooves · stored locally</span></div>${instruments
               .map(
                 ([id, definition], index) =>
                   `<div class="library-item" data-instrument-preset="${escapeHtml(id)}" style="--item-color:${escapeHtml(pack.color)};cursor:pointer"><span class="library-swatch"></span><span class="library-item-text"><span class="library-item-name">${escapeHtml(definition.name)}</span><span class="library-item-meta">${definition.kind === "synth" ? "Expansion synth patch" : `Expansion · ${escapeHtml(definition.recipe)} recipe`}</span></span><button class="preview-button" data-instrument-preview="${escapeHtml(id)}" title="Preview ${escapeHtml(definition.name)}">▶</button></div>`,
@@ -8207,7 +8217,7 @@ SOFTWARE.
               .join("")}${pack.grooves
               .map(
                 (groove) =>
-                  `<div class="library-item" draggable="true" data-groove-id="${escapeHtml(groove.id)}" style="--item-color:${escapeHtml(groove.color)}"><span class="library-swatch"></span><span class="library-item-text"><span class="library-item-name">${escapeHtml(groove.name)}</span><span class="library-item-meta">${groove.trackType === "drum" ? "Drum" : "Melodic"} MIDI · ${groove.beats} beats</span></span><button class="preview-button" data-groove-add="${escapeHtml(groove.id)}" title="Add at playhead">＋</button></div>`,
+                  `<div class="library-item" draggable="true" data-groove-id="${escapeHtml(groove.id)}" style="--item-color:${escapeHtml(groove.color)}"><span class="library-swatch"></span><span class="library-item-text"><span class="library-item-name">${escapeHtml(groove.name)}</span><span class="library-item-meta">${groove.bpm ? groove.bpm + " BPM · " : ""}${groove.trackType === "drum" ? "Drum" : "Melodic"} MIDI · ${groove.beats} beats</span></span><button class="preview-button" data-groove-add="${escapeHtml(groove.id)}" title="Add at playhead">＋</button></div>`,
               )
               .join("")}</details>`;
           })
@@ -8254,15 +8264,24 @@ SOFTWARE.
             else if (INSTRUMENTS[groove.instrument])
               applyInstrumentDefinition(track, groove.instrument);
           }
+          const regionLength = groove.bpm
+            ? clamp((groove.beats * state.bpm) / groove.bpm, 0.25, 256)
+            : groove.beats;
+          const tempoScale = regionLength / groove.beats;
           const region = makeRegion(
             "midi",
             snapValue(Math.max(0, Number(startBeat) || 0)),
-            groove.beats,
+            regionLength,
           );
           region.name = groove.name;
           groove.notes.forEach((note) =>
             region.notes.push(
-              makeNote(note.pitch, note.start, note.duration, note.velocity),
+              makeNote(
+                note.pitch,
+                note.start * tempoScale,
+                note.duration * tempoScale,
+                note.velocity,
+              ),
             ),
           );
           track.regions.push(region);
@@ -8382,6 +8401,7 @@ SOFTWARE.
           genre: $("packGenre").value,
           description: $("packDescription").value.trim().slice(0, 240),
           color,
+          bpm: state.bpm,
           instruments: {},
           kits: {},
           grooves: [],
@@ -8459,6 +8479,7 @@ SOFTWARE.
             id: region.id,
             name: region.name || `${track.name} Groove`,
             beats: region.length,
+            bpm: state.bpm,
             trackType: track.type === "drum" ? "drum" : "synth",
             instrument: grooveInstrumentForExport(track, instrumentKeys),
             kit: grooveKitForExport(track, kitKeys),
