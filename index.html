@@ -1314,278 +1314,2241 @@ SOFTWARE.
           11px ui-monospace,
           monospace;
       }
+      :root {
+        --site-bg: #0b0c0e;
+        --site-panel: #121419;
+        --site-panel-raised: #171a21;
+        --site-line: #1f222a;
+        --site-text: #f3f4f6;
+        --site-muted: #9ca3af;
+        --site-cyan: #55e6ff;
+        --site-amber: #ffbf69;
+        --site-coral: #ff6b7a;
+        --site-green: #72f1b8;
+      }
+      html {
+        height: auto;
+        min-height: 100%;
+        overflow: visible;
+        background: var(--site-bg);
+        scroll-behavior: smooth;
+      }
+      body {
+        width: 100%;
+        height: auto;
+        min-height: 100vh;
+        overflow-x: hidden;
+        overflow-y: auto;
+        background: var(--site-bg);
+        color: var(--site-text);
+      }
+      a {
+        color: inherit;
+      }
+      button,
+      a,
+      input,
+      summary {
+        -webkit-tap-highlight-color: transparent;
+      }
+      .skip-link {
+        position: fixed;
+        top: 8px;
+        left: 8px;
+        z-index: 400;
+        padding: 10px 14px;
+        border-radius: 6px;
+        background: var(--site-cyan);
+        color: #0b0c0e;
+        transform: translateY(-160%);
+      }
+      .skip-link:focus {
+        transform: translateY(0);
+      }
+      .site-nav {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        border-bottom: 1px solid var(--site-line);
+        background: rgba(11, 12, 14, 0.88);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+      }
+      .nav-inner {
+        width: min(1500px, 100%);
+        min-height: 72px;
+        margin: 0 auto;
+        padding: 0 32px;
+        display: flex;
+        align-items: center;
+        gap: 28px;
+      }
+      .site-brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 11px;
+        color: var(--site-text);
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 800;
+        letter-spacing: 0.22em;
+        white-space: nowrap;
+      }
+      .site-logo {
+        width: 34px;
+        height: 34px;
+        color: var(--site-cyan);
+        flex: none;
+      }
+      .nav-links {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 25px;
+        margin: 0 auto;
+      }
+      .nav-links a {
+        color: var(--site-muted);
+        text-decoration: none;
+        font-size: 12px;
+        transition: color 0.18s ease;
+      }
+      .nav-links a:hover,
+      .nav-links a:focus-visible {
+        color: var(--site-cyan);
+      }
+      .nav-actions,
+      .hero-actions,
+      .demo-actions,
+      .footer-links {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .site-button,
+      .mit-badge,
+      .frame-button,
+      .walkthrough-tab,
+      .showcase-track button,
+      .crate-row button,
+      .mini-channel button {
+        border: 1px solid var(--site-line);
+        border-radius: 7px;
+        background: #15181e;
+        color: var(--site-text);
+        cursor: pointer;
+        transition:
+          border-color 0.18s ease,
+          background 0.18s ease,
+          color 0.18s ease,
+          transform 0.18s ease;
+      }
+      .site-button {
+        min-height: 42px;
+        padding: 10px 16px;
+        font-size: 12px;
+        font-weight: 700;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+      }
+      .site-button:hover,
+      .frame-button:hover,
+      .walkthrough-tab:hover,
+      .crate-row button:hover,
+      .mini-channel button:hover {
+        border-color: #4b5563;
+        background: #1d222b;
+        transform: translateY(-1px);
+      }
+      .site-button.primary {
+        border-color: var(--site-cyan);
+        background: var(--site-cyan);
+        color: #0b0c0e;
+      }
+      .site-button.primary:hover {
+        background: #8aedff;
+        border-color: #8aedff;
+      }
+      .site-button.secondary {
+        color: var(--site-cyan);
+        border-color: #55e6ff55;
+      }
+      .mit-badge {
+        min-height: 34px;
+        padding: 7px 10px;
+        color: var(--site-green);
+        font-size: 9px;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+        white-space: nowrap;
+      }
+      .mit-badge:hover {
+        border-color: var(--site-green);
+      }
+      .hero {
+        position: relative;
+        width: min(1500px, 100%);
+        margin: 0 auto;
+        padding: 96px 32px 42px;
+        overflow: hidden;
+      }
+      .hero::before {
+        content: "";
+        position: absolute;
+        width: 700px;
+        height: 700px;
+        right: -240px;
+        top: -360px;
+        pointer-events: none;
+        background: radial-gradient(circle, #55e6ff12 0, transparent 68%);
+      }
+      .eyebrow,
+      .section-kicker {
+        color: var(--site-cyan);
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+      }
+      .hero h1 {
+        position: relative;
+        max-width: 1050px;
+        margin: 20px 0 22px;
+        font-size: clamp(42px, 7vw, 96px);
+        line-height: 0.98;
+        letter-spacing: -0.065em;
+        font-weight: 780;
+      }
+      .hero h1 span {
+        color: var(--site-cyan);
+      }
+      .hero-subtitle {
+        max-width: 720px;
+        margin: 0 0 28px;
+        color: var(--site-muted);
+        font-size: clamp(16px, 2vw, 20px);
+        line-height: 1.6;
+      }
+      .hero-meta {
+        display: flex;
+        gap: 18px;
+        flex-wrap: wrap;
+        margin-top: 24px;
+        color: var(--site-muted);
+        font-size: 11px;
+      }
+      .hero-meta span::before {
+        content: "●";
+        color: var(--site-green);
+        margin-right: 7px;
+        font-size: 8px;
+      }
+      .studio-section,
+      .showcase-section {
+        width: min(1500px, 100%);
+        margin: 0 auto;
+        padding: 28px 32px 96px;
+        scroll-margin-top: 88px;
+      }
+      .showcase-section {
+        padding-top: 96px;
+        border-top: 1px solid var(--site-line);
+      }
+      .section-heading {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 24px;
+        margin-bottom: 24px;
+      }
+      .section-heading h2,
+      .section-title {
+        margin: 10px 0 0;
+        color: var(--site-text);
+        font-size: clamp(28px, 4vw, 48px);
+        line-height: 1.08;
+        letter-spacing: -0.045em;
+      }
+      .section-heading p,
+      .section-copy {
+        max-width: 650px;
+        margin: 12px 0 0;
+        color: var(--site-muted);
+        font-size: 14px;
+        line-height: 1.7;
+      }
+      .section-heading > p {
+        max-width: 390px;
+        margin: 0;
+        font-size: 12px;
+      }
+      .studio-frame {
+        height: clamp(880px, 90vh, 1050px);
+        min-height: 880px;
+        overflow: hidden;
+        border: 1px solid #2a303b;
+        border-radius: 16px;
+        background: #121318;
+        box-shadow: 0 28px 90px #0008;
+      }
+      .studio-frame-bar {
+        height: 42px;
+        padding: 0 12px 0 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        border-bottom: 1px solid var(--site-line);
+        background: #101217;
+        color: var(--site-muted);
+        font-size: 9px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+      }
+      .frame-status {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-width: 0;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .frame-dot {
+        width: 7px;
+        height: 7px;
+        flex: none;
+        border-radius: 50%;
+        background: var(--site-green);
+        box-shadow: 0 0 12px #72f1b888;
+      }
+      .frame-button {
+        min-height: 28px;
+        padding: 5px 9px;
+        color: var(--site-cyan);
+        font-size: 10px;
+        white-space: nowrap;
+      }
+      .studio-app-mount {
+        height: calc(100% - 42px);
+        min-height: 0;
+      }
+      .studio-app-mount #app {
+        height: 100%;
+        min-height: 0;
+      }
+      @media (min-width: 761px) {
+        .studio-app-mount .bottom-panel {
+          height: 270px;
+        }
+        body.studio-fullscreen .studio-app-mount .bottom-panel {
+          height: 306px;
+        }
+      }
+      body.studio-fullscreen {
+        overflow: hidden;
+      }
+      body.studio-fullscreen .studio-frame {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        width: 100vw;
+        height: 100dvh;
+        min-height: 0;
+        max-height: none;
+        border: 0;
+        border-radius: 0;
+      }
+      .modal-backdrop {
+        z-index: 200;
+      }
+      #toastContainer {
+        z-index: 300;
+      }
+      .demo-card {
+        margin-top: 30px;
+        overflow: hidden;
+        border: 1px solid var(--site-line);
+        border-radius: 16px;
+        background: var(--site-panel);
+        box-shadow: 0 20px 70px #0005;
+      }
+      .demo-card-header,
+      .demo-card-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        padding: 18px 20px;
+      }
+      .demo-card-header {
+        border-bottom: 1px solid var(--site-line);
+      }
+      .demo-card-footer {
+        border-top: 1px solid var(--site-line);
+        color: var(--site-muted);
+        font-size: 11px;
+      }
+      .demo-title {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .demo-title strong {
+        font-size: 16px;
+        letter-spacing: -0.02em;
+      }
+      .demo-title span {
+        color: var(--site-muted);
+        font-size: 11px;
+      }
+      .live-indicator {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--site-amber);
+      }
+      [data-showcase-playing="true"] .live-indicator {
+        background: var(--site-green);
+        box-shadow: 0 0 14px #72f1b888;
+      }
+      .showcase-tracks {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 1px;
+        background: var(--site-line);
+      }
+      .showcase-track {
+        min-width: 0;
+        padding: 20px 16px;
+        background: #12151b;
+      }
+      .showcase-track-header {
+        display: flex;
+        align-items: start;
+        justify-content: space-between;
+        gap: 8px;
+        min-height: 42px;
+      }
+      .showcase-track-name {
+        display: block;
+        overflow: hidden;
+        color: var(--site-text);
+        font-size: 13px;
+        font-weight: 750;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .showcase-track-type {
+        display: block;
+        margin-top: 4px;
+        color: var(--site-muted);
+        font-size: 9px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+      .showcase-track-color {
+        width: 5px;
+        height: 30px;
+        flex: none;
+        border-radius: 4px;
+        background: var(--strip-color);
+      }
+      .showcase-meter {
+        height: 8px;
+        margin: 20px 0 14px;
+        overflow: hidden;
+        border: 1px solid #2b313c;
+        border-radius: 4px;
+        background: #090b0f;
+      }
+      .showcase-meter-fill {
+        width: 100%;
+        height: 100%;
+        transform: scaleX(0);
+        transform-origin: left center;
+        background: linear-gradient(
+          90deg,
+          var(--strip-color),
+          var(--site-text)
+        );
+        transition: transform 0.06s linear;
+      }
+      .showcase-track-buttons {
+        display: flex;
+        gap: 7px;
+        margin-bottom: 16px;
+      }
+      .showcase-track button {
+        min-width: 32px;
+        min-height: 28px;
+        padding: 5px 8px;
+        color: var(--site-muted);
+        font-size: 10px;
+        font-weight: 800;
+      }
+      .showcase-track button[aria-pressed="true"][data-showcase-action="mute"] {
+        border-color: var(--site-amber);
+        background: var(--site-amber);
+        color: #111318;
+      }
+      .showcase-track button[aria-pressed="true"][data-showcase-action="solo"] {
+        border-color: var(--site-cyan);
+        background: var(--site-cyan);
+        color: #111318;
+      }
+      .showcase-volume-label {
+        display: block;
+        color: var(--site-muted);
+        font-size: 9px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+      .showcase-volume {
+        width: 100%;
+        margin-top: 8px;
+        accent-color: var(--strip-color);
+      }
+      .walkthrough-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 30px 0 18px;
+      }
+      .walkthrough-tab {
+        min-height: 38px;
+        padding: 8px 15px;
+        color: var(--site-muted);
+        font-size: 12px;
+      }
+      .walkthrough-tab[aria-selected="true"] {
+        border-color: var(--site-cyan);
+        background: #55e6ff12;
+        color: var(--site-cyan);
+      }
+      .walkthrough-panel {
+        display: grid;
+        grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.75fr);
+        gap: 34px;
+        align-items: center;
+        padding: 28px;
+        border: 1px solid var(--site-line);
+        border-radius: 16px;
+        background: var(--site-panel);
+      }
+      .walkthrough-visual {
+        min-height: 310px;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        border: 1px solid #292e38;
+        border-radius: 11px;
+        background: #0e1116;
+      }
+      .visual-topline {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 18px;
+        color: var(--site-muted);
+        font-size: 9px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+      .visual-topline span:first-child {
+        color: var(--site-cyan);
+      }
+      .mock-piano {
+        display: grid;
+        grid-template-columns: repeat(12, 1fr);
+        grid-template-rows: repeat(6, 30px);
+        gap: 5px;
+      }
+      .mock-note {
+        border: 1px solid #55e6ff66;
+        border-radius: 4px;
+        background: #55e6ff22;
+        color: var(--site-cyan);
+        cursor: pointer;
+        font-size: 9px;
+      }
+      .mock-note.selected,
+      .mock-note:hover {
+        background: var(--site-cyan);
+        color: #0b0c0e;
+      }
+      .crate-grid {
+        display: grid;
+        gap: 8px;
+      }
+      .crate-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 11px 12px;
+        border: 1px solid #292e38;
+        border-radius: 7px;
+        background: #151920;
+      }
+      .crate-row span {
+        flex: 1;
+        color: #d7dce5;
+        font-size: 12px;
+      }
+      .crate-row small {
+        color: var(--site-muted);
+        font-size: 10px;
+      }
+      .crate-row button {
+        min-width: 30px;
+        min-height: 28px;
+        color: var(--site-cyan);
+      }
+      .engine-diagram {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        align-items: stretch;
+      }
+      .engine-node {
+        padding: 16px 10px;
+        border: 1px solid #343c4b;
+        border-radius: 8px;
+        background: #171c25;
+        text-align: center;
+      }
+      .engine-node strong {
+        display: block;
+        color: var(--site-cyan);
+        font-size: 11px;
+      }
+      .engine-node span {
+        display: block;
+        margin-top: 7px;
+        color: var(--site-muted);
+        font-size: 10px;
+        line-height: 1.5;
+      }
+      .engine-control {
+        margin-top: 18px;
+        color: var(--site-muted);
+        font-size: 11px;
+      }
+      .engine-control input {
+        width: 100%;
+        margin-top: 8px;
+        accent-color: var(--site-cyan);
+      }
+      .mini-mixer {
+        height: 220px;
+        display: flex;
+        align-items: stretch;
+        justify-content: center;
+        gap: 9px;
+      }
+      .mini-channel {
+        flex: 1;
+        max-width: 76px;
+        padding: 10px 7px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        border: 1px solid #303744;
+        border-radius: 7px;
+        background: #171b23;
+        color: var(--site-muted);
+        font-size: 9px;
+      }
+      .mini-channel .channel-meter {
+        width: 8px;
+        flex: 1;
+        border-radius: 4px;
+        background: linear-gradient(
+          0deg,
+          var(--site-cyan) 0 60%,
+          var(--site-amber) 60% 82%,
+          var(--site-coral) 82%
+        );
+        opacity: 0.75;
+      }
+      .mini-channel button {
+        min-width: 25px;
+        min-height: 24px;
+        padding: 3px;
+        font-size: 9px;
+      }
+      .mini-channel button[aria-pressed="true"] {
+        border-color: var(--site-amber);
+        color: var(--site-amber);
+      }
+      .export-diagram {
+        display: grid;
+        gap: 12px;
+      }
+      .export-row {
+        padding: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        border: 1px solid #303744;
+        border-radius: 8px;
+        background: #171b23;
+      }
+      .export-row strong {
+        display: block;
+        font-size: 12px;
+      }
+      .export-row span {
+        display: block;
+        margin-top: 4px;
+        color: var(--site-muted);
+        font-size: 10px;
+      }
+      .export-row button {
+        flex: none;
+      }
+      .walkthrough-copy h3 {
+        margin: 0 0 12px;
+        color: var(--site-text);
+        font-size: 24px;
+        letter-spacing: -0.035em;
+      }
+      .walkthrough-copy p,
+      .walkthrough-copy li {
+        color: var(--site-muted);
+        font-size: 13px;
+        line-height: 1.75;
+      }
+      .walkthrough-copy ul {
+        padding-left: 18px;
+      }
+      .walkthrough-status {
+        min-height: 20px;
+        margin-top: 16px;
+        color: var(--site-cyan);
+        font-size: 11px;
+      }
+      .architecture-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+        margin-top: 30px;
+      }
+      .architecture-card {
+        padding: 24px;
+        border: 1px solid var(--site-line);
+        border-radius: 13px;
+        background: var(--site-panel);
+      }
+      .architecture-number {
+        color: var(--site-cyan);
+        font:
+          11px ui-monospace,
+          monospace;
+      }
+      .architecture-card h3 {
+        margin: 18px 0 10px;
+        font-size: 18px;
+        letter-spacing: -0.025em;
+      }
+      .architecture-card p {
+        margin: 0;
+        color: var(--site-muted);
+        font-size: 13px;
+        line-height: 1.75;
+      }
+      .architecture-card code {
+        color: var(--site-amber);
+        font-size: 11px;
+      }
+      .guide-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 340px;
+        gap: 24px;
+        align-items: start;
+        margin-top: 30px;
+      }
+      .guide-search {
+        width: 100%;
+        min-height: 44px;
+        margin-bottom: 16px;
+        padding: 10px 13px;
+        border: 1px solid #303744;
+        border-radius: 8px;
+        outline: none;
+        background: #11141a;
+        color: var(--site-text);
+      }
+      .guide-search:focus {
+        border-color: var(--site-cyan);
+      }
+      .guide-search-status {
+        min-height: 18px;
+        margin-bottom: 10px;
+        color: var(--site-muted);
+        font-size: 11px;
+      }
+      .guide-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .guide-card {
+        padding: 18px;
+        border: 1px solid var(--site-line);
+        border-radius: 10px;
+        background: var(--site-panel);
+      }
+      .guide-card h3 {
+        margin: 0 0 8px;
+        color: var(--site-text);
+        font-size: 14px;
+      }
+      .guide-card p {
+        margin: 0;
+        color: var(--site-muted);
+        font-size: 12px;
+        line-height: 1.7;
+      }
+      .guide-empty {
+        padding: 24px;
+        border: 1px dashed #374151;
+        border-radius: 10px;
+        color: var(--site-muted);
+        text-align: center;
+      }
+      .shortcut-panel {
+        padding: 20px;
+        border: 1px solid var(--site-line);
+        border-radius: 13px;
+        background: var(--site-panel);
+      }
+      .shortcut-panel h3 {
+        margin: 0 0 16px;
+        font-size: 16px;
+      }
+      .shortcut-grid-site {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+      .shortcut-table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      .shortcut-table td {
+        padding: 9px 0;
+        border-bottom: 1px solid var(--site-line);
+        color: var(--site-muted);
+        font-size: 11px;
+        vertical-align: middle;
+      }
+      .shortcut-table td:first-child {
+        width: 46%;
+      }
+      .shortcut-table kbd {
+        white-space: nowrap;
+      }
+      .faq-list {
+        max-width: 900px;
+        margin: 30px auto 0;
+        border-top: 1px solid var(--site-line);
+      }
+      .faq-list details {
+        border-bottom: 1px solid var(--site-line);
+      }
+      .faq-list summary {
+        padding: 20px 4px;
+        color: var(--site-text);
+        cursor: pointer;
+        font-size: 15px;
+        font-weight: 650;
+        list-style: none;
+      }
+      .faq-list summary::-webkit-details-marker {
+        display: none;
+      }
+      .faq-list summary::after {
+        content: "+";
+        float: right;
+        color: var(--site-cyan);
+        font-size: 20px;
+        font-weight: 400;
+      }
+      .faq-list details[open] summary::after {
+        content: "−";
+      }
+      .faq-list details p {
+        max-width: 760px;
+        margin: 0 0 20px;
+        color: var(--site-muted);
+        font-size: 13px;
+        line-height: 1.75;
+      }
+      .site-footer {
+        border-top: 1px solid var(--site-line);
+        padding: 30px 32px;
+        scroll-margin-top: 88px;
+      }
+      .footer-inner {
+        width: min(1500px, 100%);
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        color: var(--site-muted);
+        font-size: 11px;
+      }
+      .footer-links a,
+      .footer-links button {
+        color: var(--site-muted);
+        text-decoration: none;
+        font-size: 11px;
+      }
+      .footer-links a:hover,
+      .footer-links button:hover {
+        color: var(--site-cyan);
+      }
+      .footer-links button {
+        padding: 0;
+        border: 0;
+        background: transparent;
+        cursor: pointer;
+      }
+      @media (max-width: 1150px) {
+        .nav-inner {
+          gap: 16px;
+          padding: 0 20px;
+        }
+        .nav-links {
+          gap: 14px;
+        }
+        .nav-links a {
+          font-size: 11px;
+        }
+        .mit-badge {
+          display: none;
+        }
+        .showcase-tracks {
+          grid-template-columns: repeat(5, minmax(150px, 1fr));
+          overflow-x: auto;
+        }
+      }
+      @media (max-width: 900px) {
+        .nav-inner {
+          flex-wrap: wrap;
+          padding-top: 14px;
+          padding-bottom: 12px;
+        }
+        .nav-links {
+          order: 3;
+          width: 100%;
+          justify-content: flex-start;
+          overflow-x: auto;
+          margin: 0;
+          padding: 4px 0 2px;
+        }
+        .nav-actions {
+          margin-left: auto;
+        }
+        .section-heading,
+        .demo-card-header,
+        .footer-inner {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+        .walkthrough-panel,
+        .guide-layout {
+          grid-template-columns: 1fr;
+        }
+        .architecture-grid {
+          grid-template-columns: 1fr;
+        }
+        .shortcut-grid-site {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 760px) {
+        .showcase-tracks {
+          grid-template-columns: 1fr;
+          overflow: visible;
+        }
+        .showcase-track {
+          padding: 16px;
+        }
+        .hero {
+          padding: 64px 18px 30px;
+        }
+        .hero h1 {
+          font-size: clamp(40px, 13vw, 68px);
+        }
+        .studio-section,
+        .showcase-section {
+          padding-right: 12px;
+          padding-left: 12px;
+        }
+        .studio-section {
+          padding-top: 18px;
+          padding-bottom: 64px;
+        }
+        .showcase-section {
+          padding-top: 64px;
+          padding-bottom: 64px;
+        }
+        .studio-frame {
+          height: 760px;
+          min-height: 760px;
+          border-radius: 10px;
+        }
+        .studio-frame-bar {
+          padding-left: 10px;
+          font-size: 8px;
+        }
+        .frame-status span:last-child {
+          display: none;
+        }
+        .demo-card-header,
+        .demo-card-footer {
+          padding: 15px;
+        }
+        .demo-actions {
+          width: 100%;
+        }
+        .walkthrough-panel {
+          padding: 14px;
+          gap: 20px;
+        }
+        .walkthrough-visual {
+          min-height: 270px;
+          padding: 12px;
+        }
+        .guide-grid,
+        .shortcut-grid-site {
+          grid-template-columns: 1fr;
+        }
+        .site-footer {
+          padding: 24px 18px;
+        }
+        .engine-diagram {
+          grid-template-columns: 1fr;
+        }
+        .export-row {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+      }
+      @media (max-width: 480px) {
+        .nav-inner {
+          padding-right: 12px;
+          padding-left: 12px;
+        }
+        .site-brand {
+          font-size: 12px;
+        }
+        .site-button {
+          padding: 9px 11px;
+          font-size: 11px;
+        }
+        .hero-actions {
+          align-items: stretch;
+          flex-direction: column;
+        }
+        .hero-actions .site-button {
+          width: 100%;
+        }
+        .section-heading h2,
+        .section-title {
+          font-size: 30px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        *,
+        *::before,
+        *::after {
+          transition-duration: 0.01ms !important;
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+        }
+      }
     </style>
   </head>
   <body>
-    <div id="app">
-      <header class="transport glass">
-        <div class="brand" aria-label="Muzuka, ムザカ">
-          <div class="logo-jp">ムザカ</div>
-          <div>
-            <div class="brand-name">MUZUKA</div>
-            <div class="brand-sub">Browser music studio</div>
-          </div>
-        </div>
-        <div class="transport-group">
-          <button
-            id="playBtn"
-            class="transport-button play"
-            title="Play (Space)"
+    <a class="skip-link" href="#studio">Skip to the studio</a>
+    <header class="site-nav" data-showcase-ignore-keys>
+      <div class="nav-inner">
+        <a class="site-brand" href="#top" aria-label="Muzuka home">
+          <svg
+            class="site-logo"
+            viewBox="0 0 40 40"
+            fill="none"
+            aria-hidden="true"
           >
-            <span class="icon">▶</span><span class="label">Play</span>
+            <path
+              d="M4 29V11l8 13 8-18 8 18 8-13v18"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M4 34h32"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              opacity=".45"
+            />
+          </svg>
+          <span>MUZUKA</span>
+        </a>
+        <nav class="nav-links" aria-label="Showcase navigation">
+          <a href="#studio">Studio</a>
+          <a href="#demo">Demo</a>
+          <a href="#workspace">Workspace</a>
+          <a href="#architecture">Architecture</a>
+          <a href="#guide">Guide</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+        <div class="nav-actions">
+          <button class="mit-badge" type="button" data-open-license>
+            MIT · OPEN SOURCE
           </button>
-          <button id="pauseBtn" class="transport-button" title="Pause">
-            <span class="icon">Ⅱ</span><span class="label">Pause</span>
-          </button>
-          <button id="stopBtn" class="transport-button" title="Stop (Space)">
-            <span class="icon">■</span><span class="label">Stop</span>
-          </button>
-          <button
-            id="recordBtn"
-            class="transport-button record"
-            title="Arm recording (R)"
-          >
-            <span class="icon">●</span><span class="label">Record</span>
-          </button>
-          <button
-            id="loopBtn"
-            class="transport-button"
-            title="Toggle cycle loop (L)"
-          >
-            <span class="icon">↻</span><span class="label">Loop</span>
+          <button class="site-button primary" type="button" data-studio-launch>
+            Launch Muzuka Studio <span aria-hidden="true">→</span>
           </button>
         </div>
-        <div class="tempo-box">
-          <label class="field"
-            >Tempo<input
-              id="bpmInput"
-              type="number"
-              min="60"
-              max="200"
-              step="1"
-              value="120"
-          /></label>
-          <label class="field"
-            >Time
-            <div class="time-signature">
-              <select
-                id="timeNum"
-                aria-label="Time signature numerator"
-              ></select
-              ><span>/</span
-              ><select id="timeDen" aria-label="Time signature denominator">
-                <option>2</option>
-                <option selected>4</option>
-                <option>8</option>
-                <option>16</option>
-              </select>
-            </div></label
-          >
-        </div>
-        <div class="timecode">
-          <small>BARS · BEATS · TICKS</small
-          ><span id="timecodeValue">1 · 1 · 000</span>
-        </div>
-        <div class="master-control">
-          <label class="field"
-            >Master<input
-              id="masterVolume"
-              type="range"
-              min="0"
-              max="1.2"
-              step="0.01"
-              value="0.8"
-          /></label>
-          <div class="meter master-meter" title="Master peak">
-            <div id="masterMeterFill" class="meter-fill"></div>
-          </div>
-        </div>
-      </header>
-      <div class="toolbar glass">
-        <button class="tool-button accent" data-add="synth">＋ Synth</button
-        ><button class="tool-button accent" data-add="drum">＋ Drums</button
-        ><button class="tool-button accent" data-add="audio">＋ Audio</button
-        ><span class="divider"></span>
-        <label class="tool-label"
-          >Snap
-          <select id="snapSelect">
-            <option value="bar">Bar</option>
-            <option value="1">1/4</option>
-            <option value="0.5">1/8</option>
-            <option value="0.25" selected>1/16</option>
-          </select></label
-        >
-        <label class="tool-label"
-          >Zoom
-          <input
-            id="zoomRange"
-            type="range"
-            min="0.45"
-            max="2.8"
-            step="0.05"
-            value="1"
-        /></label>
-        <button
-          id="splitBtn"
-          class="tool-button"
-          title="Split selected region at playhead (X)"
-        >
-          Split</button
-        ><button
-          id="deleteBtn"
-          class="tool-button danger"
-          title="Delete selection (Delete)"
-        >
-          Delete</button
-        ><button id="metroBtn" class="tool-button" title="Toggle metronome (M)">
-          Metronome</button
-        ><span class="divider"></span>
-        <button
-          id="automationBtn"
-          class="tool-button"
-          title="Toggle automation lanes (Shift+A)"
-        >
-          Automation
-        </button>
-        <select
-          id="automationParameter"
-          aria-label="Automation parameter"
-          hidden
-        >
-          <option value="volume">Volume</option>
-          <option value="pan">Pan</option>
-          <option value="filter">Low-Pass Cutoff</option>
-        </select>
-        <button id="undoBtn" class="tool-button" title="Undo (Ctrl/Cmd+Z)">
-          Undo
-        </button>
-        <button
-          id="redoBtn"
-          class="tool-button"
-          title="Redo (Ctrl/Cmd+Shift+Z)"
-        >
-          Redo
-        </button>
-        <button id="importAudioBtn" class="tool-button accent">
-          Import Audio
-        </button>
-        <button
-          id="sessionBtn"
-          class="tool-button accent"
-          title="Open Smart Session Player"
-        >
-          Session Player
-        </button>
-        <button
-          id="typingBtn"
-          class="tool-button"
-          title="Musical Typing (Ctrl/Cmd+K)"
-        >
-          Musical Typing
-        </button>
-        <button id="newBtn" class="tool-button">New</button
-        ><button id="saveBtn" class="tool-button">Save JSON</button
-        ><button id="loadBtn" class="tool-button">Load JSON</button
-        ><button id="exportBtn" class="tool-button accent">Export WAV</button
-        ><button id="stemsBtn" class="tool-button accent">Export Stems</button
-        ><span class="divider"></span
-        ><button id="libraryBtn" class="tool-button active">
-          Sound Library
-        </button>
       </div>
-      <main class="workspace">
-        <section class="center-column">
-          <div class="arrangement-panel glass">
-            <div class="panel-caption">
-              <span>Arrangement</span
-              ><span id="selectionLabel">No region selected</span>
-            </div>
-            <div id="arrangementScroll" class="arrangement-scroll">
-              <div id="arrangementContent" class="arrangement-content">
-                <div id="trackHeaders" class="track-headers"></div>
-                <canvas
-                  id="timelineCanvas"
-                  tabindex="0"
-                  aria-label="Music arrangement timeline"
-                ></canvas>
-              </div>
-            </div>
+    </header>
+    <main id="main-content">
+      <section class="hero" id="top" data-showcase-ignore-keys>
+        <div class="eyebrow">Open-source browser music studio · μK–03</div>
+        <h1>Make music in your browser.<br /><span>Zero installs.</span></h1>
+        <p class="hero-subtitle">
+          A complete multitrack studio, procedural sample engine, and
+          synthesizer packed into a single open-source HTML file.
+        </p>
+        <div class="hero-actions">
+          <button class="site-button primary" id="heroStudioBtn" type="button">
+            Open Full Studio <span aria-hidden="true">↗</span>
+          </button>
+          <button class="site-button secondary" id="heroDemoBtn" type="button">
+            <span aria-hidden="true">▶</span> Play Built-in Demo Track
+          </button>
+        </div>
+        <div class="hero-meta">
+          <span>MIT licensed</span><span>No account required</span
+          ><span>Local-first audio</span><span>One HTML file</span>
+        </div>
+      </section>
+      <section
+        class="studio-section"
+        id="studio"
+        aria-labelledby="studio-title"
+      >
+        <div class="section-heading">
+          <div>
+            <div class="section-kicker">01 · Live workspace</div>
+            <h2 id="studio-title">The studio is the demo.</h2>
+            <p>
+              Arrange, edit, synthesize, mix, and export without leaving this
+              page.
+            </p>
           </div>
-          <section id="bottomPanel" class="bottom-panel glass">
-            <div class="bottom-tabs">
-              <button class="tab-button active" data-view="editor">
-                Region Editor</button
-              ><button class="tab-button" data-view="mixer">
-                Mixer & Effects</button
-              ><button class="tab-button" data-view="inspector">
-                Track Inspector</button
-              ><span id="editorHint"
-                >Double-click a region to edit · drag loop brace in ruler</span
-              >
+          <p>
+            The complete Muzuka engine is embedded below. Expand it whenever you
+            want the full-screen workspace.
+          </p>
+        </div>
+        <div class="studio-frame" id="studioFrame">
+          <div class="studio-frame-bar" data-showcase-ignore-keys>
+            <div class="frame-status">
+              <span class="frame-dot"></span><span>LIVE WORKSPACE</span
+              ><span>·</span><span>native Web Audio · zero dependencies</span>
             </div>
-            <div id="editorView">
-              <div id="editorToolbar"></div>
-              <div id="pianoWrap">
-                <canvas
-                  id="pianoCanvas"
-                  tabindex="0"
-                  aria-label="Piano roll editor"
-                ></canvas>
-              </div>
-              <div id="stepView" hidden></div>
-              <div id="editorEmpty" class="editor-empty" hidden>
-                Select a MIDI region to draw notes, or an audio region to adjust
-                its loop.
-              </div>
-            </div>
-            <div id="mixerView" hidden>
-              <div
-                id="mixerStrips"
-                style="
-                  display: flex;
-                  flex: 1;
-                  min-height: 0;
-                  overflow: auto;
-                  padding: 9px;
-                  gap: 8px;
-                "
-              ></div>
-            </div>
-            <div id="inspectorView" hidden>
-              <div
-                id="inspectorContent"
-                style="flex: 1; min-height: 0; overflow: auto; padding: 12px"
-              ></div>
-            </div>
-          </section>
-        </section>
-        <aside id="library" class="library glass">
-          <div class="library-header">
-            <span class="library-title">SOUND LIBRARY</span
-            ><button
-              id="closeLibrary"
-              class="icon-button"
-              title="Collapse library"
+            <button
+              class="frame-button"
+              id="studioModeBtn"
+              type="button"
+              aria-pressed="false"
             >
-              ×
+              Full screen ↗
             </button>
           </div>
-          <div class="library-subtitle">
-            Original procedural audio · generated locally<br />Click ▶ to
-            preview · drag loops to timeline
+          <div class="studio-app-mount">
+            <div id="app">
+              <header class="transport glass">
+                <div class="brand" aria-label="Muzuka, ムザカ">
+                  <div class="logo-jp">ムザカ</div>
+                  <div>
+                    <div class="brand-name">MUZUKA</div>
+                    <div class="brand-sub">Browser music studio</div>
+                  </div>
+                </div>
+                <div class="transport-group">
+                  <button
+                    id="playBtn"
+                    class="transport-button play"
+                    title="Play (Space)"
+                  >
+                    <span class="icon">▶</span><span class="label">Play</span>
+                  </button>
+                  <button id="pauseBtn" class="transport-button" title="Pause">
+                    <span class="icon">Ⅱ</span><span class="label">Pause</span>
+                  </button>
+                  <button
+                    id="stopBtn"
+                    class="transport-button"
+                    title="Stop (Space)"
+                  >
+                    <span class="icon">■</span><span class="label">Stop</span>
+                  </button>
+                  <button
+                    id="recordBtn"
+                    class="transport-button record"
+                    title="Arm recording (R)"
+                  >
+                    <span class="icon">●</span><span class="label">Record</span>
+                  </button>
+                  <button
+                    id="loopBtn"
+                    class="transport-button"
+                    title="Toggle cycle loop (L)"
+                  >
+                    <span class="icon">↻</span><span class="label">Loop</span>
+                  </button>
+                </div>
+                <div class="tempo-box">
+                  <label class="field"
+                    >Tempo<input
+                      id="bpmInput"
+                      type="number"
+                      min="60"
+                      max="200"
+                      step="1"
+                      value="120"
+                  /></label>
+                  <label class="field"
+                    >Time
+                    <div class="time-signature">
+                      <select
+                        id="timeNum"
+                        aria-label="Time signature numerator"
+                      ></select
+                      ><span>/</span
+                      ><select
+                        id="timeDen"
+                        aria-label="Time signature denominator"
+                      >
+                        <option>2</option>
+                        <option selected>4</option>
+                        <option>8</option>
+                        <option>16</option>
+                      </select>
+                    </div></label
+                  >
+                </div>
+                <div class="timecode">
+                  <small>BARS · BEATS · TICKS</small
+                  ><span id="timecodeValue">1 · 1 · 000</span>
+                </div>
+                <div class="master-control">
+                  <label class="field"
+                    >Master<input
+                      id="masterVolume"
+                      type="range"
+                      min="0"
+                      max="1.2"
+                      step="0.01"
+                      value="0.8"
+                  /></label>
+                  <div class="meter master-meter" title="Master peak">
+                    <div id="masterMeterFill" class="meter-fill"></div>
+                  </div>
+                </div>
+              </header>
+              <div class="toolbar glass">
+                <button class="tool-button accent" data-add="synth">
+                  ＋ Synth</button
+                ><button class="tool-button accent" data-add="drum">
+                  ＋ Drums</button
+                ><button class="tool-button accent" data-add="audio">
+                  ＋ Audio</button
+                ><span class="divider"></span>
+                <label class="tool-label"
+                  >Snap
+                  <select id="snapSelect">
+                    <option value="bar">Bar</option>
+                    <option value="1">1/4</option>
+                    <option value="0.5">1/8</option>
+                    <option value="0.25" selected>1/16</option>
+                  </select></label
+                >
+                <label class="tool-label"
+                  >Zoom
+                  <input
+                    id="zoomRange"
+                    type="range"
+                    min="0.45"
+                    max="2.8"
+                    step="0.05"
+                    value="1"
+                /></label>
+                <button
+                  id="splitBtn"
+                  class="tool-button"
+                  title="Split selected region at playhead (X)"
+                >
+                  Split</button
+                ><button
+                  id="deleteBtn"
+                  class="tool-button danger"
+                  title="Delete selection (Delete)"
+                >
+                  Delete</button
+                ><button
+                  id="metroBtn"
+                  class="tool-button"
+                  title="Toggle metronome (M)"
+                >
+                  Metronome</button
+                ><span class="divider"></span>
+                <button
+                  id="automationBtn"
+                  class="tool-button"
+                  title="Toggle automation lanes (Shift+A)"
+                >
+                  Automation
+                </button>
+                <select
+                  id="automationParameter"
+                  aria-label="Automation parameter"
+                  hidden
+                >
+                  <option value="volume">Volume</option>
+                  <option value="pan">Pan</option>
+                  <option value="filter">Low-Pass Cutoff</option>
+                </select>
+                <button
+                  id="undoBtn"
+                  class="tool-button"
+                  title="Undo (Ctrl/Cmd+Z)"
+                >
+                  Undo
+                </button>
+                <button
+                  id="redoBtn"
+                  class="tool-button"
+                  title="Redo (Ctrl/Cmd+Shift+Z)"
+                >
+                  Redo
+                </button>
+                <button id="importAudioBtn" class="tool-button accent">
+                  Import Audio
+                </button>
+                <button
+                  id="sessionBtn"
+                  class="tool-button accent"
+                  title="Open Smart Session Player"
+                >
+                  Session Player
+                </button>
+                <button
+                  id="typingBtn"
+                  class="tool-button"
+                  title="Musical Typing (Ctrl/Cmd+K)"
+                >
+                  Musical Typing
+                </button>
+                <button id="newBtn" class="tool-button">New</button
+                ><button id="saveBtn" class="tool-button">Save JSON</button
+                ><button id="loadBtn" class="tool-button">Load JSON</button
+                ><button id="exportBtn" class="tool-button accent">
+                  Export WAV</button
+                ><button id="stemsBtn" class="tool-button accent">
+                  Export Stems</button
+                ><span class="divider"></span
+                ><button id="libraryBtn" class="tool-button active">
+                  Sound Library
+                </button>
+              </div>
+              <div class="workspace">
+                <section class="center-column">
+                  <div class="arrangement-panel glass">
+                    <div class="panel-caption">
+                      <span>Arrangement</span
+                      ><span id="selectionLabel">No region selected</span>
+                    </div>
+                    <div id="arrangementScroll" class="arrangement-scroll">
+                      <div id="arrangementContent" class="arrangement-content">
+                        <div id="trackHeaders" class="track-headers"></div>
+                        <canvas
+                          id="timelineCanvas"
+                          tabindex="0"
+                          aria-label="Music arrangement timeline"
+                        ></canvas>
+                      </div>
+                    </div>
+                  </div>
+                  <section id="bottomPanel" class="bottom-panel glass">
+                    <div class="bottom-tabs">
+                      <button class="tab-button active" data-view="editor">
+                        Region Editor</button
+                      ><button class="tab-button" data-view="mixer">
+                        Mixer & Effects</button
+                      ><button class="tab-button" data-view="inspector">
+                        Track Inspector</button
+                      ><span id="editorHint"
+                        >Double-click a region to edit · drag loop brace in
+                        ruler</span
+                      >
+                    </div>
+                    <div id="editorView">
+                      <div id="editorToolbar"></div>
+                      <div id="pianoWrap">
+                        <canvas
+                          id="pianoCanvas"
+                          tabindex="0"
+                          aria-label="Piano roll editor"
+                        ></canvas>
+                      </div>
+                      <div id="stepView" hidden></div>
+                      <div id="editorEmpty" class="editor-empty" hidden>
+                        Select a MIDI region to draw notes, or an audio region
+                        to adjust its loop.
+                      </div>
+                    </div>
+                    <div id="mixerView" hidden>
+                      <div
+                        id="mixerStrips"
+                        style="
+                          display: flex;
+                          flex: 1;
+                          min-height: 0;
+                          overflow: auto;
+                          padding: 9px;
+                          gap: 8px;
+                        "
+                      ></div>
+                    </div>
+                    <div id="inspectorView" hidden>
+                      <div
+                        id="inspectorContent"
+                        style="
+                          flex: 1;
+                          min-height: 0;
+                          overflow: auto;
+                          padding: 12px;
+                        "
+                      ></div>
+                    </div>
+                  </section>
+                </section>
+                <aside id="library" class="library glass">
+                  <div class="library-header">
+                    <span class="library-title">SOUND LIBRARY</span
+                    ><button
+                      id="closeLibrary"
+                      class="icon-button"
+                      title="Collapse library"
+                    >
+                      ×
+                    </button>
+                  </div>
+                  <div class="library-subtitle">
+                    Original procedural audio · generated locally<br />Click ▶
+                    to preview · drag loops to timeline
+                  </div>
+                  <div id="libraryList"></div>
+                </aside>
+              </div>
+              <footer class="footer">
+                <button id="licenseBtn" class="footer-button">
+                  MIT LICENSE</button
+                ><button id="shortcutsBtn" class="footer-button">
+                  Keyboard shortcuts</button
+                ><span>Web Audio API · zero dependencies</span
+                ><span id="renderStatus"></span><span id="saveStatus"></span
+                ><span id="audioStatus">Audio suspended · press Play</span>
+              </footer>
+            </div>
           </div>
-          <div id="libraryList"></div>
-        </aside>
-      </main>
-      <footer class="footer">
-        <button id="licenseBtn" class="footer-button">MIT LICENSE</button
-        ><button id="shortcutsBtn" class="footer-button">
-          Keyboard shortcuts</button
-        ><span>Web Audio API · zero dependencies</span
-        ><span id="renderStatus"></span><span id="saveStatus"></span
-        ><span id="audioStatus">Audio suspended · press Play</span>
-      </footer>
-    </div>
+        </div>
+      </section>
+      <section
+        class="showcase-section"
+        id="demo"
+        data-showcase-ignore-keys
+        aria-labelledby="demo-title"
+      >
+        <div class="section-kicker">02 · Interactive stem mixer</div>
+        <h2 class="section-title" id="demo-title">Pull the song apart.</h2>
+        <p class="section-copy">
+          Five procedural stems, one real Web Audio graph. Play the demo, mute
+          or solo a part, and watch each channel respond in real time.
+        </p>
+        <div
+          class="demo-card"
+          id="showcaseDemoCard"
+          data-showcase-playing="false"
+        >
+          <div class="demo-card-header">
+            <div class="demo-title">
+              <span class="live-indicator" aria-hidden="true"></span
+              ><strong>Midnight Pulse</strong
+              ><span>110 BPM · 5 procedural stems</span>
+            </div>
+            <div class="demo-actions">
+              <button
+                class="site-button primary"
+                id="showcasePlayBtn"
+                type="button"
+              >
+                ▶ Play demo</button
+              ><button class="site-button" id="showcaseResetBtn" type="button">
+                Reset Mix
+              </button>
+            </div>
+          </div>
+          <div
+            class="showcase-tracks"
+            id="showcaseTracks"
+            aria-label="Interactive demo stem mixer"
+          ></div>
+          <div class="demo-card-footer">
+            <span id="showcaseStatus" role="status"
+              >Ready · audio starts after your click</span
+            ><span>Mute · Solo · live analyzers · Reset Mix</span>
+          </div>
+        </div>
+      </section>
+      <section
+        class="showcase-section"
+        id="workspace"
+        data-showcase-ignore-keys
+        aria-labelledby="workspace-title"
+      >
+        <div class="section-kicker">03 · Workspace walkthrough</div>
+        <h2 class="section-title" id="workspace-title">
+          From an idea to stems.
+        </h2>
+        <p class="section-copy">
+          Follow a producer’s workflow from the first note to a finished bounce.
+          Each tab opens a working preview or a direct route into the studio.
+        </p>
+        <div
+          class="walkthrough-tabs"
+          role="tablist"
+          aria-label="Workspace walkthrough"
+        >
+          <button
+            class="walkthrough-tab"
+            type="button"
+            role="tab"
+            id="tab-editor"
+            aria-controls="panel-editor"
+            aria-selected="true"
+            data-showcase-tab="editor"
+          >
+            Editor
+          </button>
+          <button
+            class="walkthrough-tab"
+            type="button"
+            role="tab"
+            id="tab-crate"
+            aria-controls="panel-crate"
+            aria-selected="false"
+            data-showcase-tab="crate"
+            tabindex="-1"
+          >
+            Sample Crate
+          </button>
+          <button
+            class="walkthrough-tab"
+            type="button"
+            role="tab"
+            id="tab-engine"
+            aria-controls="panel-engine"
+            aria-selected="false"
+            data-showcase-tab="engine"
+            tabindex="-1"
+          >
+            Sound Engine
+          </button>
+          <button
+            class="walkthrough-tab"
+            type="button"
+            role="tab"
+            id="tab-mixer"
+            aria-controls="panel-mixer"
+            aria-selected="false"
+            data-showcase-tab="mixer"
+            tabindex="-1"
+          >
+            Mixer
+          </button>
+          <button
+            class="walkthrough-tab"
+            type="button"
+            role="tab"
+            id="tab-export"
+            aria-controls="panel-export"
+            aria-selected="false"
+            data-showcase-tab="export"
+            tabindex="-1"
+          >
+            Export
+          </button>
+        </div>
+        <div
+          class="walkthrough-panel"
+          id="panel-editor"
+          role="tabpanel"
+          aria-labelledby="tab-editor"
+          data-showcase-panel="editor"
+        >
+          <div class="walkthrough-visual">
+            <div class="visual-topline">
+              <span>Piano roll · C minor</span><span>Click a note</span>
+            </div>
+            <div class="mock-piano" aria-label="Interactive piano roll diagram">
+              <button
+                class="mock-note"
+                type="button"
+                data-mock-note
+                style="grid-column: 1 / span 2; grid-row: 5"
+                aria-label="Select note C"
+              >
+                C
+              </button>
+              <button
+                class="mock-note"
+                type="button"
+                data-mock-note
+                style="grid-column: 3 / span 2; grid-row: 4"
+                aria-label="Select note E-flat"
+              >
+                E♭
+              </button>
+              <button
+                class="mock-note"
+                type="button"
+                data-mock-note
+                style="grid-column: 5 / span 3; grid-row: 3"
+                aria-label="Select note G"
+              >
+                G
+              </button>
+              <button
+                class="mock-note"
+                type="button"
+                data-mock-note
+                style="grid-column: 8 / span 2; grid-row: 2"
+                aria-label="Select note B-flat"
+              >
+                B♭
+              </button>
+              <button
+                class="mock-note"
+                type="button"
+                data-mock-note
+                style="grid-column: 10 / span 3; grid-row: 4"
+                aria-label="Select note E-flat octave"
+              >
+                E♭
+              </button>
+            </div>
+          </div>
+          <div class="walkthrough-copy">
+            <h3>Shape the idea.</h3>
+            <p>
+              Draw notes on the piano grid, drag them to move, and pull the
+              right edge to change duration. Select a region in the arrangement
+              to open its editor.
+            </p>
+            <ul>
+              <li>Snap to bars, quarters, eighths, or sixteenths.</li>
+              <li>Use scale lock and quantize for a clean starting point.</li>
+              <li>Add swing and humanize when the grid feels too rigid.</li>
+            </ul>
+            <div
+              class="walkthrough-status"
+              id="editorWalkthroughStatus"
+              role="status"
+            >
+              Select a note to inspect the editor interaction.
+            </div>
+          </div>
+        </div>
+        <div
+          class="walkthrough-panel"
+          id="panel-crate"
+          role="tabpanel"
+          aria-labelledby="tab-crate"
+          data-showcase-panel="crate"
+          hidden
+        >
+          <div class="walkthrough-visual">
+            <div class="visual-topline">
+              <span>Procedural sample crate</span><span>Preview locally</span>
+            </div>
+            <div class="crate-grid">
+              <div class="crate-row">
+                <span>Neon Break<small> · drums</small></span
+                ><button
+                  type="button"
+                  data-crate-preview="neon-break"
+                  aria-label="Preview Neon Break"
+                >
+                  ▶
+                </button>
+              </div>
+              <div class="crate-row">
+                <span>Amber Bassline<small> · bass</small></span
+                ><button
+                  type="button"
+                  data-crate-preview="amber-bass"
+                  aria-label="Preview Amber Bassline"
+                >
+                  ▶
+                </button>
+              </div>
+              <div class="crate-row">
+                <span>Glass Melody<small> · keys</small></span
+                ><button
+                  type="button"
+                  data-crate-preview="glass-melody"
+                  aria-label="Preview Glass Melody"
+                >
+                  ▶
+                </button>
+              </div>
+              <div class="crate-row">
+                <span>Neon Riser<small> · effects</small></span
+                ><button
+                  type="button"
+                  data-crate-preview="fx-riser"
+                  aria-label="Preview Neon Riser"
+                >
+                  ▶
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="walkthrough-copy">
+            <h3>Find a starting point.</h3>
+            <p>
+              Open the Sound Library in the studio, preview a procedural loop,
+              then drag it onto an audio lane. Every built-in sound is
+              synthesized in memory.
+            </p>
+            <ul>
+              <li>Drop your own WAV, MP3, or OGG files into Your Audio.</li>
+              <li>
+                Use one-shots for accents and loops for arrangement sketching.
+              </li>
+              <li>Imported audio stays on your device unless you export it.</li>
+            </ul>
+            <div
+              class="walkthrough-status"
+              id="crateWalkthroughStatus"
+              role="status"
+            >
+              Choose a crate item to hear a preview.
+            </div>
+          </div>
+        </div>
+        <div
+          class="walkthrough-panel"
+          id="panel-engine"
+          role="tabpanel"
+          aria-labelledby="tab-engine"
+          data-showcase-panel="engine"
+          hidden
+        >
+          <div class="walkthrough-visual">
+            <div class="visual-topline">
+              <span>Muzuka Engine</span><span>Modular by design</span>
+            </div>
+            <div class="engine-diagram">
+              <div class="engine-node">
+                <strong>OSC</strong><span>Waveform<br />and pitch</span>
+              </div>
+              <div class="engine-node">
+                <strong>FILTER</strong><span>Cutoff<br />and resonance</span>
+              </div>
+              <div class="engine-node">
+                <strong>ENVELOPE</strong><span>ADSR<br />and release</span>
+              </div>
+            </div>
+            <label class="engine-control" for="showcaseCutoff"
+              >Visual filter cutoff ·
+              <output id="showcaseCutoffValue">65%</output
+              ><input
+                id="showcaseCutoff"
+                type="range"
+                min="0"
+                max="100"
+                value="65" /></label
+            ><button
+              class="site-button secondary"
+              type="button"
+              data-sound-preview="synth"
+            >
+              ▶ Preview synth voice
+            </button>
+          </div>
+          <div class="walkthrough-copy">
+            <h3>Build a sound, not a preset.</h3>
+            <p>
+              Select the ◈ button on an instrument track to open rotary ADSR,
+              filter, and LFO controls. Sample instruments also include trim and
+              reverse editing.
+            </p>
+            <ul>
+              <li>Route LFO to pitch or filter.</li>
+              <li>Shape transients with attack and decay.</li>
+              <li>Hear changes in live playback and offline renders.</li>
+            </ul>
+            <div
+              class="walkthrough-status"
+              id="engineWalkthroughStatus"
+              role="status"
+            >
+              Adjust the diagram or preview a voice.
+            </div>
+          </div>
+        </div>
+        <div
+          class="walkthrough-panel"
+          id="panel-mixer"
+          role="tabpanel"
+          aria-labelledby="tab-mixer"
+          data-showcase-panel="mixer"
+          hidden
+        >
+          <div class="walkthrough-visual">
+            <div class="visual-topline">
+              <span>Channel strip</span><span>Toggle a mute</span>
+            </div>
+            <div class="mini-mixer" aria-label="Interactive mixer diagram">
+              <div class="mini-channel">
+                <span>DRUMS</span>
+                <div class="channel-meter"></div>
+                <button type="button" data-mini-mute aria-pressed="false">
+                  M
+                </button>
+              </div>
+              <div class="mini-channel">
+                <span>BASS</span>
+                <div class="channel-meter"></div>
+                <button type="button" data-mini-mute aria-pressed="false">
+                  M
+                </button>
+              </div>
+              <div class="mini-channel">
+                <span>KEYS</span>
+                <div class="channel-meter"></div>
+                <button type="button" data-mini-mute aria-pressed="false">
+                  M
+                </button>
+              </div>
+              <div class="mini-channel">
+                <span>LEAD</span>
+                <div class="channel-meter"></div>
+                <button type="button" data-mini-mute aria-pressed="false">
+                  M
+                </button>
+              </div>
+              <div class="mini-channel">
+                <span>FX</span>
+                <div class="channel-meter"></div>
+                <button type="button" data-mini-mute aria-pressed="false">
+                  M
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="walkthrough-copy">
+            <h3>Make space for every part.</h3>
+            <p>
+              Use the full Mixer view for volume, pan, EQ, dynamics, saturation,
+              delay, and reverb. The Mastering Assistant adds stereo width, EQ
+              styles, limiting, and loudness metering.
+            </p>
+            <ul>
+              <li>Solo a part to check its arrangement.</li>
+              <li>Watch the master FFT and loudness meters.</li>
+              <li>Try the five-stem mixer above for a hands-on demo.</li>
+            </ul>
+            <button
+              class="site-button secondary"
+              type="button"
+              data-scroll-demo
+            >
+              Open the live stem mixer →
+            </button>
+            <div
+              class="walkthrough-status"
+              id="mixerWalkthroughStatus"
+              role="status"
+            >
+              Toggle a channel or open the real mixer.
+            </div>
+          </div>
+        </div>
+        <div
+          class="walkthrough-panel"
+          id="panel-export"
+          role="tabpanel"
+          aria-labelledby="tab-export"
+          data-showcase-panel="export"
+          hidden
+        >
+          <div class="walkthrough-visual">
+            <div class="visual-topline">
+              <span>Offline render</span><span>16-bit PCM WAV</span>
+            </div>
+            <div class="export-diagram">
+              <div class="export-row">
+                <div>
+                  <strong>Stereo mix</strong
+                  ><span>One aligned master bounce</span>
+                </div>
+                <button
+                  class="site-button primary"
+                  type="button"
+                  data-export-action="mix"
+                >
+                  Export WAV
+                </button>
+              </div>
+              <div class="export-row">
+                <div>
+                  <strong>Individual stems</strong
+                  ><span>One WAV per unmuted track</span>
+                </div>
+                <button
+                  class="site-button secondary"
+                  type="button"
+                  data-export-action="stems"
+                >
+                  Export stems
+                </button>
+              </div>
+              <div class="export-row">
+                <div>
+                  <strong>Project JSON</strong
+                  ><span>Save the arrangement and local assets</span>
+                </div>
+                <button
+                  class="site-button"
+                  type="button"
+                  data-export-action="project"
+                >
+                  Save JSON
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="walkthrough-copy">
+            <h3>Take the session with you.</h3>
+            <p>
+              Render through OfflineAudioContext for a deterministic bounce, or
+              export aligned stems for external mixing. Project JSON preserves
+              your arrangement and embedded local audio.
+            </p>
+            <ul>
+              <li>No upload or render server is involved.</li>
+              <li>
+                Stems are rendered independently from the same project state.
+              </li>
+              <li>Use Save JSON before closing a session you want to keep.</li>
+            </ul>
+            <div
+              class="walkthrough-status"
+              id="exportWalkthroughStatus"
+              role="status"
+            >
+              Choose an export to use the current studio project.
+            </div>
+          </div>
+        </div>
+      </section>
+      <section
+        class="showcase-section"
+        id="architecture"
+        data-showcase-ignore-keys
+        aria-labelledby="architecture-title"
+      >
+        <div class="section-kicker">04 · Under the hood</div>
+        <h2 class="section-title" id="architecture-title">
+          Small file. Serious engine.
+        </h2>
+        <p class="section-copy">
+          Muzuka keeps the signal path understandable: native browser audio
+          nodes, deterministic synthesis, and explicit rendering paths.
+        </p>
+        <div class="architecture-grid">
+          <article class="architecture-card">
+            <span class="architecture-number">01 / TRANSPORT</span>
+            <h3>Zero-dependency Web Audio engine</h3>
+            <p>
+              A look-ahead scheduler places events on the Web Audio clock while
+              native <code>AudioNode</code> routing handles channels and
+              effects. An inline <code>AudioWorklet</code> monitor is used when
+              the browser permits inline worklet modules, with an AnalyserNode
+              fallback. <code>OfflineAudioContext</code> renders the same
+              arrangement to WAV.
+            </p>
+          </article>
+          <article class="architecture-card">
+            <span class="architecture-number">02 / SOUND</span>
+            <h3>Procedural sample & synth library</h3>
+            <p>
+              Drum kits, multi-velocity instruments, loops, and impulse
+              responses are calculated in memory from oscillators, noise,
+              harmonic series, and decay curves. No sample packs or audio
+              downloads are required.
+            </p>
+          </article>
+          <article class="architecture-card">
+            <span class="architecture-number">03 / STORAGE</span>
+            <h3>Local-first privacy & storage</h3>
+            <p>
+              Debounced <code>IndexedDB</code> persistence restores projects and
+              embedded local audio after reload. There is no account, backend,
+              analytics endpoint, or audio upload. Exporting is always an
+              explicit action.
+            </p>
+          </article>
+        </div>
+      </section>
+      <section
+        class="showcase-section"
+        id="guide"
+        data-showcase-ignore-keys
+        aria-labelledby="guide-title"
+      >
+        <div class="section-kicker">05 · User guide</div>
+        <h2 class="section-title" id="guide-title">
+          From first click to final bounce.
+        </h2>
+        <p class="section-copy">
+          Search the quick-start notes, then use the shortcut reference while
+          you work in the embedded studio.
+        </p>
+        <div class="guide-layout">
+          <div>
+            <label class="section-kicker" for="guideSearch"
+              >Search the guide</label
+            ><input
+              class="guide-search"
+              id="guideSearch"
+              type="search"
+              aria-label="Search the guide"
+              title="Try automation, recording, or stems"
+              autocomplete="off"
+            />
+            <div
+              class="guide-search-status"
+              id="guideSearchStatus"
+              role="status"
+            >
+              6 quick-start guides
+            </div>
+            <div class="guide-grid" id="guideGrid">
+              <article class="guide-card" data-guide-item>
+                <h3>01 · Create tracks</h3>
+                <p>
+                  Use + Synth, + Drums, or + Audio in the studio toolbar. Select
+                  a track header to rename it, set volume and pan, or arm it for
+                  input.
+                </p>
+              </article>
+              <article class="guide-card" data-guide-item>
+                <h3>02 · Record audio or MIDI</h3>
+                <p>
+                  Arm an instrument track and press Record for MIDI, or arm an
+                  Audio track and allow microphone access for a live take. Press
+                  Space to start the transport.
+                </p>
+              </article>
+              <article class="guide-card" data-guide-item>
+                <h3>03 · Drag from the Crate</h3>
+                <p>
+                  Open Sound Library, preview a procedural loop, and drag it
+                  onto an audio lane. Drop local WAV, MP3, or OGG files into
+                  Your Audio for custom material.
+                </p>
+              </article>
+              <article class="guide-card" data-guide-item>
+                <h3>04 · Edit notes & automation</h3>
+                <p>
+                  Double-click a MIDI region for the Piano Roll. Draw, move,
+                  resize, or right-click notes. Enable Automation, choose
+                  volume, pan, or filter, then click the lane to add
+                  breakpoints.
+                </p>
+              </article>
+              <article class="guide-card" data-guide-item>
+                <h3>05 · Mix & master</h3>
+                <p>
+                  Open Mixer & Effects for channel processing. On Master Out,
+                  adjust stereo width, EQ style, limiter ceiling, and watch the
+                  FFT, LUFS, and peak meters.
+                </p>
+              </article>
+              <article class="guide-card" data-guide-item>
+                <h3>06 · Export mixes & stems</h3>
+                <p>
+                  Export WAV renders the stereo master. Export Stems renders
+                  each unmuted track separately with aligned timing. Save JSON
+                  to preserve the complete project.
+                </p>
+              </article>
+            </div>
+            <div class="guide-empty" id="guideEmpty" hidden>
+              No guides match that search. Try a broader term.
+            </div>
+          </div>
+          <aside class="shortcut-panel" aria-labelledby="shortcut-title">
+            <h3 id="shortcut-title">Keyboard shortcuts</h3>
+            <div class="shortcut-grid-site">
+              <table class="shortcut-table">
+                <thead>
+                  <tr>
+                    <th>Key</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><kbd>Space</kbd></td>
+                    <td>Play / stop</td>
+                  </tr>
+                  <tr>
+                    <td><kbd>Cmd/Ctrl + K</kbd></td>
+                    <td>Musical Typing</td>
+                  </tr>
+                  <tr>
+                    <td><kbd>A</kbd></td>
+                    <td>Chromatic key A</td>
+                  </tr>
+                  <tr>
+                    <td><kbd>M</kbd></td>
+                    <td>Metronome</td>
+                  </tr>
+                </tbody>
+              </table>
+              <table class="shortcut-table">
+                <thead>
+                  <tr>
+                    <th>Key</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><kbd>S</kbd></td>
+                    <td>Chromatic key S</td>
+                  </tr>
+                  <tr>
+                    <td><kbd>Ctrl/Cmd + Z</kbd></td>
+                    <td>Undo</td>
+                  </tr>
+                  <tr>
+                    <td><kbd>Shift + A</kbd></td>
+                    <td>Automation lanes</td>
+                  </tr>
+                  <tr>
+                    <td><kbd>R</kbd></td>
+                    <td>Record / arm</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="section-copy">
+              Shortcuts are intended for the studio. Typing in a field or the
+              guide search does not trigger musical keys.
+            </p>
+          </aside>
+        </div>
+      </section>
+      <section
+        class="showcase-section"
+        id="faq"
+        data-showcase-ignore-keys
+        aria-labelledby="faq-title"
+      >
+        <div class="section-kicker">06 · FAQ</div>
+        <h2 class="section-title" id="faq-title">Questions, answered.</h2>
+        <div class="faq-list">
+          <details>
+            <summary>Is Muzuka completely free?</summary>
+            <p>
+              Yes. Muzuka is distributed under the MIT License. You can use,
+              study, modify, and share it subject to the license notice. The
+              application has no account, subscription, or paid rendering
+              service.
+            </p>
+          </details>
+          <details>
+            <summary>Does my music leave my browser?</summary>
+            <p>
+              No audio is uploaded by the application. Built-in sounds are
+              generated locally, and projects are stored in IndexedDB on your
+              device. Audio leaves only when you explicitly export or share a
+              file.
+            </p>
+          </details>
+          <details>
+            <summary>Can I import my own WAV/MP3 files?</summary>
+            <p>
+              Yes. Drop WAV, MP3, or OGG files into the timeline or Your Audio
+              library. You are responsible for having the necessary rights to
+              imported material.
+            </p>
+          </details>
+          <details>
+            <summary>How do I host my own copy?</summary>
+            <p>
+              Download this single <strong>index.html</strong> file and open it
+              directly, or place it on any static host such as GitHub Pages. No
+              build step, backend, API key, or package install is required. Use
+              HTTPS for microphone access.
+            </p>
+          </details>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer" id="about" data-showcase-ignore-keys>
+      <div class="footer-inner">
+        <div>
+          <strong>MUZUKA</strong> · Make music in your browser.<br /><span
+            >MIT License · Copyright © 2026 Muzuka contributors · Single file,
+            zero dependencies.</span
+          >
+        </div>
+        <div class="footer-links">
+          <a href="#studio">Studio</a><a href="#guide">Guide</a
+          ><a href="#architecture">Architecture</a
+          ><button type="button" data-open-license>MIT License</button
+          ><a href="#top">Back to top ↑</a>
+        </div>
+      </div>
+    </footer>
     <input
       id="importInput"
       type="file"
@@ -5624,6 +7587,11 @@ SOFTWARE.
           }
         });
         document.addEventListener("keydown", (event) => {
+          if (
+            event.key !== "Escape" &&
+            event.target.closest?.("[data-showcase-ignore-keys]")
+          )
+            return;
           const typing = ["INPUT", "TEXTAREA", "SELECT"].includes(
             document.activeElement?.tagName,
           );
@@ -8210,6 +10178,690 @@ SOFTWARE.
         audioRecorder,
         engine,
       };
+      function createShowcaseProject() {
+        const drums = defaultTrack("drum", 1);
+        drums.id = "showcase-drums";
+        drums.name = "Drums";
+        drums.kit = "808";
+        drums.volume = 0.82;
+        drums.armed = false;
+        const drumRegion = makeRegion("midi", 0, 8);
+        drumRegion.id = "showcase-drums-region";
+        for (let bar = 0; bar < 2; bar++) {
+          const start = bar * 4;
+          [0, 1.75, 2.5].forEach((offset, index) =>
+            drumRegion.notes.push(
+              makeNote(36, start + offset, 0.22, index === 1 ? 0.62 : 0.94),
+            ),
+          );
+          [1, 3].forEach((offset) =>
+            drumRegion.notes.push(makeNote(38, start + offset, 0.2, 0.82)),
+          );
+          for (let step = 0; step < 16; step++)
+            drumRegion.notes.push(
+              makeNote(
+                42,
+                start + step * 0.25,
+                0.12,
+                step % 4 === 0 ? 0.62 : 0.34,
+              ),
+            );
+          drumRegion.notes.push(makeNote(39, start + 3.5, 0.18, 0.48));
+        }
+        drums.regions.push(drumRegion);
+
+        const bass = defaultTrack("synth", 2);
+        bass.id = "showcase-bass";
+        bass.name = "Bass";
+        bass.instrument = "bass";
+        bass.volume = 0.68;
+        bass.armed = false;
+        bass.filter.frequency = 1500;
+        const bassRegion = makeRegion("midi", 0, 8);
+        bassRegion.id = "showcase-bass-region";
+        [36, 36, 43, 36, 39, 36, 34, 39].forEach((pitch, index) =>
+          bassRegion.notes.push(makeNote(pitch, index, 0.78, 0.76)),
+        );
+        bass.regions.push(bassRegion);
+
+        const keys = defaultTrack("synth", 0);
+        keys.id = "showcase-keys";
+        keys.name = "Keys";
+        keys.instrument = "epiano";
+        keys.volume = 0.62;
+        keys.pan = -0.12;
+        keys.armed = false;
+        keys.reverb.wet = 0.18;
+        const keysRegion = makeRegion("midi", 0, 8);
+        keysRegion.id = "showcase-keys-region";
+        [0, 4].forEach((start, index) =>
+          (index ? [53, 60, 64, 67] : [48, 55, 60, 64]).forEach((pitch) =>
+            keysRegion.notes.push(makeNote(pitch, start, 3.7, 0.42)),
+          ),
+        );
+        keys.regions.push(keysRegion);
+
+        const lead = defaultTrack("synth", 4);
+        lead.id = "showcase-lead";
+        lead.name = "Lead Synth";
+        lead.instrument = "synth";
+        lead.waveform = "sawtooth";
+        lead.volume = 0.46;
+        lead.pan = 0.16;
+        lead.armed = false;
+        lead.delay.wet = 0.16;
+        lead.adsr = { attack: 0.025, decay: 0.18, sustain: 0.55, release: 0.3 };
+        const leadRegion = makeRegion("midi", 0, 8);
+        leadRegion.id = "showcase-lead-region";
+        [
+          72, 75, 79, 82, 79, 75, 74, 77, 81, 84, 81, 77, 76, 79, 83, 86,
+        ].forEach((pitch, index) =>
+          leadRegion.notes.push(
+            makeNote(pitch, index * 0.5, index % 4 === 3 ? 0.42 : 0.28, 0.52),
+          ),
+        );
+        lead.regions.push(leadRegion);
+
+        const fx = defaultTrack("audio", 3);
+        fx.id = "showcase-fx";
+        fx.name = "FX";
+        fx.volume = 0.38;
+        fx.armed = false;
+        fx.reverb.wet = 0.2;
+        const riser = makeRegion("audio", 0, 4);
+        riser.id = "showcase-riser-region";
+        riser.name = "Riser";
+        riser.loopId = "fx-riser";
+        riser.sourceBpm = 110;
+        riser.flex = true;
+        const impact = makeRegion("audio", 4, 4);
+        impact.id = "showcase-impact-region";
+        impact.name = "Impact";
+        impact.loopId = "fx-impact";
+        impact.sourceBpm = 110;
+        impact.flex = true;
+        fx.regions.push(riser, impact);
+
+        return {
+          version: 3,
+          name: "Midnight Pulse",
+          bpm: 110,
+          timeSignature: { numerator: 4, denominator: 4 },
+          snap: 0.25,
+          zoom: 1,
+          masterVolume: 0.72,
+          mastering: normalizeMastering(null),
+          metronome: false,
+          recordArmed: false,
+          loop: { enabled: true, start: 0, end: 8 },
+          tracks: [drums, bass, keys, lead, fx],
+        };
+      }
+      class ShowcasePlayer {
+        constructor(project) {
+          this.project = project;
+          this.context = null;
+          this.graph = null;
+          this.playing = false;
+          this.position = 0;
+          this.nextBeat = 0;
+          this.nextTime = 0;
+          this.segments = [];
+          this.timer = null;
+          this.active = new Set();
+          this.worklet = null;
+        }
+        async attachWorklet() {
+          if (
+            !this.context.audioWorklet ||
+            typeof window.AudioWorkletNode === "undefined"
+          )
+            return;
+          let url = null;
+          try {
+            const source = `class MuzukaShowcaseMonitor extends AudioWorkletProcessor { process(inputs, outputs) { const input = inputs[0]; const output = outputs[0]; for (let channel = 0; channel < output.length; channel++) { const data = input[channel] || input[0]; if (data) output[channel].set(data); } return true; } } registerProcessor("muzuka-showcase-monitor", MuzukaShowcaseMonitor);`;
+            url = URL.createObjectURL(
+              new Blob([source], { type: "text/javascript" }),
+            );
+            await this.context.audioWorklet.addModule(url);
+            const node = new window.AudioWorkletNode(
+              this.context,
+              "muzuka-showcase-monitor",
+              {
+                numberOfInputs: 1,
+                numberOfOutputs: 1,
+                outputChannelCount: [2],
+              },
+            );
+            this.graph.masterInput.disconnect();
+            this.graph.masterInput.connect(node);
+            node.connect(this.graph.masterGain);
+            this.worklet = node;
+          } catch {
+            this.worklet = null;
+            this.graph.masterInput.disconnect();
+            this.graph.masterInput.connect(this.graph.masterGain);
+          } finally {
+            if (url) URL.revokeObjectURL(url);
+          }
+        }
+        async ensure() {
+          if (!this.context) {
+            const AudioContextClass =
+              window.AudioContext || window.webkitAudioContext;
+            if (!AudioContextClass)
+              throw new Error(
+                "Web Audio API is not supported by this browser.",
+              );
+            this.context = new AudioContextClass({
+              latencyHint: "interactive",
+            });
+            this.graph = createGraph(this.context, this.project);
+            await this.attachWorklet();
+          }
+          if (this.context.state === "suspended") await this.context.resume();
+          this.syncGraph();
+          return this.context;
+        }
+        syncGraph() {
+          if (!this.context || !this.graph) return;
+          for (const track of this.project.tracks) {
+            const nodes = this.graph.tracks.get(track.id);
+            if (nodes)
+              applyTrackNodes(this.context, this.project, track, nodes);
+          }
+          this.graph.masterGain.gain.setTargetAtTime(
+            this.project.masterVolume,
+            this.context.currentTime,
+            0.015,
+          );
+          applyMasteringNodes(this.context, this.graph, this.project);
+        }
+        register(source, cleanup) {
+          const record = { source, cleanup };
+          this.active.add(record);
+          source.addEventListener(
+            "ended",
+            () => {
+              this.active.delete(record);
+              cleanup();
+            },
+            { once: true },
+          );
+        }
+        stopAllVoices() {
+          for (const record of this.active) {
+            try {
+              record.source.stop();
+            } catch {}
+            record.cleanup();
+            this.active.delete(record);
+          }
+        }
+        scheduleStep(beat, time) {
+          const epsilon = 0.0002;
+          for (const track of this.project.tracks) {
+            if (!this.graph.tracks.has(track.id)) continue;
+            for (const region of track.regions) {
+              if (
+                beat < region.start - epsilon ||
+                beat >= region.start + region.length - epsilon
+              )
+                continue;
+              const local = beat - region.start;
+              if (region.type === "audio") {
+                if (nearly(local, 0, epsilon))
+                  playAudioRegion(
+                    this.context,
+                    this.graph,
+                    this.project,
+                    track,
+                    region,
+                    time,
+                    (source, cleanup) => this.register(source, cleanup),
+                  );
+                continue;
+              }
+              for (const event of regionNoteEvents(this.project, track, region))
+                if (nearly(local, event.start, epsilon))
+                  playNote(
+                    this.context,
+                    this.graph,
+                    this.project,
+                    track,
+                    event.note,
+                    time,
+                    Math.min(event.duration, region.length - event.start),
+                    (source, cleanup) => this.register(source, cleanup),
+                  );
+            }
+          }
+        }
+        scheduler() {
+          if (!this.playing || !this.context) return;
+          const step = 0.25;
+          const secondsPerBeat = 60 / this.project.bpm;
+          const loop = this.project.loop;
+          while (this.nextTime < this.context.currentTime + 0.14) {
+            let wrapped = false;
+            if (loop.enabled && this.nextBeat >= loop.end - 0.0001) {
+              this.nextBeat = loop.start;
+              wrapped = true;
+            }
+            if (wrapped)
+              scheduleAutomationSegment(
+                this.context,
+                this.graph,
+                this.project,
+                this.nextBeat,
+                this.nextTime,
+                loop.end,
+              );
+            this.segments.push({ time: this.nextTime, beat: this.nextBeat });
+            this.scheduleStep(this.nextBeat, this.nextTime);
+            this.nextBeat += step;
+            this.nextTime += step * secondsPerBeat;
+            if (this.segments.length > 2048)
+              this.segments.splice(0, this.segments.length - 1024);
+          }
+        }
+        rawPosition() {
+          if (!this.playing || !this.context) return this.position;
+          const now = this.context.currentTime;
+          let index = -1;
+          for (let i = this.segments.length - 1; i >= 0; i--)
+            if (this.segments[i].time <= now) {
+              index = i;
+              break;
+            }
+          if (index < 0) return this.segments[0]?.beat ?? this.position;
+          const segment = this.segments[index];
+          const next = this.segments[index + 1];
+          let position =
+            segment.beat + ((now - segment.time) * this.project.bpm) / 60;
+          if (next && next.beat >= segment.beat)
+            position = Math.min(position, next.beat);
+          if (index > 32) this.segments.splice(0, index - 16);
+          return position;
+        }
+        async play() {
+          await this.ensure();
+          if (this.playing) return;
+          prewarmProject(this.context, this.project);
+          const end = this.project.loop.enabled
+            ? this.project.loop.end
+            : maxArrangementBeat(this.project);
+          if (this.position >= end - 0.001 || this.position < 0)
+            this.position = this.project.loop.start;
+          this.playing = true;
+          const startTime = this.context.currentTime + 0.055;
+          this.nextBeat = Math.ceil((this.position - 0.00001) / 0.25) * 0.25;
+          this.nextTime =
+            startTime +
+            ((this.nextBeat - this.position) * 60) / this.project.bpm;
+          this.segments = [{ time: startTime, beat: this.position }];
+          scheduleAutomationSegment(
+            this.context,
+            this.graph,
+            this.project,
+            this.position,
+            startTime,
+            end,
+          );
+          this.timer = setInterval(() => this.scheduler(), 25);
+          this.scheduler();
+          updateShowcaseControls();
+        }
+        pause() {
+          if (this.playing) this.position = this.rawPosition();
+          this.playing = false;
+          clearInterval(this.timer);
+          this.timer = null;
+          this.stopAllVoices();
+          updateShowcaseControls();
+        }
+        stop() {
+          this.playing = false;
+          clearInterval(this.timer);
+          this.timer = null;
+          this.stopAllVoices();
+          this.position = 0;
+          updateShowcaseControls();
+        }
+        level(analyser) {
+          const array = new Float32Array(analyser.fftSize);
+          analyser.getFloatTimeDomainData(array);
+          let peak = 0;
+          for (let index = 0; index < array.length; index++)
+            peak = Math.max(peak, Math.abs(array[index]));
+          return peak;
+        }
+        updateMeters() {
+          document
+            .querySelectorAll("[data-showcase-meter]")
+            .forEach((element) => {
+              const nodes = this.graph?.tracks.get(
+                element.dataset.showcaseMeter,
+              );
+              const level = nodes ? this.level(nodes.analyser) : 0;
+              element.style.transform = `scaleX(${clamp(level * 1.5, 0, 1)})`;
+            });
+        }
+      }
+      const showcaseProject = createShowcaseProject();
+      const showcaseInitialMix = new Map(
+        showcaseProject.tracks.map((track) => [
+          track.id,
+          {
+            volume: track.volume,
+            pan: track.pan,
+            mute: track.mute,
+            solo: track.solo,
+          },
+        ]),
+      );
+      const showcasePlayer = new ShowcasePlayer(showcaseProject);
+      function renderShowcaseTracks() {
+        $("showcaseTracks").innerHTML = showcaseProject.tracks
+          .map((track) => {
+            const type =
+              track.type === "drum"
+                ? "Drum machine"
+                : track.type === "audio"
+                  ? "Audio / effects"
+                  : track.instrument === "synth"
+                    ? "Synthesizer"
+                    : "Sample instrument";
+            return `<article class="showcase-track" data-showcase-track="${escapeHtml(track.id)}" style="--strip-color:${escapeHtml(track.color)}"><div class="showcase-track-header"><div><span class="showcase-track-name">${escapeHtml(track.name)}</span><span class="showcase-track-type">${escapeHtml(type)}</span></div><span class="showcase-track-color" aria-hidden="true"></span></div><div class="showcase-meter" aria-label="${escapeHtml(track.name)} live level"><div class="showcase-meter-fill" data-showcase-meter="${escapeHtml(track.id)}"></div></div><div class="showcase-track-buttons"><button type="button" data-showcase-action="mute" aria-pressed="${track.mute}" aria-label="Mute ${escapeHtml(track.name)}">M</button><button type="button" data-showcase-action="solo" aria-pressed="${track.solo}" aria-label="Solo ${escapeHtml(track.name)}">S</button></div><label class="showcase-volume-label">Level<input class="showcase-volume" data-showcase-volume type="range" min="0" max="1.2" step="0.01" value="${track.volume}" aria-label="${escapeHtml(track.name)} volume" /></label></article>`;
+          })
+          .join("");
+        updateShowcaseControls();
+      }
+      function updateShowcaseControls() {
+        const playing = showcasePlayer.playing;
+        $("showcaseDemoCard").dataset.showcasePlaying = String(playing);
+        $("showcasePlayBtn").textContent = playing
+          ? "Ⅱ Pause demo"
+          : "▶ Play demo";
+        $("heroDemoBtn").innerHTML = playing
+          ? "Ⅱ Pause Built-in Demo"
+          : "▶ Play Built-in Demo Track";
+        document.querySelectorAll("[data-showcase-track]").forEach((strip) => {
+          const track = showcaseProject.tracks.find(
+            (item) => item.id === strip.dataset.showcaseTrack,
+          );
+          if (!track) return;
+          strip
+            .querySelectorAll("[data-showcase-action]")
+            .forEach((button) =>
+              button.setAttribute(
+                "aria-pressed",
+                String(Boolean(track[button.dataset.showcaseAction])),
+              ),
+            );
+        });
+      }
+      function setShowcaseStatus(message) {
+        $("showcaseStatus").textContent = message;
+      }
+      async function toggleShowcasePlayback() {
+        try {
+          if (showcasePlayer.playing) {
+            showcasePlayer.pause();
+            setShowcaseStatus("Paused · Midnight Pulse · 110 BPM");
+          } else {
+            engine.pause();
+            await showcasePlayer.play();
+            setShowcaseStatus(
+              `Playing · Midnight Pulse · 110 BPM · ${showcasePlayer.worklet ? "AudioWorklet monitor" : "AnalyserNode monitor"}`,
+            );
+          }
+        } catch (error) {
+          setShowcaseStatus(`Audio unavailable · ${error.message}`);
+          toast(error.message, "error");
+        }
+        updateShowcaseControls();
+      }
+      function setStudioMode(enabled) {
+        document.body.classList.toggle("studio-fullscreen", enabled);
+        $("studioModeBtn").textContent = enabled
+          ? "Exit full screen ↙"
+          : "Full screen ↗";
+        $("studioModeBtn").setAttribute("aria-pressed", String(enabled));
+        $("heroStudioBtn").innerHTML = enabled
+          ? 'Exit Full Studio <span aria-hidden="true">↙</span>'
+          : 'Open Full Studio <span aria-hidden="true">↗</span>';
+        requestAnimationFrame(() => {
+          resizeTimeline();
+          resizePiano();
+          markDirty();
+        });
+      }
+      function selectShowcaseTab(name, focus = false) {
+        document.querySelectorAll("[data-showcase-tab]").forEach((button) => {
+          const selected = button.dataset.showcaseTab === name;
+          button.setAttribute("aria-selected", String(selected));
+          button.tabIndex = selected ? 0 : -1;
+          if (selected && focus) button.focus();
+        });
+        document.querySelectorAll("[data-showcase-panel]").forEach((panel) => {
+          panel.hidden = panel.dataset.showcasePanel !== name;
+        });
+      }
+      function filterShowcaseGuide() {
+        const query = $("guideSearch").value.trim().toLowerCase();
+        let visible = 0;
+        document.querySelectorAll("[data-guide-item]").forEach((card) => {
+          const matches = card.textContent.toLowerCase().includes(query);
+          card.hidden = !matches;
+          if (matches) visible++;
+        });
+        $("guideEmpty").hidden = visible !== 0;
+        $("guideSearchStatus").textContent = query
+          ? `${visible} guide${visible === 1 ? "" : "s"} matching “${$("guideSearch").value.trim()}”`
+          : "6 quick-start guides";
+      }
+      function bindShowcaseEvents() {
+        document
+          .querySelectorAll("[data-studio-launch]")
+          .forEach((button) =>
+            button.addEventListener("click", () => setStudioMode(true)),
+          );
+        $("heroStudioBtn").addEventListener("click", () =>
+          setStudioMode(!document.body.classList.contains("studio-fullscreen")),
+        );
+        $("studioModeBtn").addEventListener("click", () =>
+          setStudioMode(!document.body.classList.contains("studio-fullscreen")),
+        );
+        $("heroDemoBtn").addEventListener("click", () => {
+          toggleShowcasePlayback();
+          $("demo").scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+        $("showcasePlayBtn").addEventListener("click", toggleShowcasePlayback);
+        $("showcaseResetBtn").addEventListener("click", () => {
+          showcasePlayer.pause();
+          for (const track of showcaseProject.tracks)
+            Object.assign(track, showcaseInitialMix.get(track.id));
+          showcasePlayer.syncGraph();
+          renderShowcaseTracks();
+          setShowcaseStatus("Mix reset · all five stems restored");
+        });
+        $("showcaseTracks").addEventListener("click", (event) => {
+          const button = event.target.closest("[data-showcase-action]");
+          const strip = event.target.closest("[data-showcase-track]");
+          if (!button || !strip) return;
+          const track = showcaseProject.tracks.find(
+            (item) => item.id === strip.dataset.showcaseTrack,
+          );
+          if (!track) return;
+          const action = button.dataset.showcaseAction;
+          track[action] = !track[action];
+          showcasePlayer.syncGraph();
+          updateShowcaseControls();
+          setShowcaseStatus(
+            `${track.name} ${action === "mute" ? "mute" : "solo"} ${track[action] ? "on" : "off"}`,
+          );
+        });
+        $("showcaseTracks").addEventListener("input", (event) => {
+          if (!event.target.hasAttribute("data-showcase-volume")) return;
+          const strip = event.target.closest("[data-showcase-track]");
+          const track = showcaseProject.tracks.find(
+            (item) => item.id === strip?.dataset.showcaseTrack,
+          );
+          if (!track) return;
+          track.volume = Number(event.target.value);
+          showcasePlayer.syncGraph();
+        });
+        $("playBtn").addEventListener("click", () => {
+          if (showcasePlayer.playing) {
+            showcasePlayer.pause();
+            setShowcaseStatus("Studio transport active · demo paused");
+          }
+        });
+        document
+          .querySelectorAll("[data-open-license]")
+          .forEach((button) =>
+            button.addEventListener("click", () => openModal("license")),
+          );
+        document.querySelectorAll("[data-showcase-tab]").forEach((button) => {
+          button.addEventListener("click", () =>
+            selectShowcaseTab(button.dataset.showcaseTab),
+          );
+          button.addEventListener("keydown", (event) => {
+            if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key))
+              return;
+            event.preventDefault();
+            const tabs = [...document.querySelectorAll("[data-showcase-tab]")];
+            const current = tabs.indexOf(button);
+            const next =
+              event.key === "Home"
+                ? 0
+                : event.key === "End"
+                  ? tabs.length - 1
+                  : (current +
+                      (event.key === "ArrowRight" ? 1 : -1) +
+                      tabs.length) %
+                    tabs.length;
+            selectShowcaseTab(tabs[next].dataset.showcaseTab, true);
+          });
+        });
+        document.querySelectorAll("[data-mock-note]").forEach((note) =>
+          note.addEventListener("click", () => {
+            document
+              .querySelectorAll("[data-mock-note]")
+              .forEach((item) =>
+                item.classList.toggle("selected", item === note),
+              );
+            $("editorWalkthroughStatus").textContent =
+              `${note.getAttribute("aria-label")} selected · drag in the full Piano Roll to edit it.`;
+          }),
+        );
+        document.querySelectorAll("[data-crate-preview]").forEach((button) =>
+          button.addEventListener("click", async () => {
+            try {
+              engine.pause();
+              showcasePlayer.pause();
+              await engine.previewLoop(button.dataset.cratePreview);
+              $("crateWalkthroughStatus").textContent =
+                `Previewing ${button.parentElement.querySelector("span").textContent} · generated locally.`;
+            } catch (error) {
+              $("crateWalkthroughStatus").textContent = error.message;
+            }
+          }),
+        );
+        $("showcaseCutoff").addEventListener("input", (event) => {
+          const value = Number(event.target.value);
+          $("showcaseCutoffValue").textContent = `${value}%`;
+          document.querySelector(
+            "#panel-engine .engine-node:nth-child(2)",
+          ).style.borderColor =
+            value > 75 ? "var(--site-coral)" : "var(--site-cyan)";
+          $("engineWalkthroughStatus").textContent =
+            `Visual cutoff ${value}% · open ◈ in the studio for the live filter.`;
+        });
+        document.querySelectorAll("[data-sound-preview]").forEach((button) =>
+          button.addEventListener("click", async () => {
+            try {
+              engine.pause();
+              showcasePlayer.pause();
+              await engine.previewInstrument(button.dataset.soundPreview);
+              $("engineWalkthroughStatus").textContent =
+                "Synth voice previewed through the native engine.";
+            } catch (error) {
+              $("engineWalkthroughStatus").textContent = error.message;
+            }
+          }),
+        );
+        document.querySelectorAll("[data-mini-mute]").forEach((button) =>
+          button.addEventListener("click", () => {
+            const pressed = button.getAttribute("aria-pressed") !== "true";
+            button.setAttribute("aria-pressed", String(pressed));
+            $("mixerWalkthroughStatus").textContent =
+              `${button.parentElement.querySelector("span").textContent} ${pressed ? "muted" : "unmuted"} in the diagram · use the live mixer above for audio.`;
+          }),
+        );
+        document
+          .querySelectorAll("[data-scroll-demo]")
+          .forEach((button) =>
+            button.addEventListener("click", () =>
+              $("demo").scrollIntoView({ behavior: "smooth", block: "start" }),
+            ),
+          );
+        document.querySelectorAll("[data-export-action]").forEach((button) =>
+          button.addEventListener("click", async () => {
+            const action = button.dataset.exportAction;
+            try {
+              if (action === "mix") await exportWav();
+              else if (action === "stems") await exportStems();
+              else await exportProject();
+              $("exportWalkthroughStatus").textContent =
+                `${button.textContent} requested for ${state.name}.`;
+            } catch (error) {
+              $("exportWalkthroughStatus").textContent = error.message;
+            }
+          }),
+        );
+        $("guideSearch").addEventListener("input", filterShowcaseGuide);
+        document.querySelectorAll(".faq-list details").forEach((detail) =>
+          detail.addEventListener("toggle", () => {
+            if (!detail.open) return;
+            document.querySelectorAll(".faq-list details").forEach((other) => {
+              if (other !== detail) other.open = false;
+            });
+          }),
+        );
+        document.addEventListener(
+          "keydown",
+          (event) => {
+            if (
+              event.key === "Escape" &&
+              document.body.classList.contains("studio-fullscreen") &&
+              $("modalBackdrop").hidden
+            )
+              setStudioMode(false);
+          },
+          true,
+        );
+      }
+      function initShowcase() {
+        renderShowcaseTracks();
+        bindShowcaseEvents();
+        selectShowcaseTab("editor");
+        filterShowcaseGuide();
+        updateShowcaseControls();
+      }
+      initShowcase();
+      window.Muzuka.showcase = {
+        project: showcaseProject,
+        player: showcasePlayer,
+        setStudioMode,
+        selectShowcaseTab,
+      };
+      function showcaseFrame() {
+        showcasePlayer.updateMeters();
+        requestAnimationFrame(showcaseFrame);
+      }
+      requestAnimationFrame(showcaseFrame);
     </script>
   </body>
 </html>

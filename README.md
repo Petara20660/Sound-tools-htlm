@@ -2,6 +2,13 @@
 
 Muzuka is a zero-dependency, single-file browser digital audio workstation built with the native Web Audio API. Open `index.html` in a modern browser; there is no build step, server, account, or external audio asset to install.
 
+## Showcase and embedded studio
+
+- The original DAW remains intact inside `#app`, wrapped by the responsive landing page and `#studioFrame`. Use **Open Full Studio** or **Launch Muzuka Studio** for the fullscreen workspace; Escape exits when no modal is open.
+- The landing page includes the hero, sticky navigation, interactive **Midnight Pulse** five-stem mixer, tabbed workflow previews, architecture notes, searchable guide, shortcuts, FAQ, and MIT footer.
+- The showcase mixer uses a separate five-track procedural project and the same synthesis, graph, scheduling, and analyser functions as the DAW. It does not alter the editable four-track demo project or its saved state.
+- An inline AudioWorklet monitor is used when the browser permits inline worklet modules; `file://` and restricted browsers fall back to AnalyserNode metering.
+
 ## Stage 1 foundation
 
 - Lookahead transport with 60–200 BPM, editable time signature, metronome, cycle loop, bars/beats/ticks display, and computer-keyboard recording
@@ -56,7 +63,7 @@ Drag empty instrument lanes to create regions. Drag region edges to resize. In t
 
 ## Contributing
 
-All HTML, CSS, and JavaScript lives in `index.html`. Project normalization, procedural synthesis, audio-graph construction, scheduling, automation, MIDI FX, the Muzuka Engine, mastering, tempo-fit processing, Session Players, canvas rendering, editors, mixer UI, history, local assets, microphone capture, IndexedDB persistence, stem rendering, and WAV encoding are separate function groups. `window.Muzuka` exposes project loading, offline master/stem rendering, serialization, automation/event helpers, history, local assets, persistence, the microphone recorder, and the audio engine for debugging and extension.
+All HTML, CSS, and JavaScript lives in `index.html`. The showcase shell, five-stem ShowcasePlayer, project normalization, procedural synthesis, audio-graph construction, scheduling, automation, MIDI FX, the Muzuka Engine, mastering, tempo-fit processing, Session Players, canvas rendering, editors, mixer UI, history, local assets, microphone capture, IndexedDB persistence, stem rendering, and WAV encoding are separate function groups. `window.Muzuka` exposes project loading, offline master/stem rendering, serialization, automation/event helpers, history, local assets, persistence, the microphone recorder, the audio engine, and the independent showcase player for debugging and extension.
 
 Built-in instruments, impulse responses, and loops are synthesized locally from mathematical algorithms; no built-in audio files or external samples are included. Audio is synthesized or processed locally, and Muzuka makes no network requests. Microphone audio and imported audio remain on the device unless you explicitly export them. You are responsible for ensuring that you have the necessary rights to any audio you import or record.
 
