@@ -1,4 +1,4 @@
-# Muzuka · ムザカ — Stage 2
+# Muzuka · ムザカ — Stage 3
 
 Muzuka is a zero-dependency, single-file browser digital audio workstation built with the native Web Audio API. Open `index.html` in a modern browser; there is no build step, server, account, or external audio asset to install.
 
@@ -24,6 +24,15 @@ Muzuka is a zero-dependency, single-file browser digital audio workstation built
 - **History:** snapshot-based undo/redo covers automation, region and note edits, track changes, mixer edits, recording, and continuous parameter edits.
 - **Musical Typing:** open the interactive two-octave keyboard, play with the computer keyboard, shift octaves, and record into armed instrument tracks.
 
+## Stage 3 flagship sound design and mastering
+
+- **Muzuka Engine:** open the ◈ track-header button for rotary ADSR, filter, and LFO controls. Route LFO to pitch or filter, and edit sample trim/reverse on an interactive waveform. Processing applies to live voices and offline renders.
+- **Mastering Assistant:** mid/side stereo width using ChannelSplitter/ChannelMerger, Clean/Warm Analog/Club Punch EQ styles, fast compression with a hard brickwall ceiling, and stereo K-weighted LUFS plus true-peak metering.
+- **Flex Mode:** follow project tempo from a source BPM, transpose audio by ±12 semitones, and drag region fade-in/fade-out handles. Gain envelopes are shared by live playback and bounce.
+- **Smart Session Player:** generate Lo-Fi, House, Trap, Synthwave, or Funk drums, basslines, and chord progressions with complexity and fill controls. Piano Roll swing and humanize add deterministic organic timing and velocity variation.
+- **Local persistence:** debounced IndexedDB auto-save restores the full project, Engine/mastering settings, and imported or recorded audio after reload. No audio leaves the device.
+- **Stem export:** render every unmuted track independently through `OfflineAudioContext` and download individual stereo WAV stems.
+
 ## Controls
 
 | Input                     | Action                                                 |
@@ -47,7 +56,7 @@ Drag empty instrument lanes to create regions. Drag region edges to resize. In t
 
 ## Contributing
 
-All HTML, CSS, and JavaScript lives in `index.html`. Project normalization, procedural synthesis, audio-graph construction, scheduling, automation, MIDI FX, canvas rendering, editors, mixer UI, history, local assets, microphone capture, persistence, and WAV encoding are separate function groups. `window.Muzuka` exposes project loading, offline rendering, serialization, automation/event helpers, history, local assets, the microphone recorder, and the audio engine for debugging and extension.
+All HTML, CSS, and JavaScript lives in `index.html`. Project normalization, procedural synthesis, audio-graph construction, scheduling, automation, MIDI FX, the Muzuka Engine, mastering, Flex processing, Session Players, canvas rendering, editors, mixer UI, history, local assets, microphone capture, IndexedDB persistence, stem rendering, and WAV encoding are separate function groups. `window.Muzuka` exposes project loading, offline master/stem rendering, serialization, automation/event helpers, history, local assets, persistence, the microphone recorder, and the audio engine for debugging and extension.
 
 Audio is synthesized or processed locally. Muzuka makes no network requests and collects no personal data. Microphone audio remains on the device unless you explicitly export it.
 

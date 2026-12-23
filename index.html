@@ -1149,26 +1149,153 @@
           height: 66px;
         }
       }
-      .engine-icon{color:var(--cyan);flex:none}
-      .engine-modal{width:min(860px,96vw)}
-      .engine-heading{display:flex;justify-content:space-between;align-items:start;border-bottom:1px solid var(--line);padding-bottom:12px}
-      .engine-heading h2{margin:0}
-      .engine-heading p{margin:4px 0 0}
-      .engine-heading>span{color:var(--cyan);font:11px ui-monospace,monospace;letter-spacing:2px}
-      .engine-section-title{margin:16px 0 8px;color:var(--amber);font-size:9px;letter-spacing:2px}
-      .engine-knob-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-      .engine-knob-wrap{display:flex;flex-direction:column;align-items:center;gap:3px;background:#151a24;border:1px solid #303a4b;border-radius:8px;padding:8px}
-      .engine-knob-wrap strong{font-size:10px;color:#dbe2ee}
-      .engine-knob-wrap span{font:9px ui-monospace,monospace;color:var(--muted)}
-      .engine-knob{width:84px;height:84px;cursor:ns-resize;touch-action:none}
-      .engine-route{display:flex;align-items:end;gap:12px;margin-top:12px;flex-wrap:wrap}
-      .engine-route>span{margin-right:auto;color:var(--muted);font:10px ui-monospace,monospace}
-      .engine-waveform{display:block;width:100%;height:130px;background:#0c1119;border:1px solid #303a4b;border-radius:7px;cursor:ew-resize;touch-action:none}
-      .mastering-chain{display:flex;flex-direction:column;gap:6px;padding:8px;border:1px solid #3b4658;border-radius:7px;background:#151a24}
-      .mastering-chain>strong{color:var(--amber);font-size:9px;letter-spacing:1px}
-      .loudness-meter{display:grid;grid-template-columns:1fr 1fr;gap:4px;color:var(--cyan);font:9px ui-monospace,monospace}
-      .loudness-meter .meter{grid-column:1/-1;height:7px}
-      @media(max-width:700px){.engine-knob-grid{grid-template-columns:repeat(2,1fr)}}
+      .engine-icon {
+        color: var(--cyan);
+        flex: none;
+      }
+      .engine-modal {
+        width: min(860px, 96vw);
+      }
+      .engine-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: start;
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 12px;
+      }
+      .engine-heading h2 {
+        margin: 0;
+      }
+      .engine-heading p {
+        margin: 4px 0 0;
+      }
+      .engine-heading > span {
+        color: var(--cyan);
+        font:
+          11px ui-monospace,
+          monospace;
+        letter-spacing: 2px;
+      }
+      .engine-section-title {
+        margin: 16px 0 8px;
+        color: var(--amber);
+        font-size: 9px;
+        letter-spacing: 2px;
+      }
+      .engine-knob-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+      }
+      .engine-knob-wrap {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 3px;
+        background: #151a24;
+        border: 1px solid #303a4b;
+        border-radius: 8px;
+        padding: 8px;
+      }
+      .engine-knob-wrap strong {
+        font-size: 10px;
+        color: #dbe2ee;
+      }
+      .engine-knob-wrap span {
+        font:
+          9px ui-monospace,
+          monospace;
+        color: var(--muted);
+      }
+      .engine-knob {
+        width: 84px;
+        height: 84px;
+        cursor: ns-resize;
+        touch-action: none;
+      }
+      .engine-route {
+        display: flex;
+        align-items: end;
+        gap: 12px;
+        margin-top: 12px;
+        flex-wrap: wrap;
+      }
+      .engine-route > span {
+        margin-right: auto;
+        color: var(--muted);
+        font:
+          10px ui-monospace,
+          monospace;
+      }
+      .engine-waveform {
+        display: block;
+        width: 100%;
+        height: 130px;
+        background: #0c1119;
+        border: 1px solid #303a4b;
+        border-radius: 7px;
+        cursor: ew-resize;
+        touch-action: none;
+      }
+      .mastering-chain {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        padding: 8px;
+        border: 1px solid #3b4658;
+        border-radius: 7px;
+        background: #151a24;
+      }
+      .mastering-chain > strong {
+        color: var(--amber);
+        font-size: 9px;
+        letter-spacing: 1px;
+      }
+      .loudness-meter {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4px;
+        color: var(--cyan);
+        font:
+          9px ui-monospace,
+          monospace;
+      }
+      .loudness-meter .meter {
+        grid-column: 1/-1;
+        height: 7px;
+      }
+      @media (max-width: 700px) {
+        .engine-knob-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      .session-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+        margin: 18px 0;
+      }
+      .session-grid .field {
+        max-width: none;
+      }
+      .session-fill {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 3px;
+        color: var(--muted);
+        font-size: 10px;
+      }
+      .session-fill canvas {
+        cursor: ns-resize;
+        touch-action: none;
+      }
+      .session-fill strong {
+        color: var(--purple);
+        font:
+          11px ui-monospace,
+          monospace;
+      }
     </style>
   </head>
   <body>
@@ -1325,6 +1452,13 @@
           Import Audio
         </button>
         <button
+          id="sessionBtn"
+          class="tool-button accent"
+          title="Open Smart Session Player"
+        >
+          Session Player
+        </button>
+        <button
           id="typingBtn"
           class="tool-button"
           title="Musical Typing (Ctrl/Cmd+K)"
@@ -1335,6 +1469,7 @@
         ><button id="saveBtn" class="tool-button">Save JSON</button
         ><button id="loadBtn" class="tool-button">Load JSON</button
         ><button id="exportBtn" class="tool-button accent">Export WAV</button
+        ><button id="stemsBtn" class="tool-button accent">Export Stems</button
         ><span class="divider"></span
         ><button id="libraryBtn" class="tool-button active">
           Sound Library
@@ -1429,7 +1564,7 @@
         ><button id="shortcutsBtn" class="footer-button">
           Keyboard shortcuts</button
         ><span>Web Audio API · zero dependencies</span
-        ><span id="renderStatus"></span
+        ><span id="renderStatus"></span><span id="saveStatus"></span
         ><span id="audioStatus">Audio suspended · press Play</span>
       </footer>
     </div>
@@ -1677,6 +1812,8 @@
         octave: 0,
         modalType: null,
         continuousSnapshot: null,
+        sessionFill: 0.35,
+        sessionFillDrag: null,
       };
       function hashString(text) {
         let hash = 2166136261;
@@ -1716,6 +1853,11 @@
           sourceDuration: 0,
           recording: false,
           rate: 1,
+          flex: false,
+          sourceBpm: 120,
+          transpose: 0,
+          fadeIn: 0,
+          fadeOut: 0,
           offset: 0,
           loop: true,
           gain: 1,
@@ -1764,6 +1906,7 @@
           saturation: { drive: 0, wet: 0 },
           lfo: { rate: 2, depth: 0, destination: "pitch" },
           sample: { trimStart: 0, trimEnd: 1, reverse: false },
+          groove: { swing: 0, humanize: 0 },
           regions: [],
         };
       }
@@ -1905,9 +2048,10 @@
         const audioRegion = makeRegion("audio", 0, 8);
         audioRegion.id = "region-audio";
         audioRegion.loopId = "glass-melody";
+        audioRegion.flex = true;
         audio.regions.push(audioRegion);
         return {
-          version: 2,
+          version: 3,
           name: "Muzuka Neon Sketch",
           bpm: 120,
           timeSignature: { numerator: 4, denominator: 4 },
@@ -1925,7 +2069,7 @@
         if (!data || typeof data !== "object" || !Array.isArray(data.tracks))
           throw new Error("Invalid Muzuka project: tracks array is missing.");
         const project = {
-          version: 2,
+          version: 3,
           name: String(data.name || "Imported Project").slice(0, 120),
           bpm: clamp(Number(data.bpm) || 120, 60, 200),
           timeSignature: {
@@ -2047,6 +2191,27 @@
                 Number(rawRegion.sourceDuration) || 0,
               );
               region.rate = clamp(Number(rawRegion.rate) || 1, 0.25, 4);
+              region.flex = rawRegion.flex ?? Boolean(rawRegion.loopId);
+              region.sourceBpm = clamp(
+                Number(rawRegion.sourceBpm) || 120,
+                60,
+                200,
+              );
+              region.transpose = clamp(
+                Math.round(Number(rawRegion.transpose) || 0),
+                -12,
+                12,
+              );
+              region.fadeIn = clamp(
+                Number(rawRegion.fadeIn) || 0,
+                0,
+                region.length / 2,
+              );
+              region.fadeOut = clamp(
+                Number(rawRegion.fadeOut) || 0,
+                0,
+                region.length / 2,
+              );
               region.recording = false;
               if (region.type === "audio") {
                 if (region.assetId) region.loopId = null;
@@ -2677,10 +2842,14 @@
           set(nodes.panner.positionZ, 1 - Math.abs(track.pan));
         }
         set(nodes.lfo.frequency, track.lfo.rate);
-        set(nodes.lfoDepth.gain, track.lfo.depth * (track.lfo.destination === "filter" ? 5000 : 100));
+        set(
+          nodes.lfoDepth.gain,
+          track.lfo.depth * (track.lfo.destination === "filter" ? 5000 : 100),
+        );
         if (nodes.lfoDestination !== track.lfo.destination) {
           nodes.lfoDepth.disconnect();
-          if (track.lfo.destination === "filter") nodes.lfoDepth.connect(nodes.filter.frequency);
+          if (track.lfo.destination === "filter")
+            nodes.lfoDepth.connect(nodes.filter.frequency);
           nodes.lfoDestination = track.lfo.destination;
         }
         const dynamics = track.dynamics;
@@ -2712,7 +2881,12 @@
         masterGain.gain.value = project.masterVolume;
         masterInput.connect(masterGain);
         const mastering = buildMasteringChain(context, project, masterGain);
-        const graph = { masterInput, masterGain, ...mastering, tracks: new Map() };
+        const graph = {
+          masterInput,
+          masterGain,
+          ...mastering,
+          tracks: new Map(),
+        };
         project.tracks.forEach((track) =>
           graph.tracks.set(
             track.id,
@@ -2746,8 +2920,18 @@
             DRUM_VOICES[0];
           const source = context.createBufferSource();
           const gain = context.createGain();
-          source.buffer = processSampleBuffer(context, getDrumBuffer(context, track.kit, voice.id, velocity), track.sample, `${track.id}:drum:${track.kit}:${voice.id}:${velocityLayer(velocity)}`);
-          if (track.lfo.destination === "pitch" && track.lfo.depth > 0 && source.detune) nodes.lfoDepth.connect(source.detune);
+          source.buffer = processSampleBuffer(
+            context,
+            getDrumBuffer(context, track.kit, voice.id, velocity),
+            track.sample,
+            `${track.id}:drum:${track.kit}:${voice.id}:${velocityLayer(velocity)}`,
+          );
+          if (
+            track.lfo.destination === "pitch" &&
+            track.lfo.depth > 0 &&
+            source.detune
+          )
+            nodes.lfoDepth.connect(source.detune);
           gain.gain.value = velocity;
           source.connect(gain);
           gain.connect(nodes.input);
@@ -2785,7 +2969,8 @@
             oscillator.type = track.waveform;
             oscillator.frequency.value = midiFrequency(note.pitch);
             oscillator.detune.value = detune;
-            if (track.lfo.destination === "pitch" && track.lfo.depth > 0) nodes.lfoDepth.connect(oscillator.detune);
+            if (track.lfo.destination === "pitch" && track.lfo.depth > 0)
+              nodes.lfoDepth.connect(oscillator.detune);
             oscillator.connect(gain);
             registerSource(oscillator, () => {
               oscillator.disconnect();
@@ -2797,18 +2982,27 @@
             );
           });
         } else {
-          const { buffer: rawBuffer, rate, definition } = getPitchedBuffer(
+          const {
+            buffer: rawBuffer,
+            rate,
+            definition,
+          } = getPitchedBuffer(context, track.instrument, note.pitch, velocity);
+          const buffer = processSampleBuffer(
             context,
-            track.instrument,
-            note.pitch,
-            velocity,
+            rawBuffer,
+            track.sample,
+            `${track.id}:${track.instrument}:${note.pitch}:${velocityLayer(velocity)}`,
           );
-          const buffer = processSampleBuffer(context, rawBuffer, track.sample, `${track.id}:${track.instrument}:${note.pitch}:${velocityLayer(velocity)}`);
           const source = context.createBufferSource();
           const gain = context.createGain();
           source.buffer = buffer;
           source.playbackRate.value = rate;
-          if (track.lfo.destination === "pitch" && track.lfo.depth > 0 && source.detune) nodes.lfoDepth.connect(source.detune);
+          if (
+            track.lfo.destination === "pitch" &&
+            track.lfo.depth > 0 &&
+            source.detune
+          )
+            nodes.lfoDepth.connect(source.detune);
           source.connect(gain);
           gain.connect(nodes.input);
           gain.gain.value = 0.9;
@@ -2847,29 +3041,51 @@
         const source = context.createBufferSource();
         const gain = context.createGain();
         const imported = Boolean(region.assetId);
-        const rate = imported
-          ? region.rate || 1
-          : (project.bpm / 120) * (region.rate || 1);
+        const follow = region.flex ?? !imported;
+        const transposeRate = Math.pow(2, (region.transpose || 0) / 12);
+        const tempoRate = follow ? project.bpm / (region.sourceBpm || 120) : 1;
+        const rate = tempoRate * (region.rate || 1) * transposeRate;
         source.buffer = buffer;
         source.loop = region.loop !== false;
         source.playbackRate.value = rate;
-        gain.gain.value = region.gain ?? 1;
         source.connect(gain);
         gain.connect(nodes.input);
         const duration = (region.length * 60) / project.bpm;
         const offset = imported
           ? (((region.offset || 0) * 60) / project.bpm) * rate
-          : (region.offset || 0) * 0.5 * (region.rate || 1);
+          : (region.offset || 0) * 0.5 * (region.rate || 1) * transposeRate;
         if (!source.loop && offset >= buffer.duration) return null;
+        const audibleDuration = source.loop
+          ? duration
+          : Math.min(duration, Math.max(0.03, buffer.duration / rate - offset));
+        const gainValue = region.gain ?? 1;
+        const fadeIn = Math.min(
+          ((region.fadeIn || 0) * 60) / project.bpm,
+          audibleDuration / 2,
+        );
+        const fadeOut = Math.min(
+          ((region.fadeOut || 0) * 60) / project.bpm,
+          audibleDuration / 2,
+        );
+        const end = time + audibleDuration;
+        if (fadeIn > 0 || fadeOut > 0) {
+          gain.gain.setValueAtTime(fadeIn > 0 ? 0 : gainValue, time);
+          if (fadeIn > 0)
+            gain.gain.linearRampToValueAtTime(gainValue, time + fadeIn);
+          if (fadeOut > 0) {
+            gain.gain.setValueAtTime(
+              gainValue,
+              Math.max(time + fadeIn, end - fadeOut),
+            );
+            gain.gain.linearRampToValueAtTime(0, end);
+          }
+        } else gain.gain.value = gainValue;
         register(source, () => {
           source.disconnect();
           gain.disconnect();
         });
         source.start(time, offset);
-        const audibleDuration = source.loop
-          ? duration
-          : Math.min(duration, Math.max(0.03, buffer.duration / rate - offset));
-        source.stop(time + audibleDuration + 0.04);
+        source.stop(end + 0.04);
         return source;
       }
       function prewarmProject(context, project) {
@@ -2881,18 +3097,37 @@
               continue;
             }
             for (const note of region.notes) {
+              const velocity = clamp(note.velocity, 0.05, 1);
               if (track.type === "drum" || track.instrument === "drums") {
                 const voice =
                   DRUM_VOICES.find((item) => item.pitch === note.pitch) ||
                   DRUM_VOICES[0];
-                getDrumBuffer(context, track.kit, voice.id, note.velocity);
-              } else if (track.instrument !== "synth")
-                getPitchedBuffer(
+                const rawBuffer = getDrumBuffer(
+                  context,
+                  track.kit,
+                  voice.id,
+                  velocity,
+                );
+                processSampleBuffer(
+                  context,
+                  rawBuffer,
+                  track.sample,
+                  `${track.id}:drum:${track.kit}:${voice.id}:${velocityLayer(velocity)}`,
+                );
+              } else if (track.instrument !== "synth") {
+                const { buffer: rawBuffer } = getPitchedBuffer(
                   context,
                   track.instrument,
                   note.pitch,
-                  note.velocity,
+                  velocity,
                 );
+                processSampleBuffer(
+                  context,
+                  rawBuffer,
+                  track.sample,
+                  `${track.id}:${track.instrument}:${note.pitch}:${velocityLayer(velocity)}`,
+                );
+              }
             }
           }
       }
@@ -3484,6 +3719,7 @@
       }
       function markDirty() {
         ui.dirty = true;
+        scheduleAutoSave();
       }
       function totalBars() {
         return Math.max(16, Math.ceil(maxArrangementBeat() / barBeats()) + 4);
@@ -3652,6 +3888,7 @@
                 context.lineTo(px, mid + peak * amp);
               }
               context.stroke();
+              drawAudioFades(context, region, x, ry, w, rh);
             } else {
               const notes = region.notes;
               const minPitch = Math.min(36, ...notes.map((note) => note.pitch));
@@ -3843,12 +4080,24 @@
           const endDistance = Math.abs(
             point.x - beatToX(region.start + region.length),
           );
+          const regionX = beatToX(region.start) + 1;
+          const regionY =
+            RULER_H + trackIndex * ROW_H + (ui.automationEnabled ? 4 : 7);
+          const regionW = Math.max(3, beatToX(region.length) - 2);
+          const fadeMode = audioFadeMode(
+            region,
+            point,
+            regionX,
+            regionY,
+            regionW,
+          );
           const mode =
-            Math.min(startDistance, endDistance) < 8
+            fadeMode ||
+            (Math.min(startDistance, endDistance) < 8
               ? startDistance < endDistance
                 ? "resize-start"
                 : "resize-end"
-              : "move";
+              : "move");
           if (engine.playing) {
             ui.resumeAfterEdit = true;
             engine.pause();
@@ -3920,7 +4169,19 @@
         const region = track?.regions.find((item) => item.id === drag.regionId);
         if (!region) return;
         const original = drag.original;
-        if (drag.mode === "move")
+        if (drag.mode === "fade-in")
+          region.fadeIn = clamp(
+            snapValue(xToBeat(point.x) - region.start),
+            0,
+            region.length / 2,
+          );
+        else if (drag.mode === "fade-out")
+          region.fadeOut = clamp(
+            snapValue(region.start + region.length - xToBeat(point.x)),
+            0,
+            region.length / 2,
+          );
+        else if (drag.mode === "move")
           region.start = Math.max(0, snapValue(original.start + delta));
         else if (drag.mode === "resize-end")
           region.length = Math.max(0.25, snapValue(original.length + delta));
@@ -3950,7 +4211,9 @@
             ? "Edit automation"
             : drag.kind === "loop"
               ? "Edit cycle loop"
-              : "Move region";
+              : drag.mode?.startsWith("fade-")
+                ? "Edit audio fade"
+                : "Move region";
         commitHistory(drag.historyBefore, label);
         if (drag.kind === "region") {
           const track = state.tracks.find((item) => item.id === drag.trackId);
@@ -4129,6 +4392,7 @@
         updateSelectionLabel();
         if (region.type === "audio") {
           toolbar.innerHTML = `<span class="tool-label">Audio Region</span><strong>${escapeHtml(regionDisplayName(region))}</strong><label class="field">Gain<input data-editor="regionGain" type="range" min="0" max="2" step="0.01" value="${region.gain}"></label><label class="field">Offset (beats)<input data-editor="regionOffset" type="number" min="0" step="0.25" value="${region.offset || 0}"></label><label class="field">Repeat<input data-editor="regionLoop" type="checkbox" ${region.loop ? "checked" : ""}></label>`;
+          toolbar.insertAdjacentHTML("beforeend", flexControls(region));
           pianoWrap.hidden = true;
           stepView.hidden = true;
           empty.hidden = false;
@@ -4194,6 +4458,7 @@
             "",
           )}</select></label><label class="field">Velocity<input data-editor="velocity" type="range" min="0.05" max="1" step="0.01" value="${ui.velocity}"></label>`;
         toolbar.insertAdjacentHTML("beforeend", scaleLockControls(track));
+        toolbar.insertAdjacentHTML("beforeend", grooveControls(track));
         pianoWrap.hidden = false;
         stepView.hidden = true;
         resizePiano();
@@ -4607,8 +4872,12 @@
       }
       function openModal(type) {
         const modal = $("modal");
-        if (type === "engine") modal.innerHTML = engineModalHtml(selectedTrack());
-        else if (type === "typing") modal.innerHTML = typingModalHtml();
+        if (type === "engine")
+          modal.innerHTML = engineModalHtml(selectedTrack());
+        else if (type === "session") {
+          modal.innerHTML = sessionModalHtml();
+          requestAnimationFrame(drawSessionFillKnob);
+        } else if (type === "typing") modal.innerHTML = typingModalHtml();
         else if (type === "shortcuts")
           modal.innerHTML = `<button class="icon-button modal-close" data-close-modal>×</button><h2>Keyboard Shortcuts</h2><div class="shortcut-grid">${[
             ["Space", "Play / Stop"],
@@ -5094,6 +5363,38 @@
           else if (field === "regionOffset")
             region.offset = Math.max(0, Number(event.target.value) || 0);
           else if (field === "regionLoop") region.loop = event.target.checked;
+          else if (field === "sourceBpm")
+            region.sourceBpm = clamp(
+              Number(event.target.value) || 120,
+              60,
+              200,
+            );
+          else if (field === "transpose")
+            region.transpose = clamp(
+              Math.round(Number(event.target.value) || 0),
+              -12,
+              12,
+            );
+          else if (field === "fadeIn")
+            region.fadeIn = clamp(
+              Number(event.target.value) || 0,
+              0,
+              region.length / 2,
+            );
+          else if (field === "fadeOut")
+            region.fadeOut = clamp(
+              Number(event.target.value) || 0,
+              0,
+              region.length / 2,
+            );
+          else if (field === "swing")
+            track.groove.swing = clamp(
+              Number(event.target.value) / 100,
+              0,
+              0.6,
+            );
+          else if (field === "humanize")
+            track.groove.humanize = clamp(Number(event.target.value), 0, 1);
           else if (field === "velocity") {
             ui.velocity = Number(event.target.value);
             const note = region.notes.find(
@@ -5127,6 +5428,8 @@
           else if (field === "quantize")
             ui.quantize = Number(event.target.value);
           else if (field === "regionLoop") region.loop = event.target.checked;
+          else if (field === "flex")
+            toggleRegionFlex(region, event.target.checked);
           engine.syncGraph();
           markDirty();
           drawPiano();
@@ -5554,14 +5857,20 @@
         track.lfo = {
           rate: clamp(Number(rawTrack.lfo?.rate ?? 2), 0.05, 20),
           depth: clamp(Number(rawTrack.lfo?.depth) || 0, 0, 1),
-          destination: rawTrack.lfo?.destination === "filter" ? "filter" : "pitch",
+          destination:
+            rawTrack.lfo?.destination === "filter" ? "filter" : "pitch",
         };
         track.sample = {
           trimStart: clamp(Number(rawTrack.sample?.trimStart) || 0, 0, 0.95),
           trimEnd: clamp(Number(rawTrack.sample?.trimEnd ?? 1), 0.05, 1),
           reverse: Boolean(rawTrack.sample?.reverse),
         };
-        if (track.sample.trimEnd <= track.sample.trimStart + 0.05) track.sample.trimEnd = Math.min(1, track.sample.trimStart + 0.05);
+        if (track.sample.trimEnd <= track.sample.trimStart + 0.05)
+          track.sample.trimEnd = Math.min(1, track.sample.trimStart + 0.05);
+        track.groove = {
+          swing: clamp(Number(rawTrack.groove?.swing) || 0, 0, 0.6),
+          humanize: clamp(Number(rawTrack.groove?.humanize) || 0, 0, 1),
+        };
       }
       function automationValueAt(points, beat, fallback) {
         if (!points.length) return fallback;
@@ -5681,16 +5990,20 @@
           track.type === "drum" ||
           !region.notes.length
         ) {
-          return region.notes.map((note) => ({
-            note: {
-              ...note,
-              pitch: track.scaleLock?.enabled
-                ? quantizePitchToTrack(note.pitch, track)
-                : note.pitch,
-            },
-            start: note.start,
-            duration: note.duration,
-          }));
+          return applyGroove(
+            region.notes.map((note) => ({
+              note: {
+                ...note,
+                pitch: track.scaleLock?.enabled
+                  ? quantizePitchToTrack(note.pitch, track)
+                  : note.pitch,
+              },
+              start: note.start,
+              duration: note.duration,
+            })),
+            track,
+            region,
+          );
         }
         const events = [];
         const rate = arpeggiator.rate === 0.25 ? 0.25 : 0.5;
@@ -5738,7 +6051,7 @@
             duration: Math.min(rate * 0.9, region.length - start),
           });
         }
-        return events;
+        return applyGroove(events, track, region);
       }
       function computeAudioPeaks(buffer, count = 180) {
         const data = buffer.getChannelData(0);
@@ -5813,8 +6126,10 @@
         region.assetId = asset.id;
         region.name = asset.name;
         region.sourceDuration = asset.duration;
+        region.sourceBpm = state.bpm;
         region.loop = false;
         region.rate = 1;
+        region.flex = false;
         return region;
       }
       async function handleAudioFiles(files, point = null) {
@@ -5931,7 +6246,7 @@
       }
       async function serializeProject() {
         const project = clone(state);
-        project.version = 2;
+        project.version = 3;
         project.audioAssets = [];
         const ids = new Set(audioAssets.keys());
         for (const id of ids) {
@@ -5948,11 +6263,11 @@
       }
       async function decodeProjectAssets(project) {
         if (!Array.isArray(project.audioAssets)) return;
-        await engine.ensure();
+        const context = engine.context || new OfflineAudioContext(2, 1, 44100);
         for (const raw of project.audioAssets) {
           if (!raw.id || !raw.data || audioAssets.has(raw.id)) continue;
           const blob = base64ToBlob(raw.data, raw.mime);
-          const buffer = await engine.context.decodeAudioData(
+          const buffer = await context.decodeAudioData(
             await blob.arrayBuffer(),
           );
           registerAudioAsset(
@@ -6467,6 +6782,8 @@
             definition?.beats || 1,
           );
           region.loopId = loopId;
+          region.flex = true;
+          region.sourceBpm = 120;
           track.regions.push(region);
           ui.selectedTrackId = track.id;
           ui.selectedRegionId = region.id;
@@ -6682,14 +6999,79 @@
       }
       const processedSampleCaches = new WeakMap();
       const ENGINE_KNOBS = {
-        attack: { label: "Attack", min: 0.001, max: 2, step: 0.001, get: (t) => t.adsr.attack, set: (t, v) => (t.adsr.attack = v), format: (v) => `${Math.round(v * 1000)} ms` },
-        decay: { label: "Decay", min: 0.01, max: 2, step: 0.01, get: (t) => t.adsr.decay, set: (t, v) => (t.adsr.decay = v), format: (v) => `${Math.round(v * 1000)} ms` },
-        sustain: { label: "Sustain", min: 0, max: 1, step: 0.01, get: (t) => t.adsr.sustain, set: (t, v) => (t.adsr.sustain = v), format: (v) => `${Math.round(v * 100)}%` },
-        release: { label: "Release", min: 0.02, max: 3, step: 0.01, get: (t) => t.adsr.release, set: (t, v) => (t.adsr.release = v), format: (v) => `${Math.round(v * 1000)} ms` },
-        cutoff: { label: "Cutoff", min: 80, max: 20000, step: 10, get: (t) => t.filter.frequency, set: (t, v) => (t.filter.frequency = v), format: (v) => v >= 1000 ? `${(v / 1000).toFixed(1)} kHz` : `${Math.round(v)} Hz` },
-        resonance: { label: "Resonance", min: 0.1, max: 12, step: 0.1, get: (t) => t.filter.q, set: (t, v) => (t.filter.q = v), format: (v) => v.toFixed(1) },
-        lfoRate: { label: "LFO Rate", min: 0.05, max: 20, step: 0.05, get: (t) => t.lfo.rate, set: (t, v) => (t.lfo.rate = v), format: (v) => `${v.toFixed(2)} Hz` },
-        lfoDepth: { label: "LFO Depth", min: 0, max: 1, step: 0.01, get: (t) => t.lfo.depth, set: (t, v) => (t.lfo.depth = v), format: (v) => `${Math.round(v * 100)}%` },
+        attack: {
+          label: "Attack",
+          min: 0.001,
+          max: 2,
+          step: 0.001,
+          get: (t) => t.adsr.attack,
+          set: (t, v) => (t.adsr.attack = v),
+          format: (v) => `${Math.round(v * 1000)} ms`,
+        },
+        decay: {
+          label: "Decay",
+          min: 0.01,
+          max: 2,
+          step: 0.01,
+          get: (t) => t.adsr.decay,
+          set: (t, v) => (t.adsr.decay = v),
+          format: (v) => `${Math.round(v * 1000)} ms`,
+        },
+        sustain: {
+          label: "Sustain",
+          min: 0,
+          max: 1,
+          step: 0.01,
+          get: (t) => t.adsr.sustain,
+          set: (t, v) => (t.adsr.sustain = v),
+          format: (v) => `${Math.round(v * 100)}%`,
+        },
+        release: {
+          label: "Release",
+          min: 0.02,
+          max: 3,
+          step: 0.01,
+          get: (t) => t.adsr.release,
+          set: (t, v) => (t.adsr.release = v),
+          format: (v) => `${Math.round(v * 1000)} ms`,
+        },
+        cutoff: {
+          label: "Cutoff",
+          min: 80,
+          max: 20000,
+          step: 10,
+          get: (t) => t.filter.frequency,
+          set: (t, v) => (t.filter.frequency = v),
+          format: (v) =>
+            v >= 1000 ? `${(v / 1000).toFixed(1)} kHz` : `${Math.round(v)} Hz`,
+        },
+        resonance: {
+          label: "Resonance",
+          min: 0.1,
+          max: 12,
+          step: 0.1,
+          get: (t) => t.filter.q,
+          set: (t, v) => (t.filter.q = v),
+          format: (v) => v.toFixed(1),
+        },
+        lfoRate: {
+          label: "LFO Rate",
+          min: 0.05,
+          max: 20,
+          step: 0.05,
+          get: (t) => t.lfo.rate,
+          set: (t, v) => (t.lfo.rate = v),
+          format: (v) => `${v.toFixed(2)} Hz`,
+        },
+        lfoDepth: {
+          label: "LFO Depth",
+          min: 0,
+          max: 1,
+          step: 0.01,
+          get: (t) => t.lfo.depth,
+          set: (t, v) => (t.lfo.depth = v),
+          format: (v) => `${Math.round(v * 100)}%`,
+        },
       };
       function processSampleBuffer(context, buffer, sample, key) {
         const trimStart = clamp(sample?.trimStart ?? 0, 0, 0.95);
@@ -6697,16 +7079,24 @@
         const reverse = Boolean(sample?.reverse);
         const cacheKey = `${key}:${trimStart}:${trimEnd}:${reverse}`;
         let cache = processedSampleCaches.get(context);
-        if (!cache) { cache = new Map(); processedSampleCaches.set(context, cache); }
+        if (!cache) {
+          cache = new Map();
+          processedSampleCaches.set(context, cache);
+        }
         if (cache.has(cacheKey)) return cache.get(cacheKey);
         const start = Math.floor(trimStart * buffer.length);
         const end = Math.max(start + 1, Math.floor(trimEnd * buffer.length));
         const length = end - start;
-        const processed = context.createBuffer(buffer.numberOfChannels, length, buffer.sampleRate);
+        const processed = context.createBuffer(
+          buffer.numberOfChannels,
+          length,
+          buffer.sampleRate,
+        );
         for (let channel = 0; channel < buffer.numberOfChannels; channel++) {
           const input = buffer.getChannelData(channel);
           const output = processed.getChannelData(channel);
-          for (let index = 0; index < length; index++) output[index] = input[reverse ? end - 1 - index : start + index];
+          for (let index = 0; index < length; index++)
+            output[index] = input[reverse ? end - 1 - index : start + index];
         }
         cache.set(cacheKey, processed);
         return processed;
@@ -6716,7 +7106,8 @@
         return `<div class="engine-knob-wrap"><canvas class="engine-knob" data-knob="${id}" width="84" height="84" aria-label="${config.label}"></canvas><strong>${config.label}</strong><span data-knob-value="${id}"></span></div>`;
       }
       function engineModalHtml(track) {
-        if (!track) return '<div class="editor-empty">Select an instrument track first.</div>';
+        if (!track)
+          return '<div class="editor-empty">Select an instrument track first.</div>';
         const sample = INSTRUMENTS[track.instrument]?.kind === "sample";
         return `<button class="icon-button modal-close" data-close-modal>×</button><div class="engine-heading"><div><h2>MUZUKA ENGINE</h2><p>${escapeHtml(track.name)} · ${escapeHtml(INSTRUMENTS[track.instrument]?.name || track.instrument)}</p></div><span>μK–03</span></div><div class="engine-section-title">ENVELOPE</div><div class="engine-knob-grid">${["attack", "decay", "sustain", "release"].map(engineKnobHtml).join("")}</div><div class="engine-section-title">FILTER & MODULATION</div><div class="engine-knob-grid">${["cutoff", "resonance", "lfoRate", "lfoDepth"].map(engineKnobHtml).join("")}</div><div class="engine-route"><label class="field">LFO Destination<select data-engine-route><option value="pitch" ${track.lfo.destination === "pitch" ? "selected" : ""}>Pitch</option><option value="filter" ${track.lfo.destination === "filter" ? "selected" : ""}>Filter</option></select></label>${track.instrument === "synth" ? `<label class="field">Oscillator<select data-engine-wave>${["sine", "triangle", "sawtooth", "square"].map((wave) => `<option ${track.waveform === wave ? "selected" : ""}>${wave}</option>`).join("")}</select></label>` : ""}<button class="tool-button" data-engine-action="reset">Reset Engine</button></div>${sample ? `<div class="engine-section-title">SAMPLE TRIM & REVERSE</div><canvas id="engineWaveform" class="engine-waveform" height="130"></canvas><div class="engine-route"><span id="engineTrimLabel"></span><button class="tool-button ${track.sample.reverse ? "active" : ""}" data-engine-action="reverse">${track.sample.reverse ? "Reverse On" : "Reverse Off"}</button></div>` : ""}`;
       }
@@ -6724,29 +7115,58 @@
         const id = canvas.dataset.knob;
         const config = ENGINE_KNOBS[id];
         const value = config.get(track);
-        const amount = clamp((value - config.min) / (config.max - config.min), 0, 1);
+        const amount = clamp(
+          (value - config.min) / (config.max - config.min),
+          0,
+          1,
+        );
         const context = canvas.getContext("2d");
         const ratio = Math.min(2, window.devicePixelRatio || 1);
-        if (canvas.width !== Math.round(84 * ratio)) { canvas.width = Math.round(84 * ratio); canvas.height = Math.round(84 * ratio); }
+        if (canvas.width !== Math.round(84 * ratio)) {
+          canvas.width = Math.round(84 * ratio);
+          canvas.height = Math.round(84 * ratio);
+        }
         context.setTransform(ratio, 0, 0, ratio, 0, 0);
         context.clearRect(0, 0, 84, 84);
         const center = 42;
         context.lineCap = "round";
         context.lineWidth = 6;
         context.strokeStyle = "#303949";
-        context.beginPath(); context.arc(center, center, 29, Math.PI * 0.75, Math.PI * 2.25); context.stroke();
+        context.beginPath();
+        context.arc(center, center, 29, Math.PI * 0.75, Math.PI * 2.25);
+        context.stroke();
         context.strokeStyle = track.color;
-        context.beginPath(); context.arc(center, center, 29, Math.PI * 0.75, Math.PI * 0.75 + Math.PI * 1.5 * amount); context.stroke();
+        context.beginPath();
+        context.arc(
+          center,
+          center,
+          29,
+          Math.PI * 0.75,
+          Math.PI * 0.75 + Math.PI * 1.5 * amount,
+        );
+        context.stroke();
         const angle = Math.PI * 0.75 + Math.PI * 1.5 * amount;
-        context.strokeStyle = "#f3f6fb"; context.lineWidth = 2;
-        context.beginPath(); context.moveTo(center, center); context.lineTo(center + Math.cos(angle) * 22, center + Math.sin(angle) * 22); context.stroke();
-        context.fillStyle = "#121318"; context.beginPath(); context.arc(center, center, 5, 0, Math.PI * 2); context.fill();
+        context.strokeStyle = "#f3f6fb";
+        context.lineWidth = 2;
+        context.beginPath();
+        context.moveTo(center, center);
+        context.lineTo(
+          center + Math.cos(angle) * 22,
+          center + Math.sin(angle) * 22,
+        );
+        context.stroke();
+        context.fillStyle = "#121318";
+        context.beginPath();
+        context.arc(center, center, 5, 0, Math.PI * 2);
+        context.fill();
         const label = document.querySelector(`[data-knob-value="${id}"]`);
         if (label) label.textContent = config.format(value);
       }
       function getEngineSampleBuffer(track) {
-        if (!engine.context || INSTRUMENTS[track.instrument]?.kind !== "sample") return null;
-        return getPitchedBuffer(engine.context, track.instrument, 60, 0.8).buffer;
+        if (!engine.context || INSTRUMENTS[track.instrument]?.kind !== "sample")
+          return null;
+        return getPitchedBuffer(engine.context, track.instrument, 60, 0.8)
+          .buffer;
       }
       function drawEngineWaveform(track) {
         const canvas = $("engineWaveform");
@@ -6754,85 +7174,203 @@
         const buffer = getEngineSampleBuffer(track);
         const ratio = Math.min(2, window.devicePixelRatio || 1);
         const width = Math.max(400, canvas.clientWidth || 600);
-        canvas.width = Math.round(width * ratio); canvas.height = Math.round(130 * ratio);
-        const context = canvas.getContext("2d"); context.setTransform(ratio, 0, 0, ratio, 0, 0);
-        context.fillStyle = "#0c1119"; context.fillRect(0, 0, width, 130);
+        canvas.width = Math.round(width * ratio);
+        canvas.height = Math.round(130 * ratio);
+        const context = canvas.getContext("2d");
+        context.setTransform(ratio, 0, 0, ratio, 0, 0);
+        context.fillStyle = "#0c1119";
+        context.fillRect(0, 0, width, 130);
         if (!buffer) return;
         const peaks = computeAudioPeaks(buffer, 240);
         const startX = track.sample.trimStart * width;
         const endX = track.sample.trimEnd * width;
-        context.fillStyle = "#05070bbb"; context.fillRect(0, 0, startX, 130); context.fillRect(endX, 0, width - endX, 130);
-        context.strokeStyle = track.color; context.lineWidth = 1;
+        context.fillStyle = "#05070bbb";
+        context.fillRect(0, 0, startX, 130);
+        context.fillRect(endX, 0, width - endX, 130);
+        context.strokeStyle = track.color;
+        context.lineWidth = 1;
         context.beginPath();
-        peaks.forEach((peak, index) => { const x = index / (peaks.length - 1) * width; const y = 65 - peak * 52; if (index === 0) context.moveTo(x, y); else context.lineTo(x, y); });
+        peaks.forEach((peak, index) => {
+          const x = (index / (peaks.length - 1)) * width;
+          const y = 65 - peak * 52;
+          if (index === 0) context.moveTo(x, y);
+          else context.lineTo(x, y);
+        });
         context.stroke();
-        context.beginPath(); peaks.forEach((peak, index) => { const x = index / (peaks.length - 1) * width; const y = 65 + peak * 52; if (index === 0) context.moveTo(x, y); else context.lineTo(x, y); }); context.stroke();
-        for (const [x, label] of [[startX, "IN"], [endX, "OUT"]]) { context.strokeStyle = "#ffbf69"; context.beginPath(); context.moveTo(x, 0); context.lineTo(x, 130); context.stroke(); context.fillStyle = "#ffbf69"; context.fillText(label, x + 4, 14); }
-        $("engineTrimLabel").textContent = `Trim ${(track.sample.trimStart * 100).toFixed(0)}–${(track.sample.trimEnd * 100).toFixed(0)}% ${track.sample.reverse ? "· reversed" : ""}`;
+        context.beginPath();
+        peaks.forEach((peak, index) => {
+          const x = (index / (peaks.length - 1)) * width;
+          const y = 65 + peak * 52;
+          if (index === 0) context.moveTo(x, y);
+          else context.lineTo(x, y);
+        });
+        context.stroke();
+        for (const [x, label] of [
+          [startX, "IN"],
+          [endX, "OUT"],
+        ]) {
+          context.strokeStyle = "#ffbf69";
+          context.beginPath();
+          context.moveTo(x, 0);
+          context.lineTo(x, 130);
+          context.stroke();
+          context.fillStyle = "#ffbf69";
+          context.fillText(label, x + 4, 14);
+        }
+        $("engineTrimLabel").textContent =
+          `Trim ${(track.sample.trimStart * 100).toFixed(0)}–${(track.sample.trimEnd * 100).toFixed(0)}% ${track.sample.reverse ? "· reversed" : ""}`;
       }
       function drawEngineEditor() {
         const track = selectedTrack();
         if (!track || ui.modalType !== "engine") return;
-        document.querySelectorAll("[data-knob]").forEach((canvas) => drawEngineKnob(canvas, track));
+        document
+          .querySelectorAll("[data-knob]")
+          .forEach((canvas) => drawEngineKnob(canvas, track));
         drawEngineWaveform(track);
       }
       function openEngine(track) {
         ui.selectedTrackId = track.id;
-        engine.ensure().then(() => { openModal("engine"); requestAnimationFrame(drawEngineEditor); }).catch((error) => toast(error.message, "error"));
+        engine
+          .ensure()
+          .then(() => {
+            openModal("engine");
+            requestAnimationFrame(drawEngineEditor);
+          })
+          .catch((error) => toast(error.message, "error"));
       }
       function bindEngineEvents() {
         $("modal").addEventListener("pointerdown", (event) => {
           const canvas = event.target.closest("[data-knob]");
           if (canvas) {
-            const track = selectedTrack(); const config = ENGINE_KNOBS[canvas.dataset.knob];
-            ui.engineKnobDrag = { canvas, track, config, y: event.clientY, value: config.get(track), before: clone(state) };
-            canvas.setPointerCapture(event.pointerId); event.preventDefault(); return;
+            const track = selectedTrack();
+            const config = ENGINE_KNOBS[canvas.dataset.knob];
+            ui.engineKnobDrag = {
+              canvas,
+              track,
+              config,
+              y: event.clientY,
+              value: config.get(track),
+              before: clone(state),
+            };
+            canvas.setPointerCapture(event.pointerId);
+            event.preventDefault();
+            return;
           }
           const waveform = event.target.closest("#engineWaveform");
           if (waveform) {
-            const track = selectedTrack(); const rect = waveform.getBoundingClientRect(); const x = (event.clientX - rect.left) / rect.width;
-            const startDistance = Math.abs(x - track.sample.trimStart); const endDistance = Math.abs(x - track.sample.trimEnd);
-            ui.engineTrimDrag = { track, edge: startDistance < endDistance ? "trimStart" : "trimEnd", before: clone(state) };
-            waveform.setPointerCapture(event.pointerId); event.preventDefault();
+            const track = selectedTrack();
+            const rect = waveform.getBoundingClientRect();
+            const x = (event.clientX - rect.left) / rect.width;
+            const startDistance = Math.abs(x - track.sample.trimStart);
+            const endDistance = Math.abs(x - track.sample.trimEnd);
+            ui.engineTrimDrag = {
+              track,
+              edge: startDistance < endDistance ? "trimStart" : "trimEnd",
+              before: clone(state),
+            };
+            waveform.setPointerCapture(event.pointerId);
+            event.preventDefault();
           }
         });
         $("modal").addEventListener("pointermove", (event) => {
           if (ui.engineKnobDrag) {
-            const drag = ui.engineKnobDrag; const { config, track } = drag;
+            const drag = ui.engineKnobDrag;
+            const { config, track } = drag;
             const range = config.max - config.min;
-            config.set(track, clamp(drag.value + (drag.y - event.clientY) / 150 * range, config.min, config.max));
-            engine.syncGraph(); drawEngineEditor(); markDirty();
+            config.set(
+              track,
+              clamp(
+                drag.value + ((drag.y - event.clientY) / 150) * range,
+                config.min,
+                config.max,
+              ),
+            );
+            engine.syncGraph();
+            drawEngineEditor();
+            markDirty();
           }
           if (ui.engineTrimDrag) {
-            const drag = ui.engineTrimDrag; const rect = $("engineWaveform").getBoundingClientRect(); const value = clamp((event.clientX - rect.left) / rect.width, 0, 1);
-            if (drag.edge === "trimStart") drag.track.sample.trimStart = clamp(value, 0, drag.track.sample.trimEnd - 0.05);
-            else drag.track.sample.trimEnd = clamp(value, drag.track.sample.trimStart + 0.05, 1);
-            drawEngineWaveform(drag.track); markDirty();
+            const drag = ui.engineTrimDrag;
+            const rect = $("engineWaveform").getBoundingClientRect();
+            const value = clamp((event.clientX - rect.left) / rect.width, 0, 1);
+            if (drag.edge === "trimStart")
+              drag.track.sample.trimStart = clamp(
+                value,
+                0,
+                drag.track.sample.trimEnd - 0.05,
+              );
+            else
+              drag.track.sample.trimEnd = clamp(
+                value,
+                drag.track.sample.trimStart + 0.05,
+                1,
+              );
+            drawEngineWaveform(drag.track);
+            markDirty();
           }
         });
         const endEngineDrag = () => {
-          if (ui.engineKnobDrag) { commitHistory(ui.engineKnobDrag.before, "Edit Muzuka Engine"); ui.engineKnobDrag = null; }
-          if (ui.engineTrimDrag) { commitHistory(ui.engineTrimDrag.before, "Trim sample"); ui.engineTrimDrag = null; }
+          if (ui.engineKnobDrag) {
+            commitHistory(ui.engineKnobDrag.before, "Edit Muzuka Engine");
+            ui.engineKnobDrag = null;
+          }
+          if (ui.engineTrimDrag) {
+            commitHistory(ui.engineTrimDrag.before, "Trim sample");
+            ui.engineTrimDrag = null;
+          }
         };
         $("modal").addEventListener("pointerup", endEngineDrag);
         $("modal").addEventListener("pointercancel", endEngineDrag);
         $("modal").addEventListener("input", (event) => {
-          const track = selectedTrack(); if (!track) return;
-          if (event.target.hasAttribute("data-engine-route")) { track.lfo.destination = event.target.value; engine.syncGraph(); engine.restart(); }
-          if (event.target.hasAttribute("data-engine-wave")) track.waveform = event.target.value;
+          const track = selectedTrack();
+          if (!track) return;
+          if (event.target.hasAttribute("data-engine-route")) {
+            track.lfo.destination = event.target.value;
+            engine.syncGraph();
+            engine.restart();
+          }
+          if (event.target.hasAttribute("data-engine-wave"))
+            track.waveform = event.target.value;
         });
         $("modal").addEventListener("click", (event) => {
-          const action = event.target.dataset.engineAction; const track = selectedTrack(); if (!action || !track) return;
-          if (action === "reverse") performHistory("Reverse sample", () => (track.sample.reverse = !track.sample.reverse));
-          if (action === "reset") performHistory("Reset Muzuka Engine", () => { track.adsr = { attack: 0.01, decay: 0.2, sustain: 0.7, release: 0.25 }; track.filter = { frequency: 18000, q: 0.7 }; track.lfo = { rate: 2, depth: 0, destination: "pitch" }; track.sample = { trimStart: 0, trimEnd: 1, reverse: false }; });
-          engine.syncGraph(); openModal("engine"); requestAnimationFrame(drawEngineEditor);
+          const action = event.target.dataset.engineAction;
+          const track = selectedTrack();
+          if (!action || !track) return;
+          if (action === "reverse")
+            performHistory(
+              "Reverse sample",
+              () => (track.sample.reverse = !track.sample.reverse),
+            );
+          if (action === "reset")
+            performHistory("Reset Muzuka Engine", () => {
+              track.adsr = {
+                attack: 0.01,
+                decay: 0.2,
+                sustain: 0.7,
+                release: 0.25,
+              };
+              track.filter = { frequency: 18000, q: 0.7 };
+              track.lfo = { rate: 2, depth: 0, destination: "pitch" };
+              track.sample = { trimStart: 0, trimEnd: 1, reverse: false };
+            });
+          engine.syncGraph();
+          openModal("engine");
+          requestAnimationFrame(drawEngineEditor);
         });
       }
-      const loudnessState = { blocks: [], lastBlock: 0, peak: 0, integrated: -70, momentary: -70 };
+      const loudnessState = {
+        blocks: [],
+        lastBlock: 0,
+        peak: 0,
+        integrated: -70,
+        momentary: -70,
+      };
       function normalizeMastering(raw) {
         return {
           width: clamp(Number(raw?.width ?? 1), 0, 2),
-          style: ["clean", "warm", "club"].includes(raw?.style) ? raw.style : "clean",
+          style: ["clean", "warm", "club"].includes(raw?.style)
+            ? raw.style
+            : "clean",
           threshold: clamp(Number(raw?.threshold ?? -3), -12, 0),
           ceiling: clamp(Number(raw?.ceiling ?? 0.89), 0.5, 1),
           release: clamp(Number(raw?.release ?? 0.08), 0.01, 1),
@@ -6841,7 +7379,7 @@
       function makeBrickwallCurve(ceiling) {
         const curve = new Float32Array(4096);
         for (let index = 0; index < curve.length; index++) {
-          const value = index * 2 / (curve.length - 1) - 1;
+          const value = (index * 2) / (curve.length - 1) - 1;
           curve[index] = clamp(value, -ceiling, ceiling);
         }
         return curve;
@@ -6857,52 +7395,135 @@
         const rightMid = context.createGain();
         const leftSide = context.createGain();
         const rightSide = context.createGain();
-        leftMid.gain.value = 0.5; rightMid.gain.value = 0.5; leftSide.gain.value = 0.5; rightSide.gain.value = -0.5; sideInvert.gain.value = -1;
+        leftMid.gain.value = 0.5;
+        rightMid.gain.value = 0.5;
+        leftSide.gain.value = 0.5;
+        rightSide.gain.value = -0.5;
+        sideInvert.gain.value = -1;
         masterGain.connect(splitter);
-        splitter.connect(leftMid, 0); leftMid.connect(midSum);
-        splitter.connect(rightMid, 1); rightMid.connect(midSum);
-        midSum.connect(merger, 0, 0); midSum.connect(merger, 0, 1);
-        splitter.connect(leftSide, 0); leftSide.connect(sideSum);
-        splitter.connect(rightSide, 1); rightSide.connect(sideSum);
-        sideSum.connect(width); width.connect(merger, 0, 0); width.connect(sideInvert); sideInvert.connect(merger, 0, 1);
-        const eqLow = context.createBiquadFilter(); const eqMid = context.createBiquadFilter(); const eqHigh = context.createBiquadFilter();
-        eqLow.type = "lowshelf"; eqMid.type = "peaking"; eqHigh.type = "highshelf";
-        merger.connect(eqLow); eqLow.connect(eqMid); eqMid.connect(eqHigh);
+        splitter.connect(leftMid, 0);
+        leftMid.connect(midSum);
+        splitter.connect(rightMid, 1);
+        rightMid.connect(midSum);
+        midSum.connect(merger, 0, 0);
+        midSum.connect(merger, 0, 1);
+        splitter.connect(leftSide, 0);
+        leftSide.connect(sideSum);
+        splitter.connect(rightSide, 1);
+        rightSide.connect(sideSum);
+        sideSum.connect(width);
+        width.connect(merger, 0, 0);
+        width.connect(sideInvert);
+        sideInvert.connect(merger, 0, 1);
+        const eqLow = context.createBiquadFilter();
+        const eqMid = context.createBiquadFilter();
+        const eqHigh = context.createBiquadFilter();
+        eqLow.type = "lowshelf";
+        eqMid.type = "peaking";
+        eqHigh.type = "highshelf";
+        merger.connect(eqLow);
+        eqLow.connect(eqMid);
+        eqMid.connect(eqHigh);
         const masterLimiter = context.createDynamicsCompressor();
         const masterBrickwall = context.createWaveShaper();
         const masterAnalyser = context.createAnalyser();
         masterBrickwall.oversample = "4x";
-        eqHigh.connect(masterLimiter); masterLimiter.connect(masterBrickwall); masterBrickwall.connect(masterAnalyser); masterAnalyser.connect(context.destination);
-        masterAnalyser.fftSize = 2048; masterAnalyser.smoothingTimeConstant = 0.72;
+        eqHigh.connect(masterLimiter);
+        masterLimiter.connect(masterBrickwall);
+        masterBrickwall.connect(masterAnalyser);
+        masterAnalyser.connect(context.destination);
+        masterAnalyser.fftSize = 2048;
+        masterAnalyser.smoothingTimeConstant = 0.72;
         const loudnessSplitter = context.createChannelSplitter(2);
         const loudnessAnalysers = [];
         masterBrickwall.connect(loudnessSplitter);
         for (let channel = 0; channel < 2; channel++) {
-          const shelf = context.createBiquadFilter(); const highPass = context.createBiquadFilter(); const analyser = context.createAnalyser();
-          shelf.type = "highshelf"; shelf.frequency.value = 1500; shelf.gain.value = 4;
-          highPass.type = "highpass"; highPass.frequency.value = 38; highPass.Q.value = 0.5;
+          const shelf = context.createBiquadFilter();
+          const highPass = context.createBiquadFilter();
+          const analyser = context.createAnalyser();
+          shelf.type = "highshelf";
+          shelf.frequency.value = 1500;
+          shelf.gain.value = 4;
+          highPass.type = "highpass";
+          highPass.frequency.value = 38;
+          highPass.Q.value = 0.5;
           analyser.fftSize = 2048;
-          loudnessSplitter.connect(shelf, channel); shelf.connect(highPass); highPass.connect(analyser); loudnessAnalysers.push(analyser);
+          loudnessSplitter.connect(shelf, channel);
+          shelf.connect(highPass);
+          highPass.connect(analyser);
+          loudnessAnalysers.push(analyser);
         }
-        const graph = { masterLimiter, masterBrickwall, masterAnalyser, masterWidth: width, eqLow, eqMid, eqHigh, loudnessAnalysers, brickwallCeiling: -1, masteringStyle: null };
+        const graph = {
+          masterLimiter,
+          masterBrickwall,
+          masterAnalyser,
+          masterWidth: width,
+          eqLow,
+          eqMid,
+          eqHigh,
+          loudnessAnalysers,
+          brickwallCeiling: -1,
+          masteringStyle: null,
+        };
         applyMasteringNodes(context, graph, project);
         return graph;
       }
       function applyMasteringNodes(context, graph, project) {
         const mastering = normalizeMastering(project.mastering);
-        const offline = typeof OfflineAudioContext !== "undefined" && context instanceof OfflineAudioContext;
-        const set = (param, value) => { if (offline) param.setValueAtTime(value, context.currentTime); else param.setTargetAtTime(value, context.currentTime, 0.015); };
+        const offline =
+          typeof OfflineAudioContext !== "undefined" &&
+          context instanceof OfflineAudioContext;
+        const set = (param, value) => {
+          if (offline) param.setValueAtTime(value, context.currentTime);
+          else param.setTargetAtTime(value, context.currentTime, 0.015);
+        };
         set(graph.masterWidth.gain, mastering.width);
         const presets = {
-          clean: { low: 0, mid: 0, high: 0, lowFreq: 120, midFreq: 1000, highFreq: 8000, q: 0.7 },
-          warm: { low: 3, mid: -1.5, high: -2, lowFreq: 180, midFreq: 900, highFreq: 9000, q: 0.6 },
-          club: { low: 4, mid: 2.5, high: 3, lowFreq: 100, midFreq: 2500, highFreq: 10000, q: 0.9 },
+          clean: {
+            low: 0,
+            mid: 0,
+            high: 0,
+            lowFreq: 120,
+            midFreq: 1000,
+            highFreq: 8000,
+            q: 0.7,
+          },
+          warm: {
+            low: 3,
+            mid: -1.5,
+            high: -2,
+            lowFreq: 180,
+            midFreq: 900,
+            highFreq: 9000,
+            q: 0.6,
+          },
+          club: {
+            low: 4,
+            mid: 2.5,
+            high: 3,
+            lowFreq: 100,
+            midFreq: 2500,
+            highFreq: 10000,
+            q: 0.9,
+          },
         };
         const preset = presets[mastering.style];
-        set(graph.eqLow.gain, preset.low); set(graph.eqMid.gain, preset.mid); set(graph.eqHigh.gain, preset.high);
-        set(graph.eqLow.frequency, preset.lowFreq); set(graph.eqMid.frequency, preset.midFreq); set(graph.eqHigh.frequency, preset.highFreq); set(graph.eqMid.Q, preset.q);
-        set(graph.masterLimiter.threshold, mastering.threshold); set(graph.masterLimiter.knee, 0); set(graph.masterLimiter.ratio, 20); set(graph.masterLimiter.attack, 0.001); set(graph.masterLimiter.release, mastering.release);
-        if (Math.abs(graph.brickwallCeiling - mastering.ceiling) > 0.0001) { graph.masterBrickwall.curve = makeBrickwallCurve(mastering.ceiling); graph.brickwallCeiling = mastering.ceiling; }
+        set(graph.eqLow.gain, preset.low);
+        set(graph.eqMid.gain, preset.mid);
+        set(graph.eqHigh.gain, preset.high);
+        set(graph.eqLow.frequency, preset.lowFreq);
+        set(graph.eqMid.frequency, preset.midFreq);
+        set(graph.eqHigh.frequency, preset.highFreq);
+        set(graph.eqMid.Q, preset.q);
+        set(graph.masterLimiter.threshold, mastering.threshold);
+        set(graph.masterLimiter.knee, 0);
+        set(graph.masterLimiter.ratio, 20);
+        set(graph.masterLimiter.attack, 0.001);
+        set(graph.masterLimiter.release, mastering.release);
+        if (Math.abs(graph.brickwallCeiling - mastering.ceiling) > 0.0001) {
+          graph.masterBrickwall.curve = makeBrickwallCurve(mastering.ceiling);
+          graph.brickwallCeiling = mastering.ceiling;
+        }
         graph.masteringStyle = mastering.style;
       }
       function renderMasteringControls() {
@@ -6912,54 +7533,617 @@
       function updateLoudness() {
         if (!engine.context || !engine.graph?.loudnessAnalysers) return;
         const now = engine.context.currentTime;
-        const arrays = engine.graph.loudnessAnalysers.map((analyser) => new Float32Array(analyser.fftSize));
-        let energy = 0; let peak = 0;
+        const arrays = engine.graph.loudnessAnalysers.map(
+          (analyser) => new Float32Array(analyser.fftSize),
+        );
+        let energy = 0;
+        let peak = 0;
         const peakArray = new Float32Array(engine.graph.masterAnalyser.fftSize);
         engine.graph.masterAnalyser.getFloatTimeDomainData(peakArray);
         for (const sample of peakArray) peak = Math.max(peak, Math.abs(sample));
         engine.graph.loudnessAnalysers.forEach((analyser, channel) => {
           analyser.getFloatTimeDomainData(arrays[channel]);
           let channelEnergy = 0;
-          for (const sample of arrays[channel]) channelEnergy += sample * sample;
+          for (const sample of arrays[channel])
+            channelEnergy += sample * sample;
           energy += channelEnergy / arrays[channel].length;
         });
         energy /= 2;
         loudnessState.peak = Math.max(loudnessState.peak, peak);
         if (now - loudnessState.lastBlock >= 0.4) {
           loudnessState.lastBlock = now;
-          loudnessState.momentary = energy > 0 ? -0.691 + 10 * Math.log10(energy) : -70;
-          loudnessState.blocks.push({ energy, loudness: loudnessState.momentary });
+          loudnessState.momentary =
+            energy > 0 ? -0.691 + 10 * Math.log10(energy) : -70;
+          loudnessState.blocks.push({
+            energy,
+            loudness: loudnessState.momentary,
+          });
           if (loudnessState.blocks.length > 300) loudnessState.blocks.shift();
-          const audible = loudnessState.blocks.filter((block) => block.loudness > -70);
+          const audible = loudnessState.blocks.filter(
+            (block) => block.loudness > -70,
+          );
           if (audible.length) {
-            const mean = audible.reduce((sum, block) => sum + block.energy, 0) / audible.length;
+            const mean =
+              audible.reduce((sum, block) => sum + block.energy, 0) /
+              audible.length;
             const relative = -0.691 + 10 * Math.log10(mean) - 10;
             const gated = audible.filter((block) => block.loudness > relative);
-            const energyMean = gated.reduce((sum, block) => sum + block.energy, 0) / gated.length;
+            const energyMean =
+              gated.reduce((sum, block) => sum + block.energy, 0) /
+              gated.length;
             loudnessState.integrated = -0.691 + 10 * Math.log10(energyMean);
           }
         }
-        const lufs = $("lufsValue"); const peakLabel = $("peakValue");
-        if (lufs) lufs.textContent = `${loudnessState.integrated <= -70 ? "−∞" : loudnessState.integrated.toFixed(1)} LUFS`;
-        if (peakLabel) peakLabel.textContent = `${loudnessState.peak > 0 ? (20 * Math.log10(loudnessState.peak)).toFixed(1) : "−∞"} dBFS`;
+        const lufs = $("lufsValue");
+        const peakLabel = $("peakValue");
+        if (lufs)
+          lufs.textContent = `${loudnessState.integrated <= -70 ? "−∞" : loudnessState.integrated.toFixed(1)} LUFS`;
+        if (peakLabel)
+          peakLabel.textContent = `${loudnessState.peak > 0 ? (20 * Math.log10(loudnessState.peak)).toFixed(1) : "−∞"} dBFS`;
         const fill = $("loudnessFill");
-        if (fill) fill.style.transform = `scaleX(${clamp((loudnessState.momentary + 60) / 60, 0, 1)})`;
+        if (fill)
+          fill.style.transform = `scaleX(${clamp((loudnessState.momentary + 60) / 60, 0, 1)})`;
       }
       function bindMasteringEvents() {
         $("mixerStrips").addEventListener("input", (event) => {
           const field = event.target.dataset.mastering;
           if (!field) return;
-          state.mastering = normalizeMastering({ ...state.mastering, [field]: event.target.type === "range" ? Number(event.target.value) : event.target.value });
+          state.mastering = normalizeMastering({
+            ...state.mastering,
+            [field]:
+              event.target.type === "range"
+                ? Number(event.target.value)
+                : event.target.value,
+          });
           engine.syncGraph();
         });
         $("mixerStrips").addEventListener("click", (event) => {
           if (!event.target.hasAttribute("data-mastering-reset")) return;
-          loudnessState.blocks = []; loudnessState.peak = 0; loudnessState.integrated = -70; loudnessState.momentary = -70; loudnessState.lastBlock = engine.context?.currentTime || 0;
+          loudnessState.blocks = [];
+          loudnessState.peak = 0;
+          loudnessState.integrated = -70;
+          loudnessState.momentary = -70;
+          loudnessState.lastBlock = engine.context?.currentTime || 0;
         });
       }
       function bindStage3Events() {
         bindEngineEvents();
         bindMasteringEvents();
+        bindFlexSessionEvents();
+        bindPersistenceEvents();
+      }
+      function flexControls(region) {
+        return `<span class="editor-separator"></span><label class="field">Flex / Follow Tempo<input data-editor="flex" type="checkbox" ${region.flex ? "checked" : ""}></label><label class="field">Source BPM<input data-editor="sourceBpm" type="number" min="60" max="200" value="${region.sourceBpm || 120}"></label><label class="field">Transpose<input data-editor="transpose" type="number" min="-12" max="12" step="1" value="${region.transpose || 0}"></label><label class="field">Fade In<input data-editor="fadeIn" type="number" min="0" step="0.25" value="${region.fadeIn || 0}"></label><label class="field">Fade Out<input data-editor="fadeOut" type="number" min="0" step="0.25" value="${region.fadeOut || 0}"></label>`;
+      }
+      function toggleRegionFlex(region, enabled) {
+        region.flex = enabled;
+        if (enabled && region.assetId) {
+          region.sourceBpm = state.bpm;
+          if (region.sourceDuration)
+            region.length = Math.max(
+              0.25,
+              (region.sourceDuration * region.sourceBpm) / 60,
+            );
+        }
+        markDirty();
+      }
+      function drawAudioFades(context, region, x, y, width, height) {
+        const fadeInWidth =
+          clamp((region.fadeIn || 0) / region.length, 0, 0.5) * width;
+        const fadeOutWidth =
+          clamp((region.fadeOut || 0) / region.length, 0, 0.5) * width;
+        context.fillStyle = "#080b12aa";
+        context.beginPath();
+        context.moveTo(x, y + height);
+        context.lineTo(x, y);
+        context.lineTo(x + fadeInWidth, y);
+        context.closePath();
+        context.fill();
+        context.beginPath();
+        context.moveTo(x + width, y + height);
+        context.lineTo(x + width, y);
+        context.lineTo(x + width - fadeOutWidth, y);
+        context.closePath();
+        context.fill();
+        context.strokeStyle = "#ffbf69";
+        context.lineWidth = 1.5;
+        context.beginPath();
+        context.moveTo(x, y + height);
+        context.lineTo(x + fadeInWidth, y);
+        context.moveTo(x + width - fadeOutWidth, y);
+        context.lineTo(x + width, y + height);
+        context.stroke();
+        for (const handleX of [
+          x + Math.max(5, fadeInWidth),
+          x + width - Math.max(5, fadeOutWidth),
+        ]) {
+          context.fillStyle = "#ffbf69";
+          context.beginPath();
+          context.arc(handleX, y + 6, 3.5, 0, Math.PI * 2);
+          context.fill();
+        }
+      }
+      function audioFadeMode(region, point, x, y, width) {
+        if (region.type !== "audio" || point.y > y + 15) return null;
+        const fadeInX =
+          x +
+          Math.max(
+            5,
+            clamp((region.fadeIn || 0) / region.length, 0, 0.5) * width,
+          );
+        const fadeOutX =
+          x +
+          width -
+          Math.max(
+            5,
+            clamp((region.fadeOut || 0) / region.length, 0, 0.5) * width,
+          );
+        if (Math.abs(point.x - fadeInX) < 8) return "fade-in";
+        if (Math.abs(point.x - fadeOutX) < 8) return "fade-out";
+        return null;
+      }
+      function grooveControls(track) {
+        return `<span class="editor-separator"></span><label class="field">Swing %<input data-editor="swing" type="range" min="0" max="60" step="1" value="${track.groove.swing * 100}"></label><label class="field">Humanize<input data-editor="humanize" type="range" min="0" max="1" step="0.01" value="${track.groove.humanize}"></label>`;
+      }
+      function applyGroove(events, track, region) {
+        const swing = track.groove?.swing || 0;
+        const humanize = track.groove?.humanize || 0;
+        return events.map((event, index) => {
+          let start = event.start;
+          if (swing && Math.floor(start / 0.5) % 2 === 1) start += swing * 0.25;
+          let velocity = event.note.velocity;
+          if (humanize) {
+            const random = randomGenerator(
+              hashString(`${region.id}:${event.note.id}:${index}`),
+            );
+            start += (random() - 0.5) * 0.06 * humanize;
+            velocity *= 1 + (random() - 0.5) * 0.5 * humanize;
+          }
+          return {
+            ...event,
+            start: Math.max(0, start),
+            note: { ...event.note, velocity: clamp(velocity, 0.05, 1) },
+          };
+        });
+      }
+      const SESSION_GENRES = ["Lo-Fi", "House", "Trap", "Synthwave", "Funk"];
+      function sessionModalHtml() {
+        return `<button class="icon-button modal-close" data-close-modal>×</button><h2>Smart Session Player</h2><p>Generate an expressive MIDI region with genre-aware rhythm, harmony, velocity, and fills.</p><div class="session-grid"><label class="field">Genre<select id="sessionGenre">${SESSION_GENRES.map((genre) => `<option>${genre}</option>`).join("")}</select></label><label class="field">Part<select id="sessionType"><option value="drums">Drums</option><option value="bass">Bassline</option><option value="chords">Chord Progression</option></select></label><label class="field">Bars<input id="sessionBars" type="number" min="1" max="4" value="2"></label><label class="field">Root<select id="sessionRoot">${SCALE_ROOTS.map((root, index) => `<option value="${index}">${root}</option>`).join("")}</select></label><label class="field">Complexity <span id="sessionComplexityValue">50%</span><input id="sessionComplexity" type="range" min="0" max="1" step="0.01" value="0.5"></label><div class="session-fill"><canvas id="sessionFillKnob" width="84" height="84"></canvas><span>Fill Frequency</span><strong id="sessionFillValue">35%</strong></div></div><div class="engine-route"><button class="tool-button accent" data-session-action="generate">Generate Region</button><span class="tool-label">Adds to a compatible selected track or creates a new one</span></div>`;
+      }
+      function drawSessionFillKnob() {
+        const canvas = $("sessionFillKnob");
+        if (!canvas) return;
+        const context = canvas.getContext("2d");
+        const amount = ui.sessionFill ?? 0.35;
+        const angle = Math.PI * 0.75 + Math.PI * 1.5 * amount;
+        context.clearRect(0, 0, 84, 84);
+        context.lineWidth = 6;
+        context.lineCap = "round";
+        context.strokeStyle = "#303949";
+        context.beginPath();
+        context.arc(42, 42, 29, Math.PI * 0.75, Math.PI * 2.25);
+        context.stroke();
+        context.strokeStyle = "#b9a0ff";
+        context.beginPath();
+        context.arc(42, 42, 29, Math.PI * 0.75, angle);
+        context.stroke();
+        context.strokeStyle = "white";
+        context.lineWidth = 2;
+        context.beginPath();
+        context.moveTo(42, 42);
+        context.lineTo(42 + Math.cos(angle) * 22, 42 + Math.sin(angle) * 22);
+        context.stroke();
+        $("sessionFillValue").textContent = `${Math.round(amount * 100)}%`;
+      }
+      function generateSessionRegion(options, seed = Date.now()) {
+        const bars = clamp(Math.round(options.bars || 2), 1, 4);
+        const length = bars * barBeats();
+        const region = makeRegion("midi", snapValue(ui.currentBeat), length);
+        const random = randomGenerator(
+          hashString(`${options.genre}:${options.type}:${seed}`),
+        );
+        const complexity = clamp(options.complexity ?? 0.5, 0, 1);
+        const fill = clamp(options.fill ?? 0.35, 0, 1);
+        const root = options.root || 0;
+        if (options.type === "drums") {
+          const templates = {
+            "Lo-Fi": {
+              kick: [0, 7, 10],
+              snare: [4, 12],
+              hat: [0, 2, 4, 6, 8, 10, 12, 14],
+            },
+            House: { kick: [0, 4, 8, 12], snare: [4, 12], hat: [2, 6, 10, 14] },
+            Trap: {
+              kick: [0, 7, 10],
+              snare: [4, 12],
+              hat: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+            },
+            Synthwave: {
+              kick: [0, 4, 8, 12],
+              snare: [4, 12],
+              hat: [2, 6, 10, 14],
+            },
+            Funk: {
+              kick: [0, 3, 6, 10, 14],
+              snare: [4, 12],
+              hat: [0, 2, 4, 6, 8, 10, 12, 14],
+            },
+          };
+          const template = templates[options.genre] || templates["Lo-Fi"];
+          const stepBeats = barBeats() / 16;
+          for (let bar = 0; bar < bars; bar++)
+            for (let step = 0; step < 16; step++) {
+              const start = bar * barBeats() + step * stepBeats;
+              const isFill = bar === bars - 1 && step >= 12 && random() < fill;
+              if (
+                template.kick.includes(step) ||
+                (complexity > 0.65 && random() < complexity * 0.08)
+              )
+                region.notes.push(
+                  makeNote(36, start, stepBeats * 0.8, 0.75 + random() * 0.25),
+                );
+              if (template.snare.includes(step) || isFill)
+                region.notes.push(
+                  makeNote(
+                    isFill && step % 2 ? 45 : 38,
+                    start,
+                    stepBeats * 0.8,
+                    0.55 + random() * 0.4,
+                  ),
+                );
+              if (
+                template.hat.includes(step) ||
+                (complexity > 0.4 && random() < complexity * 0.35)
+              )
+                region.notes.push(
+                  makeNote(
+                    42,
+                    start,
+                    stepBeats * 0.55,
+                    0.25 + random() * 0.45 + complexity * 0.15,
+                  ),
+                );
+              if (isFill && random() < 0.5)
+                region.notes.push(
+                  makeNote(39, start, stepBeats * 0.7, 0.4 + random() * 0.4),
+                );
+            }
+        } else if (options.type === "bass") {
+          const patterns = {
+            "Lo-Fi": [0, 0, 3, 4],
+            House: [0, 0, 4, 4],
+            Trap: [0, 0, 5, 3],
+            Synthwave: [0, 3, 4, 5],
+            Funk: [0, 2, 3, 5],
+          };
+          const degrees = patterns[options.genre] || patterns["Lo-Fi"];
+          for (let bar = 0; bar < bars; bar++)
+            for (let step = 0; step < 8; step++) {
+              if (step % 2 && random() > 0.45 + complexity * 0.5) continue;
+              const degree = degrees[(step + bar) % degrees.length];
+              const start = bar * barBeats() + (step * barBeats()) / 8;
+              region.notes.push(
+                makeNote(
+                  36 + root + degree,
+                  start,
+                  (barBeats() / 8) * (0.65 + random() * 0.3),
+                  0.55 + random() * 0.35 + complexity * 0.1,
+                ),
+              );
+            }
+        } else {
+          const progressions = {
+            "Lo-Fi": [
+              [0, 3, 7, 10],
+              [5, 8, 12, 15],
+              [3, 7, 10, 14],
+              [4, 7, 11, 14],
+            ],
+            House: [
+              [0, 3, 7],
+              [5, 8, 12],
+              [3, 7, 10],
+              [4, 7, 11],
+            ],
+            Trap: [
+              [0, 3, 7, 10],
+              [0, 3, 7, 10],
+              [5, 8, 12, 15],
+              [3, 7, 10, 14],
+            ],
+            Synthwave: [
+              [0, 3, 7],
+              [4, 7, 11],
+              [5, 8, 12],
+              [3, 7, 10],
+            ],
+            Funk: [
+              [0, 3, 7, 10],
+              [2, 5, 9, 12],
+              [0, 3, 7, 10],
+              [4, 7, 11, 14],
+            ],
+          };
+          const progression =
+            progressions[options.genre] || progressions["Lo-Fi"];
+          for (let bar = 0; bar < bars; bar++) {
+            const chord = progression[bar % progression.length];
+            chord.forEach((interval, index) =>
+              region.notes.push(
+                makeNote(
+                  48 +
+                    root +
+                    interval +
+                    (complexity > 0.7 && index === chord.length - 1 ? 12 : 0),
+                  bar * barBeats(),
+                  barBeats() * 0.92,
+                  0.45 + random() * 0.25 + complexity * 0.15,
+                ),
+              ),
+            );
+          }
+        }
+        region.name = `${options.genre} ${options.type === "drums" ? "Drums" : options.type === "bass" ? "Bass" : "Chords"}`;
+        return region;
+      }
+      function generateSessionIntoTrack() {
+        const options = {
+          genre: $("sessionGenre").value,
+          type: $("sessionType").value,
+          bars: Number($("sessionBars").value),
+          root: Number($("sessionRoot").value),
+          complexity: Number($("sessionComplexity").value),
+          fill: ui.sessionFill ?? 0.35,
+        };
+        performHistory("Generate Session Player", () => {
+          let track = selectedTrack();
+          if (options.type === "drums" && track?.type !== "drum") {
+            track = defaultTrack("drum", state.tracks.length);
+            track.name = `${options.genre} Session Drums`;
+            state.tracks.push(track);
+          }
+          if (
+            options.type !== "drums" &&
+            (!track || track.type === "drum" || track.type === "audio")
+          ) {
+            track = defaultTrack("synth", state.tracks.length);
+            track.name = `${options.genre} Session ${options.type === "bass" ? "Bass" : "Chords"}`;
+            track.instrument = options.type === "bass" ? "bass" : "pad";
+            state.tracks.push(track);
+          }
+          if (options.type !== "drums" && options.type === "bass")
+            track.instrument = "bass";
+          if (options.type !== "drums" && options.type === "chords")
+            track.instrument = "pad";
+          const region = generateSessionRegion(options);
+          track.regions.push(region);
+          ui.selectedTrackId = track.id;
+          ui.selectedRegionId = region.id;
+        });
+        engine.syncGraph();
+        closeModal();
+        renderAll();
+        toast("Session Player region generated");
+      }
+      function bindFlexSessionEvents() {
+        $("sessionBtn").addEventListener("click", () => openModal("session"));
+        $("modal").addEventListener("input", (event) => {
+          if (event.target.id === "sessionComplexity")
+            $("sessionComplexityValue").textContent =
+              `${Math.round(Number(event.target.value) * 100)}%`;
+        });
+        $("modal").addEventListener("pointerdown", (event) => {
+          if (event.target.id !== "sessionFillKnob") return;
+          ui.sessionFillDrag = {
+            y: event.clientY,
+            value: ui.sessionFill ?? 0.35,
+          };
+          event.target.setPointerCapture(event.pointerId);
+          event.preventDefault();
+        });
+        $("modal").addEventListener("pointermove", (event) => {
+          if (!ui.sessionFillDrag) return;
+          ui.sessionFill = clamp(
+            ui.sessionFillDrag.value +
+              (ui.sessionFillDrag.y - event.clientY) / 120,
+            0,
+            1,
+          );
+          drawSessionFillKnob();
+        });
+        $("modal").addEventListener(
+          "pointerup",
+          () => (ui.sessionFillDrag = null),
+        );
+        $("modal").addEventListener("click", (event) => {
+          if (event.target.dataset.sessionAction === "generate")
+            generateSessionIntoTrack();
+        });
+      }
+      let persistenceReady = false;
+      let persistenceDBPromise = null;
+      let autoSaveTimer = null;
+      let autoSaveChain = Promise.resolve();
+      function openPersistenceDB() {
+        if (persistenceDBPromise) return persistenceDBPromise;
+        persistenceDBPromise = new Promise((resolve, reject) => {
+          if (!window.indexedDB) {
+            reject(new Error("IndexedDB is unavailable"));
+            return;
+          }
+          const request = indexedDB.open("MuzukaStudio", 1);
+          request.onupgradeneeded = () => {
+            if (!request.result.objectStoreNames.contains("projects"))
+              request.result.createObjectStore("projects", { keyPath: "id" });
+          };
+          request.onsuccess = () => resolve(request.result);
+          request.onerror = () => reject(request.error);
+        });
+        return persistenceDBPromise;
+      }
+      function idbRequest(request) {
+        return new Promise((resolve, reject) => {
+          request.onsuccess = () => resolve(request.result);
+          request.onerror = () => reject(request.error);
+        });
+      }
+      async function saveProjectToIndexedDB() {
+        if (!persistenceReady) return;
+        const status = $("saveStatus");
+        try {
+          if (status) status.textContent = "Saving…";
+          const project = await serializeProject();
+          const db = await openPersistenceDB();
+          const transaction = db.transaction("projects", "readwrite");
+          transaction
+            .objectStore("projects")
+            .put({ id: "current", project, savedAt: Date.now() });
+          await new Promise((resolve, reject) => {
+            transaction.oncomplete = resolve;
+            transaction.onerror = () => reject(transaction.error);
+          });
+          if (status)
+            status.textContent = `Saved ${new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" })}`;
+        } catch (error) {
+          if (status) status.textContent = "Auto-save unavailable";
+          console.warn("Muzuka auto-save:", error.message);
+        }
+      }
+      function scheduleAutoSave() {
+        if (!persistenceReady) return;
+        clearTimeout(autoSaveTimer);
+        autoSaveTimer = setTimeout(() => {
+          autoSaveChain = autoSaveChain.then(saveProjectToIndexedDB);
+        }, 800);
+      }
+      async function initPersistence() {
+        try {
+          const db = await openPersistenceDB();
+          const record = await idbRequest(
+            db
+              .transaction("projects", "readonly")
+              .objectStore("projects")
+              .get("current"),
+          );
+          persistenceReady = true;
+          if (record?.project) {
+            await decodeProjectAssets(record.project);
+            applyLoadedProject(record.project);
+            if ($("saveStatus"))
+              $("saveStatus").textContent = "Auto-save restored";
+            toast("Restored your local Muzuka session");
+          } else scheduleAutoSave();
+        } catch (error) {
+          persistenceReady = true;
+          if ($("saveStatus"))
+            $("saveStatus").textContent = "Auto-save unavailable";
+          console.warn("Muzuka persistence:", error.message);
+        }
+      }
+      function stemProjectForTrack(track) {
+        const project = clone(state);
+        const stemTrack = clone(track);
+        stemTrack.mute = false;
+        stemTrack.solo = false;
+        project.tracks = [stemTrack];
+        project.masterVolume = 1;
+        project.mastering = {
+          width: 1,
+          style: "clean",
+          threshold: 0,
+          ceiling: 1,
+          release: 0.08,
+        };
+        project.metronome = false;
+        return project;
+      }
+      async function renderStem(trackId) {
+        const track = state.tracks.find((item) => item.id === trackId);
+        if (!track) throw new Error("Stem track not found");
+        const project = stemProjectForTrack(track);
+        const end = maxArrangementBeat(project);
+        const sampleRate = 44100;
+        const seconds = (end * 60) / project.bpm + 2;
+        const OfflineContext =
+          window.OfflineAudioContext || window.webkitOfflineAudioContext;
+        const offline = new OfflineContext(
+          2,
+          Math.ceil(seconds * sampleRate),
+          sampleRate,
+        );
+        const graph = createGraph(offline, project);
+        const secondsPerBeat = 60 / project.bpm;
+        scheduleAutomationSegment(offline, graph, project, 0, 0, end);
+        for (const region of project.tracks[0].regions) {
+          if (region.type === "audio")
+            playAudioRegion(
+              offline,
+              graph,
+              project,
+              project.tracks[0],
+              region,
+              region.start * secondsPerBeat,
+            );
+          else
+            for (const event of regionNoteEvents(
+              project,
+              project.tracks[0],
+              region,
+            )) {
+              const start = region.start + event.start;
+              if (start >= end) continue;
+              playNote(
+                offline,
+                graph,
+                project,
+                project.tracks[0],
+                event.note,
+                start * secondsPerBeat,
+                Math.min(event.duration, region.length - event.start),
+              );
+            }
+        }
+        return offline.startRendering();
+      }
+      async function exportStems() {
+        const button = $("stemsBtn");
+        const tracks = state.tracks.filter((track) => !track.mute);
+        if (!tracks.length) {
+          toast("No unmuted tracks to export.", "error");
+          return;
+        }
+        button.disabled = true;
+        engine.pause();
+        try {
+          for (let index = 0; index < tracks.length; index++) {
+            const track = tracks[index];
+            $("renderStatus").textContent =
+              `Stem ${index + 1}/${tracks.length} · ${track.name}`;
+            const rendered = await renderStem(track.id);
+            const filename = `${safeFilename()}-${track.name.replace(/[^a-z0-9_-]+/gi, "-").replace(/^-|-$/g, "") || index + 1}.stem.wav`;
+            downloadBlob(encodeWav(rendered), filename);
+            await new Promise((resolve) => setTimeout(resolve, 180));
+          }
+          $("renderStatus").textContent = "Stems ready";
+          toast(
+            `Exported ${tracks.length} stem${tracks.length === 1 ? "" : "s"}`,
+          );
+        } catch (error) {
+          $("renderStatus").textContent = "Stem export failed";
+          toast(`Stem export failed: ${error.message}`, "error");
+        } finally {
+          button.disabled = false;
+          setTimeout(() => ($("renderStatus").textContent = ""), 2500);
+        }
+      }
+      function bindPersistenceEvents() {
+        $("stemsBtn").addEventListener("click", exportStems);
+        document.addEventListener("visibilitychange", () => {
+          if (document.hidden && persistenceReady) {
+            clearTimeout(autoSaveTimer);
+            autoSaveChain = autoSaveChain.then(saveProjectToIndexedDB);
+          }
+        });
       }
       function applyLoadedProject(data) {
         engine.stop();
@@ -6980,10 +8164,11 @@
       bindEvents();
       bindStage2Events();
       bindStage3Events();
+      initPersistence();
       renderAll();
       requestAnimationFrame(frame);
       window.Muzuka = {
-        version: "2.0.0",
+        version: "3.0.0",
         getProject: () => clone(state),
         loadProject: (data) => {
           if (data.audioAssets?.length)
@@ -6995,6 +8180,9 @@
         renderMix,
         encodeWav,
         serializeProject,
+        renderStem,
+        exportStems,
+        saveProjectToIndexedDB,
         regionNoteEvents,
         scheduleAutomationSegment,
         undo: undoHistory,
