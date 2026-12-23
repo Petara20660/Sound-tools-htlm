@@ -1,4 +1,29 @@
 <!doctype html>
+<!--
+Muzuka · ムザカ
+Copyright (c) 2026 Muzuka contributors
+SPDX-License-Identifier: MIT
+
+MIT License
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -34,12 +59,7 @@
         background: var(--bg);
         color: var(--text);
         font:
-          12px/1.4 Inter,
-          ui-sans-serif,
-          system-ui,
-          -apple-system,
-          BlinkMacSystemFont,
-          "Segoe UI",
+          12px/1.4 system-ui,
           sans-serif;
       }
       button,
@@ -203,8 +223,6 @@
       .timecode {
         font:
           600 19px/1.2 ui-monospace,
-          SFMono-Regular,
-          Consolas,
           monospace;
         letter-spacing: 1px;
         color: var(--cyan);
@@ -219,7 +237,7 @@
       .timecode small {
         display: block;
         font:
-          8px/1.4 Inter,
+          8px/1.4 system-ui,
           sans-serif;
         color: var(--muted);
         letter-spacing: 2px;
@@ -1553,8 +1571,8 @@
             </button>
           </div>
           <div class="library-subtitle">
-            Original procedural audio · royalty-free<br />Click ▶ to preview ·
-            drag loops to timeline
+            Original procedural audio · generated locally<br />Click ▶ to
+            preview · drag loops to timeline
           </div>
           <div id="libraryList"></div>
         </aside>
@@ -1677,7 +1695,7 @@
       };
       const KITS = {
         acoustic: { name: "Acoustic Kit" },
-        808: { name: "808 Electronic Kit" },
+        808: { name: "Electronic Kit" },
         lofi: { name: "Lo-Fi Kit" },
       };
       const LOOPS = [
@@ -1699,7 +1717,7 @@
         },
         {
           id: "808-pulse",
-          name: "808 Pulse",
+          name: "Electronic Pulse",
           category: "Drum Breaks",
           beats: 8,
           color: "#ff6b7a",
@@ -2008,7 +2026,7 @@
         keys.regions.push(keysRegion);
         const drums = defaultTrack("drum", 1);
         drums.id = "track-drums";
-        drums.name = "Neon 808";
+        drums.name = "Neon Electronic";
         drums.kit = "808";
         drums.volume = 0.82;
         drums.reverb.wet = 0.07;
@@ -3828,7 +3846,7 @@
           context.fillRect(x, 0, 2, 14);
           context.fillRect(x + w - 2, 0, 2, 14);
           context.fillRect(x, 12, w, 2);
-          context.font = "9px Inter,sans-serif";
+          context.font = "9px system-ui,sans-serif";
           context.fillText("CYCLE", x + 6, 10);
         }
         state.tracks.forEach((track, trackIndex) => {
@@ -3852,7 +3870,7 @@
             context.fillStyle = track.color;
             context.fillRect(x, ry, w, 4);
             context.fillStyle = "#f2f5fa";
-            context.font = "600 10px Inter,sans-serif";
+            context.font = "600 10px system-ui,sans-serif";
             context.fillText(
               region.type === "audio"
                 ? regionDisplayName(region)
@@ -4522,7 +4540,7 @@
         context.fillStyle = "#20252f";
         context.fillRect(0, 0, width, 30);
         context.fillStyle = "#aab4c5";
-        context.font = "10px Inter,sans-serif";
+        context.font = "10px system-ui,sans-serif";
         context.fillText(
           `${track.name} · ${region.notes.length} notes`,
           keyWidth + 8,
@@ -4903,7 +4921,7 @@
               "",
             )}</div><h3>Mouse</h3><p>Drag regions to move them and their edges to resize. Drag empty instrument lanes to create a region. In the piano roll, drag empty space to draw, drag notes to move, and use the right edge to resize. Right-click notes or regions to delete.</p>`;
         else
-          modal.innerHTML = `<button class="icon-button modal-close" data-close-modal>×</button><h2>Muzuka · ムザカ</h2><p>A zero-dependency, single-file browser digital audio workstation built with the native Web Audio API.</p><h3>MIT License</h3><p>Copyright © 2026 Muzuka contributors</p><p>Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the “Software”), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:</p><p>The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.</p><p>THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</p><h3>Audio & Privacy</h3><p>All instruments, impulse responses, and loops are synthesized locally. Muzuka makes no network requests and stores no personal data. Project JSON and WAV files are created directly in your browser.</p>`;
+          modal.innerHTML = `<button class="icon-button modal-close" data-close-modal>×</button><h2>Muzuka · ムザカ</h2><p>A zero-dependency, single-file browser digital audio workstation built with the native Web Audio API.</p><h3>MIT License</h3><p>Copyright © 2026 Muzuka contributors</p><p>Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the “Software”), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:</p><p>The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.</p><p>THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</p><h3>Audio & Privacy</h3><p>Built-in instruments, impulse responses, and loops are generated locally from mathematical synthesis; no built-in audio files or external samples are included. Audio you import or record is processed locally, and you are responsible for having the rights to use it. Project data and user audio stay on this device unless you export them. Muzuka makes no network requests.</p><p>The MIT notice is embedded at the top of this file and in the accompanying LICENSE file.</p>`;
         ui.modalType = type;
         modal.classList.toggle("engine-modal", type === "engine");
         $("modalBackdrop").hidden = false;
@@ -6564,7 +6582,7 @@
         context.lineTo(width, laneY + 0.5);
         context.stroke();
         context.fillStyle = "#7f8ba1";
-        context.font = "8px Inter,sans-serif";
+        context.font = "8px system-ui,sans-serif";
         const label =
           parameter === "filter" ? "LOW-PASS" : parameter.toUpperCase();
         context.fillText(label, 6, laneY + 9);
@@ -7613,7 +7631,7 @@
         bindPersistenceEvents();
       }
       function flexControls(region) {
-        return `<span class="editor-separator"></span><label class="field">Flex / Follow Tempo<input data-editor="flex" type="checkbox" ${region.flex ? "checked" : ""}></label><label class="field">Source BPM<input data-editor="sourceBpm" type="number" min="60" max="200" value="${region.sourceBpm || 120}"></label><label class="field">Transpose<input data-editor="transpose" type="number" min="-12" max="12" step="1" value="${region.transpose || 0}"></label><label class="field">Fade In<input data-editor="fadeIn" type="number" min="0" step="0.25" value="${region.fadeIn || 0}"></label><label class="field">Fade Out<input data-editor="fadeOut" type="number" min="0" step="0.25" value="${region.fadeOut || 0}"></label>`;
+        return `<span class="editor-separator"></span><label class="field">Tempo Fit / Follow Tempo<input data-editor="flex" type="checkbox" ${region.flex ? "checked" : ""}></label><label class="field">Source BPM<input data-editor="sourceBpm" type="number" min="60" max="200" value="${region.sourceBpm || 120}"></label><label class="field">Transpose<input data-editor="transpose" type="number" min="-12" max="12" step="1" value="${region.transpose || 0}"></label><label class="field">Fade In<input data-editor="fadeIn" type="number" min="0" step="0.25" value="${region.fadeIn || 0}"></label><label class="field">Fade Out<input data-editor="fadeOut" type="number" min="0" step="0.25" value="${region.fadeOut || 0}"></label>`;
       }
       function toggleRegionFlex(region, enabled) {
         region.flex = enabled;

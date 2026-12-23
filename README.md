@@ -8,7 +8,7 @@ Muzuka is a zero-dependency, single-file browser digital audio workstation built
 - Synth, drum-machine, and audio tracks with mute, solo, volume, pan, and record arming
 - Canvas arrangement with snapping, zooming, region drawing, moving, resizing, splitting, deletion, and drag-and-drop audio loops
 - Piano roll with scale and quantize snapping, note drawing/moving/resizing, and velocity editing
-- Sixteen-step drum sequencer with Acoustic, 808, and Lo-Fi kits
+- Sixteen-step drum sequencer with Acoustic, Electronic, and Lo-Fi kits
 - Polyphonic ADSR synth plus procedural multi-velocity piano, electric piano, bass, pad, pluck, guitar, and strings
 - Procedural drum breaks, basslines, melodies, FX, and one-shot browser with previews
 - Per-track three-band EQ, low-pass filter, delay, generated-impulse reverb, peak meters, and master limiting
@@ -28,7 +28,7 @@ Muzuka is a zero-dependency, single-file browser digital audio workstation built
 
 - **Muzuka Engine:** open the ◈ track-header button for rotary ADSR, filter, and LFO controls. Route LFO to pitch or filter, and edit sample trim/reverse on an interactive waveform. Processing applies to live voices and offline renders.
 - **Mastering Assistant:** mid/side stereo width using ChannelSplitter/ChannelMerger, Clean/Warm Analog/Club Punch EQ styles, fast compression with a hard brickwall ceiling, and stereo K-weighted LUFS plus true-peak metering.
-- **Flex Mode:** follow project tempo from a source BPM, transpose audio by ±12 semitones, and drag region fade-in/fade-out handles. Gain envelopes are shared by live playback and bounce.
+- **Tempo Fit:** follow project tempo from a source BPM, transpose audio by ±12 semitones, and drag region fade-in/fade-out handles. Gain envelopes are shared by live playback and bounce.
 - **Smart Session Player:** generate Lo-Fi, House, Trap, Synthwave, or Funk drums, basslines, and chord progressions with complexity and fill controls. Piano Roll swing and humanize add deterministic organic timing and velocity variation.
 - **Local persistence:** debounced IndexedDB auto-save restores the full project, Engine/mastering settings, and imported or recorded audio after reload. No audio leaves the device.
 - **Stem export:** render every unmuted track independently through `OfflineAudioContext` and download individual stereo WAV stems.
@@ -56,9 +56,9 @@ Drag empty instrument lanes to create regions. Drag region edges to resize. In t
 
 ## Contributing
 
-All HTML, CSS, and JavaScript lives in `index.html`. Project normalization, procedural synthesis, audio-graph construction, scheduling, automation, MIDI FX, the Muzuka Engine, mastering, Flex processing, Session Players, canvas rendering, editors, mixer UI, history, local assets, microphone capture, IndexedDB persistence, stem rendering, and WAV encoding are separate function groups. `window.Muzuka` exposes project loading, offline master/stem rendering, serialization, automation/event helpers, history, local assets, persistence, the microphone recorder, and the audio engine for debugging and extension.
+All HTML, CSS, and JavaScript lives in `index.html`. Project normalization, procedural synthesis, audio-graph construction, scheduling, automation, MIDI FX, the Muzuka Engine, mastering, tempo-fit processing, Session Players, canvas rendering, editors, mixer UI, history, local assets, microphone capture, IndexedDB persistence, stem rendering, and WAV encoding are separate function groups. `window.Muzuka` exposes project loading, offline master/stem rendering, serialization, automation/event helpers, history, local assets, persistence, the microphone recorder, and the audio engine for debugging and extension.
 
-Audio is synthesized or processed locally. Muzuka makes no network requests and collects no personal data. Microphone audio remains on the device unless you explicitly export it.
+Built-in instruments, impulse responses, and loops are synthesized locally from mathematical algorithms; no built-in audio files or external samples are included. Audio is synthesized or processed locally, and Muzuka makes no network requests. Microphone audio and imported audio remain on the device unless you explicitly export them. You are responsible for ensuring that you have the necessary rights to any audio you import or record.
 
 ## License
 
