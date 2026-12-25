@@ -2801,6 +2801,178 @@ SOFTWARE.
           animation-iteration-count: 1 !important;
         }
       }
+      .tour-layer {
+        position: fixed;
+        inset: 0;
+        z-index: 180;
+        pointer-events: none;
+      }
+      .tour-layer[hidden],
+      .tour-prompt[hidden] {
+        display: none !important;
+      }
+      .tour-spotlight {
+        position: fixed;
+        box-sizing: border-box;
+        border: 2px solid var(--site-cyan);
+        border-radius: 10px;
+        box-shadow:
+          0 0 0 9999px rgba(3, 7, 18, 0.76),
+          0 0 24px rgba(85, 230, 255, 0.42);
+        transition:
+          top 160ms ease,
+          left 160ms ease,
+          width 160ms ease,
+          height 160ms ease;
+      }
+      .tour-tooltip {
+        position: fixed;
+        box-sizing: border-box;
+        width: min(370px, calc(100vw - 24px));
+        padding: 17px;
+        border: 1px solid #3d5266;
+        border-radius: 13px;
+        outline: none;
+        background: rgba(15, 23, 34, 0.98);
+        box-shadow: 0 18px 55px #000a;
+        color: var(--site-text);
+        pointer-events: auto;
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+      }
+      .tour-tooltip-header,
+      .tour-tooltip-actions,
+      .tour-prompt-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .tour-tooltip-header {
+        justify-content: space-between;
+        margin-bottom: 8px;
+      }
+      .tour-step-label {
+        color: var(--site-cyan);
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+      .tour-close {
+        width: 28px;
+        height: 28px;
+        padding: 0;
+        border: 0;
+        border-radius: 6px;
+        background: transparent;
+        color: var(--site-muted);
+        font-size: 20px;
+        cursor: pointer;
+      }
+      .tour-close:hover,
+      .tour-close:focus-visible {
+        background: #ffffff12;
+        color: #fff;
+      }
+      .tour-tooltip h2 {
+        margin: 0 0 7px;
+        font-size: 19px;
+        line-height: 1.25;
+      }
+      .tour-tooltip p {
+        margin: 0 0 10px;
+        color: #b8c5d6;
+        font-size: 12px;
+        line-height: 1.55;
+      }
+      .tour-tooltip .tour-action-hint {
+        margin-bottom: 14px;
+        color: var(--site-cyan);
+        font-size: 11px;
+      }
+      .tour-tooltip-actions {
+        flex-wrap: wrap;
+      }
+      .tour-tooltip-actions .tour-skip {
+        margin-left: auto;
+      }
+      .tour-button {
+        min-height: 34px;
+        padding: 7px 12px;
+        border: 1px solid #40536a;
+        border-radius: 7px;
+        background: #182535;
+        color: #e9f4ff;
+        font: inherit;
+        font-size: 11px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .tour-button:hover,
+      .tour-button:focus-visible {
+        border-color: var(--site-cyan);
+        outline: none;
+      }
+      .tour-button.primary {
+        border-color: var(--site-cyan);
+        background: var(--site-cyan);
+        color: #07111b;
+      }
+      .tour-button:disabled {
+        opacity: 0.4;
+        cursor: default;
+      }
+      .tour-prompt {
+        position: fixed;
+        right: 18px;
+        bottom: 18px;
+        z-index: 190;
+        box-sizing: border-box;
+        width: min(390px, calc(100vw - 36px));
+        padding: 16px;
+        border: 1px solid #3d5266;
+        border-radius: 13px;
+        background: rgba(15, 23, 34, 0.98);
+        box-shadow: 0 18px 55px #000a;
+        color: var(--site-text);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+      }
+      .tour-prompt strong {
+        display: block;
+        margin-bottom: 5px;
+        font-size: 14px;
+      }
+      .tour-prompt p {
+        margin: 0 0 12px;
+        color: #b8c5d6;
+        font-size: 12px;
+        line-height: 1.5;
+      }
+      .tour-prompt-actions {
+        flex-wrap: wrap;
+      }
+      .nav-tour-button {
+        white-space: nowrap;
+      }
+      @media (max-width: 1150px) {
+        .nav-tour-button {
+          display: none;
+        }
+      }
+      @media (max-width: 600px) {
+        .tour-prompt {
+          right: 12px;
+          bottom: 12px;
+          width: calc(100vw - 24px);
+        }
+        .tour-tooltip {
+          padding: 14px;
+        }
+        .tour-tooltip-actions .tour-skip {
+          margin-left: 0;
+        }
+      }
     </style>
   </head>
   <body>
@@ -2900,6 +3072,14 @@ SOFTWARE.
             ><span class="support-compact">Get Pro</span>
           </button>
           <button
+            class="site-button secondary nav-tour-button"
+            id="startTourBtn"
+            type="button"
+            title="Start the four-step interactive studio tour"
+          >
+            Interactive Tour
+          </button>
+          <button
             class="site-button secondary"
             id="copyStudioLinkBtn"
             type="button"
@@ -2961,6 +3141,14 @@ SOFTWARE.
               ><span>·</span><span>native Web Audio · zero dependencies</span>
             </div>
             <div class="frame-actions">
+              <button
+                class="frame-button"
+                id="studioTourBtn"
+                type="button"
+                title="Start the four-step interactive studio tour"
+              >
+                Interactive Tour
+              </button>
               <button
                 class="frame-button"
                 id="backToOverviewBtn"
@@ -4149,6 +4337,67 @@ SOFTWARE.
       <div id="modal" class="modal" role="dialog" aria-modal="true"></div>
     </div>
     <div id="toastContainer" role="status" aria-live="polite"></div>
+    <div
+      id="tourPrompt"
+      class="tour-prompt"
+      role="dialog"
+      aria-labelledby="tourPromptTitle"
+      aria-describedby="tourPromptDescription"
+      hidden
+    >
+      <strong id="tourPromptTitle">New to Muzuka?</strong>
+      <p id="tourPromptDescription">
+        Take a 30-second interactive tour of Play, track controls, the Piano
+        Roll, and the Sound Library.
+      </p>
+      <div class="tour-prompt-actions">
+        <button id="tourPromptStart" class="tour-button primary" type="button">
+          Start 30-Second Tour
+        </button>
+        <button id="tourPromptSkip" class="tour-button" type="button">
+          Skip
+        </button>
+      </div>
+    </div>
+    <div id="tourLayer" class="tour-layer" hidden>
+      <div id="tourSpotlight" class="tour-spotlight" aria-hidden="true"></div>
+      <section
+        id="tourTooltip"
+        class="tour-tooltip"
+        role="dialog"
+        aria-modal="false"
+        aria-labelledby="tourTitle"
+        aria-describedby="tourDescription tourActionHint"
+        tabindex="-1"
+      >
+        <div class="tour-tooltip-header">
+          <span id="tourStepLabel" class="tour-step-label"></span>
+          <button
+            id="tourCloseBtn"
+            class="tour-close"
+            type="button"
+            aria-label="Close interactive tour"
+            title="Close tour (Escape)"
+          >
+            ×
+          </button>
+        </div>
+        <h2 id="tourTitle"></h2>
+        <p id="tourDescription"></p>
+        <p id="tourActionHint" class="tour-action-hint"></p>
+        <div class="tour-tooltip-actions">
+          <button id="tourBackBtn" class="tour-button" type="button">
+            Back
+          </button>
+          <button id="tourNextBtn" class="tour-button primary" type="button">
+            Next
+          </button>
+          <button id="tourSkipBtn" class="tour-button tour-skip" type="button">
+            Skip tour
+          </button>
+        </div>
+      </section>
+    </div>
     <script>
       "use strict";
       const $ = (id) => document.getElementById(id);
@@ -4183,6 +4432,7 @@ SOFTWARE.
       const PRO_STORAGE_KEY = "muzuka.pro.activation.v1";
       const PRO_INSTANCE_KEY = "muzuka.pro.instance.v1";
       const PACK_STORAGE_KEY = "muzuka.expansion-packs.v1";
+      const TOUR_STORAGE_KEY = "muzuka.tour.v1";
       const MAX_PACK_BYTES = 1024 * 1024;
       const PROVIDER_ENDPOINTS = {
         gumroad: "https://api.gumroad.com/v2/licenses/verify",
@@ -7033,8 +7283,8 @@ SOFTWARE.
                 track,
               ) => `<div class="track-header ${track.id === ui.selectedTrackId ? "selected" : ""}" data-track-id="${escapeHtml(track.id)}" style="--track-color:${track.color}">
  <div class="track-line"><button class="mini-button engine-icon" data-action="engine" title="Open Muzuka Engine" ${track.type === "audio" ? "disabled" : ""}>◈</button><input class="track-name" data-field="name" value="${escapeHtml(track.name)}" aria-label="Track name"><span class="track-type">${track.type === "drum" ? "DRUM" : track.type === "audio" ? "AUDIO" : escapeHtml(INSTRUMENTS[track.instrument]?.name || "SYNTH")}</span></div>
- <div class="track-line"><button class="mini-button ${track.mute ? "active" : ""}" data-action="mute" title="Mute">M</button><button class="mini-button ${track.solo ? "active" : ""}" data-action="solo" title="Solo">S</button><button class="mini-button ${track.armed ? "active" : ""}" data-action="arm" title="Arm recording / microphone">●</button><button class="mini-button" data-action="add-region" title="Add region" ${track.type === "audio" ? "disabled" : ""}>＋</button><button class="mini-button delete-track" data-action="delete-track" title="Delete track">×</button></div>
- <div class="track-line"><span class="fader-label">V</span><input data-field="volume" type="range" min="0" max="1.2" step="0.01" value="${track.volume}" aria-label="${escapeHtml(track.name)} volume"><span class="fader-label">P</span><input data-field="pan" type="range" min="-1" max="1" step="0.01" value="${track.pan}" aria-label="${escapeHtml(track.name)} pan"></div></div>`,
+ <div class="track-line"><button class="mini-button ${track.mute ? "active" : ""}" data-action="mute" title="${escapeHtml(track.name)}: mute track" aria-label="Mute ${escapeHtml(track.name)}" aria-pressed="${track.mute}">M</button><button class="mini-button ${track.solo ? "active" : ""}" data-action="solo" title="${escapeHtml(track.name)}: solo track" aria-label="Solo ${escapeHtml(track.name)}" aria-pressed="${track.solo}">S</button><button class="mini-button ${track.armed ? "active" : ""}" data-action="arm" title="${escapeHtml(track.name)}: arm recording or microphone" aria-label="Arm ${escapeHtml(track.name)} for recording" aria-pressed="${track.armed}">●</button><button class="mini-button" data-action="add-region" title="Add a region to ${escapeHtml(track.name)}" aria-label="Add region to ${escapeHtml(track.name)}" ${track.type === "audio" ? "disabled" : ""}>＋</button><button class="mini-button delete-track" data-action="delete-track" title="Delete ${escapeHtml(track.name)}" aria-label="Delete ${escapeHtml(track.name)}">×</button></div>
+ <div class="track-line"><span class="fader-label">V</span><input data-field="volume" type="range" min="0" max="1.2" step="0.01" value="${track.volume}" aria-label="${escapeHtml(track.name)} volume" title="${escapeHtml(track.name)} volume"><span class="fader-label">P</span><input data-field="pan" type="range" min="-1" max="1" step="0.01" value="${track.pan}" aria-label="${escapeHtml(track.name)} pan" title="${escapeHtml(track.name)} pan"></div></div>`,
             )
             .join("");
       }
@@ -7059,6 +7309,23 @@ SOFTWARE.
         renderMixer();
         updateSelectionLabel();
         markDirty();
+      }
+      function openTimelineRegionEditor(event) {
+        const point = timelinePoint(event);
+        if (point.y < RULER_H) return;
+        const track = state.tracks[Math.floor((point.y - RULER_H) / ROW_H)];
+        if (!track) return;
+        if (ui.automationEnabled && automationNodeAt(track, point)?.node)
+          return;
+        const region = regionAt(track, point.x, point.y);
+        if (!region || region.type !== "midi") return;
+        event.preventDefault();
+        selectRegion(track.id, region.id);
+        const editorName =
+          track.type === "drum" ? "Step Sequencer" : "Piano Roll";
+        toast(`${editorName} opened · ${track.name}`);
+        if (track.type !== "drum")
+          $("pianoCanvas").focus({ preventScroll: true });
       }
       function updateSelectionLabel() {
         const track = selectedTrack();
@@ -7894,7 +8161,7 @@ SOFTWARE.
               (
                 track,
               ) => `<section data-mixer-track="${escapeHtml(track.id)}" style="--track-color:${track.color};min-width:184px;background:#1a1e27;border:1px solid #323947;border-top:3px solid ${track.color};border-radius:7px;padding:8px;display:flex;flex-direction:column;gap:5px">
- <strong style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escapeHtml(track.name)}</strong><div style="display:flex;gap:5px;align-items:center"><div class="meter" style="width:8px;height:45px;transform:rotate(180deg)"><div class="meter-fill" data-meter="${escapeHtml(track.id)}" style="transform-origin:center bottom;transform:scaleY(0)"></div></div><div style="flex:1"><label class="field">Volume<input data-mix="volume" type="range" min="0" max="1.2" step="0.01" value="${track.volume}"></label><label class="field">Pan<input data-mix="pan" type="range" min="-1" max="1" step="0.01" value="${track.pan}"></label></div><button class="mini-button ${track.mute ? "active" : ""}" data-mix-action="mute">M</button><button class="mini-button ${track.solo ? "active" : ""}" data-mix-action="solo">S</button></div>
+ <strong style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escapeHtml(track.name)}</strong><div style="display:flex;gap:5px;align-items:center"><div class="meter" style="width:8px;height:45px;transform:rotate(180deg)"><div class="meter-fill" data-meter="${escapeHtml(track.id)}" style="transform-origin:center bottom;transform:scaleY(0)"></div></div><div style="flex:1"><label class="field">Volume<input data-mix="volume" type="range" min="0" max="1.2" step="0.01" value="${track.volume}" aria-label="${escapeHtml(track.name)} mixer volume" title="${escapeHtml(track.name)} volume"></label><label class="field">Pan<input data-mix="pan" type="range" min="-1" max="1" step="0.01" value="${track.pan}" aria-label="${escapeHtml(track.name)} mixer pan" title="${escapeHtml(track.name)} pan"></label></div><button class="mini-button ${track.mute ? "active" : ""}" data-mix-action="mute" title="${escapeHtml(track.name)}: mute track" aria-label="Mute ${escapeHtml(track.name)} in mixer" aria-pressed="${track.mute}">M</button><button class="mini-button ${track.solo ? "active" : ""}" data-mix-action="solo" title="${escapeHtml(track.name)}: solo track" aria-label="Solo ${escapeHtml(track.name)} in mixer" aria-pressed="${track.solo}">S</button></div>
  <label class="field">Low Pass<input data-mix="filter" type="range" min="80" max="20000" step="10" value="${track.filter.frequency}"></label><details><summary style="cursor:pointer;color:var(--muted)">3-Band EQ</summary>${[
    ["low", "Low"],
    ["mid", "Mid"],
@@ -7920,12 +8187,12 @@ SOFTWARE.
               )
                 .map(
                   (loop) =>
-                    `<div class="library-item" draggable="true" data-loop-id="${loop.id}" style="--item-color:${loop.color}"><span class="library-swatch"></span><span class="library-item-text"><span class="library-item-name">${loop.name}</span><span class="library-item-meta">${loop.meta}</span></span><button class="preview-button" data-preview="${loop.id}" title="Preview ${loop.name}">▶</button></div>`,
+                    `<div class="library-item" draggable="true" data-loop-id="${loop.id}" title="Drag ${loop.name} to the timeline" style="--item-color:${loop.color}"><span class="library-swatch"></span><span class="library-item-text"><span class="library-item-name">${loop.name}</span><span class="library-item-meta">${loop.meta}</span></span><button class="preview-button" data-preview="${loop.id}" title="Preview ${loop.name}" aria-label="Preview ${loop.name}">▶</button></div>`,
                 )
                 .join("")}</details>`,
           )
           .join("");
-        html += `<details class="library-category"><summary>Drum One Shots</summary><div style="padding:4px"><select id="oneShotKit" style="width:100%;background:#11141b;border:1px solid #383e4c;padding:5px">${Object.entries(
+        html += `<details class="library-category"><summary>Drum One Shots</summary><div style="padding:4px"><select id="oneShotKit" aria-label="Drum kit for one-shot previews" title="Choose the drum kit used for one-shot previews" style="width:100%;background:#11141b;border:1px solid #383e4c;padding:5px">${Object.entries(
           KITS,
         )
           .map(
@@ -7934,14 +8201,14 @@ SOFTWARE.
           )
           .join(
             "",
-          )}</select></div><div>${DRUM_VOICES.map((voice) => `<div class="library-item" draggable="true" data-one-shot="${voice.id}" style="--item-color:${voice.color}"><span class="library-swatch"></span><span class="library-item-text"><span class="library-item-name">${voice.name}</span><span class="library-item-meta">Procedural one shot</span></span><button class="preview-button" data-one-shot-preview="${voice.id}">▶</button></div>`).join("")}</div></details>`;
+          )}</select></div><div>${DRUM_VOICES.map((voice) => `<div class="library-item" draggable="true" data-one-shot="${voice.id}" title="Drag ${voice.name} to a drum track" style="--item-color:${voice.color}"><span class="library-swatch"></span><span class="library-item-text"><span class="library-item-name">${voice.name}</span><span class="library-item-meta">Procedural one shot</span></span><button class="preview-button" data-one-shot-preview="${voice.id}" title="Preview ${voice.name}" aria-label="Preview ${voice.name}">▶</button></div>`).join("")}</div></details>`;
         html += `<details class="library-category"><summary>Instrument Presets</summary>${Object.entries(
           INSTRUMENTS,
         )
           .filter(([, definition]) => !definition.packId)
           .map(
             ([id, definition], index) =>
-              `<div class="library-item" data-instrument-preset="${id}" style="--item-color:${TRACK_COLORS[index % TRACK_COLORS.length]};cursor:pointer"><span class="library-swatch"></span><span class="library-item-text"><span class="library-item-name">${escapeHtml(definition.name)}</span><span class="library-item-meta">${definition.kind === "synth" ? "Polyphonic ADSR synth" : "Multi-sample · 3 velocities"}</span></span><button class="preview-button" data-instrument-preview="${id}">▶</button></div>`,
+              `<div class="library-item" data-instrument-preset="${id}" title="Select ${escapeHtml(definition.name)} on the current track" style="--item-color:${TRACK_COLORS[index % TRACK_COLORS.length]};cursor:pointer"><span class="library-swatch"></span><span class="library-item-text"><span class="library-item-name">${escapeHtml(definition.name)}</span><span class="library-item-meta">${definition.kind === "synth" ? "Polyphonic ADSR synth" : "Multi-sample · 3 velocities"}</span></span><button class="preview-button" data-instrument-preview="${id}" title="Preview ${escapeHtml(definition.name)}" aria-label="Preview ${escapeHtml(definition.name)}">▶</button></div>`,
           )
           .join("")}</details>`;
         html += renderExpansionLibrary();
@@ -10594,7 +10861,7 @@ SOFTWARE.
       }
       function renderUserAudioLibrary() {
         const assets = [...audioAssets.values()];
-        return `<details class="library-category" open><summary>Your Audio · ${assets.length}</summary><div class="library-drop-hint">Drop WAV / MP3 / OGG here</div>${assets.map((asset) => `<div class="library-item" draggable="true" data-asset-id="${escapeHtml(asset.id)}" style="--item-color:var(--amber)"><span class="library-swatch"></span><span class="library-item-text"><span class="library-item-name">${escapeHtml(asset.name)}</span><span class="library-item-meta">${asset.duration.toFixed(2)} sec · local asset</span></span><button class="preview-button" data-asset-preview="${escapeHtml(asset.id)}">▶</button></div>`).join("")}</details>`;
+        return `<details class="library-category" open><summary>Your Audio · ${assets.length}</summary><div class="library-drop-hint">Drop WAV / MP3 / OGG here</div>${assets.map((asset) => `<div class="library-item" draggable="true" data-asset-id="${escapeHtml(asset.id)}" title="Drag ${escapeHtml(asset.name)} to an audio track" style="--item-color:var(--amber)"><span class="library-swatch"></span><span class="library-item-text"><span class="library-item-name">${escapeHtml(asset.name)}</span><span class="library-item-meta">${asset.duration.toFixed(2)} sec · local asset</span></span><button class="preview-button" data-asset-preview="${escapeHtml(asset.id)}" title="Preview ${escapeHtml(asset.name)}" aria-label="Preview ${escapeHtml(asset.name)}">▶</button></div>`).join("")}</details>`;
       }
       async function previewAudioAsset(assetId) {
         const asset = audioAssets.get(assetId);
@@ -11236,6 +11503,10 @@ SOFTWARE.
           if (event.target.files.length) handleAudioFiles(event.target.files);
           event.target.value = "";
         });
+        $("timelineCanvas").addEventListener(
+          "dblclick",
+          openTimelineRegionEditor,
+        );
         $("timelineCanvas").addEventListener("dblclick", removeAutomationNode);
         $("library").addEventListener("dragover", (event) => {
           if (event.dataTransfer.files?.length) {
@@ -13301,6 +13572,261 @@ SOFTWARE.
         window.addEventListener("popstate", applyStudioRoute);
         applyStudioRoute();
       }
+      const TOUR_STEPS = [
+        {
+          target: () => $("playBtn"),
+          title: "Press Play to hear the demo",
+          description:
+            "Press Play or Space to hear the live multitrack project. Pause and Stop are right beside it, and the playhead follows the audio clock.",
+          hint: "Try it: press Play, then select Next.",
+        },
+        {
+          target: () => document.querySelector(".track-header"),
+          title: "Mute or solo a track",
+          description:
+            "Each track header has an M button to mute and an S button to solo. Use them to isolate a part while the arrangement keeps playing.",
+          hint: "Try it: click M or S on any track, then select Next.",
+        },
+        {
+          target: () => $("timelineCanvas"),
+          title: "Open a MIDI clip in the Piano Roll",
+          description:
+            "Double-click a melodic MIDI region to open its Piano Roll. Draw, move, resize, and delete notes there; drum regions open the Step Sequencer.",
+          hint: "Try it: double-click the Chords region, then select Next.",
+        },
+        {
+          target: () => $("library"),
+          title: "Drag loops or export your mix",
+          description:
+            "Preview sounds with ▶ and drag loops from the Sound Library onto the timeline. When your arrangement is ready, Export WAV renders the stereo mix.",
+          hint: "Try a preview or drag, then select Finish. Export WAV is in the top toolbar.",
+        },
+      ];
+      const tourState = { active: false, index: 0, returnFocus: null };
+      let tourPromptTimer = null;
+      function hasSeenTour() {
+        try {
+          return localStorage.getItem(TOUR_STORAGE_KEY) === "seen";
+        } catch {
+          return false;
+        }
+      }
+      function rememberTour() {
+        try {
+          localStorage.setItem(TOUR_STORAGE_KEY, "seen");
+        } catch {}
+      }
+      function hideTourPrompt() {
+        clearTimeout(tourPromptTimer);
+        $("tourPrompt").hidden = true;
+      }
+      function showTourPrompt() {
+        if (hasSeenTour() || tourState.active || !$("modalBackdrop").hidden) {
+          if (!$("modalBackdrop").hidden && !hasSeenTour())
+            tourPromptTimer = setTimeout(showTourPrompt, 1500);
+          return;
+        }
+        $("tourPrompt").hidden = false;
+      }
+      function openStudioForTour() {
+        hideTourPrompt();
+        if (
+          document.body.classList.contains("studio-fullscreen") &&
+          isDirectStudioRoute()
+        )
+          return true;
+        const url = new URL(window.location.href);
+        url.searchParams.delete("mode");
+        url.hash = "vibe";
+        if (!writeStudioLocation(url)) {
+          window.location.assign(url.href);
+          return false;
+        }
+        applyStudioRoute();
+        return true;
+      }
+      function startTour() {
+        tourState.returnFocus = document.activeElement;
+        rememberTour();
+        if (!openStudioForTour()) return;
+        tourState.active = true;
+        tourState.index = 0;
+        $("tourLayer").hidden = false;
+        requestAnimationFrame(() =>
+          requestAnimationFrame(() => {
+            if (tourState.active) showTourStep(0);
+          }),
+        );
+      }
+      function positionTour() {
+        if (!tourState.active) return;
+        const target = TOUR_STEPS[tourState.index].target();
+        if (!target?.getClientRects().length) {
+          endTour();
+          return;
+        }
+        const rect = target.getBoundingClientRect();
+        const spotlight = $("tourSpotlight");
+        const padding = 6;
+        spotlight.style.left = `${rect.left - padding}px`;
+        spotlight.style.top = `${rect.top - padding}px`;
+        spotlight.style.width = `${rect.width + padding * 2}px`;
+        spotlight.style.height = `${rect.height + padding * 2}px`;
+        const tooltip = $("tourTooltip");
+        const width = tooltip.offsetWidth;
+        const height = tooltip.offsetHeight;
+        const left = clamp(
+          rect.left + rect.width / 2 - width / 2,
+          12,
+          Math.max(12, window.innerWidth - width - 12),
+        );
+        let top = rect.bottom + 14;
+        if (top + height > window.innerHeight - 12)
+          top = rect.top - height - 14;
+        if (top < 12) top = Math.max(12, window.innerHeight - height - 12);
+        tooltip.style.left = `${Math.round(left)}px`;
+        tooltip.style.top = `${Math.round(top)}px`;
+      }
+      function showTourStep(index) {
+        if (!tourState.active) return;
+        const step = TOUR_STEPS[index];
+        const target = step.target();
+        if (!target) {
+          endTour();
+          return;
+        }
+        tourState.index = index;
+        if (index === TOUR_STEPS.length - 1)
+          $("library").classList.remove("collapsed");
+        $("tourStepLabel").textContent =
+          `Step ${index + 1} of ${TOUR_STEPS.length}`;
+        $("tourTitle").textContent = step.title;
+        $("tourDescription").textContent = step.description;
+        $("tourActionHint").textContent = step.hint;
+        $("tourBackBtn").disabled = index === 0;
+        $("tourNextBtn").textContent =
+          index === TOUR_STEPS.length - 1 ? "Finish" : "Next";
+        const rect = target.getBoundingClientRect();
+        if (
+          rect.top < 0 ||
+          rect.left < 0 ||
+          rect.bottom > window.innerHeight ||
+          rect.right > window.innerWidth
+        )
+          target.scrollIntoView({ block: "center", inline: "nearest" });
+        requestAnimationFrame(() => {
+          if (!tourState.active || tourState.index !== index) return;
+          positionTour();
+          $("tourTooltip").focus({ preventScroll: true });
+        });
+      }
+      function endTour() {
+        const wasActive = tourState.active;
+        tourState.active = false;
+        $("tourLayer").hidden = true;
+        hideTourPrompt();
+        rememberTour();
+        if (!wasActive) return;
+        const returnFocus = tourState.returnFocus;
+        tourState.returnFocus = null;
+        requestAnimationFrame(() => {
+          if (returnFocus?.isConnected && returnFocus.getClientRects().length)
+            returnFocus.focus({ preventScroll: true });
+          else $("studioTourBtn").focus({ preventScroll: true });
+        });
+      }
+      function initControlHints() {
+        const hints = {
+          playBtn: "Play the arrangement (Space)",
+          pauseBtn: "Pause at the current playhead",
+          stopBtn: "Stop and return to the loop start (Space)",
+          recordBtn: "Arm recording or microphone input (R)",
+          loopBtn: "Toggle the cycle loop (L)",
+          bpmInput: "Project tempo in beats per minute",
+          masterVolume: "Master output level before the limiter",
+          snapSelect: "Snap editing and drawing to a musical grid",
+          zoomRange: "Zoom the arrangement timeline",
+          importAudioBtn: "Import WAV, MP3, or Ogg audio files",
+          newBtn: "Start a new empty project",
+          saveBtn: "Download this project as JSON",
+          loadBtn: "Load a Muzuka JSON project",
+          exportBtn: "Render and download a stereo WAV mix",
+          stemsBtn: "Render and download individual track stems",
+          libraryBtn: "Show or hide the Sound Library",
+          closeLibrary: "Collapse the Sound Library",
+          studioModeBtn: "Toggle full-screen Studio mode",
+          backToOverviewBtn: "Return to the product overview",
+        };
+        Object.entries(hints).forEach(([id, hint]) => {
+          const control = $(id);
+          if (!control) return;
+          if (!control.title) control.title = hint;
+          if (!control.hasAttribute("aria-label"))
+            control.setAttribute("aria-label", hint);
+        });
+        document.querySelectorAll("[data-add]").forEach((button) => {
+          const type = button.dataset.add;
+          const hint = `Add a new ${type} track`;
+          button.title = hint;
+          button.setAttribute("aria-label", hint);
+        });
+        document.querySelectorAll("[data-view]").forEach((button) => {
+          const hint = `Open ${button.textContent.trim()}`;
+          button.title = hint;
+          button.setAttribute("aria-label", hint);
+        });
+        document
+          .querySelectorAll("button[title]:not([aria-label])")
+          .forEach((button) => button.setAttribute("aria-label", button.title));
+      }
+      function initTour() {
+        initControlHints();
+        $("startTourBtn").addEventListener("click", startTour);
+        $("studioTourBtn").addEventListener("click", startTour);
+        $("tourPromptStart").addEventListener("click", startTour);
+        $("tourPromptSkip").addEventListener("click", () => {
+          rememberTour();
+          hideTourPrompt();
+        });
+        $("tourCloseBtn").addEventListener("click", endTour);
+        $("tourSkipBtn").addEventListener("click", endTour);
+        $("tourBackBtn").addEventListener("click", () => {
+          if (tourState.index > 0) showTourStep(tourState.index - 1);
+        });
+        $("tourNextBtn").addEventListener("click", () => {
+          if (tourState.index < TOUR_STEPS.length - 1)
+            showTourStep(tourState.index + 1);
+          else endTour();
+        });
+        document.addEventListener(
+          "keydown",
+          (event) => {
+            if (
+              event.key === "Escape" &&
+              tourState.active &&
+              $("modalBackdrop").hidden
+            ) {
+              event.preventDefault();
+              event.stopPropagation();
+              endTour();
+            }
+          },
+          true,
+        );
+        window.addEventListener("resize", positionTour);
+        document.addEventListener("scroll", positionTour, true);
+        window.Muzuka.tour = {
+          start: startTour,
+          end: endTour,
+          getState: () => ({
+            active: tourState.active,
+            index: tourState.index,
+            stepCount: TOUR_STEPS.length,
+            promptVisible: !$("tourPrompt").hidden,
+          }),
+        };
+        tourPromptTimer = setTimeout(showTourPrompt, 1000);
+      }
       function selectShowcaseTab(name, focus = false) {
         document.querySelectorAll("[data-showcase-tab]").forEach((button) => {
           const selected = button.dataset.showcaseTab === name;
@@ -13752,6 +14278,7 @@ SOFTWARE.
       initShowcase();
       initProductionSafeguards();
       initStudioRouting();
+      initTour();
       window.Muzuka.showcase = {
         project: showcaseProject,
         player: showcasePlayer,
