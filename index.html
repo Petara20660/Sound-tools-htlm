@@ -4211,6 +4211,14 @@ SOFTWARE.
         { id: "tom", name: "Tom", pitch: 45, color: "#72f1b8" },
         { id: "crash", name: "Crash", pitch: 49, color: "#f78fb3" },
       ];
+      const GRAND_PIANO = Object.freeze({
+        attack: 0.003,
+        release: 0.18,
+        hammerDuration: 0.025,
+        unisonDetune: 3,
+        lowpassBase: 1600,
+        lowpassVelocity: 2400,
+      });
       const INSTRUMENTS = {
         synth: { name: "Analog Poly Synth", kind: "synth" },
         grand: {
@@ -4219,6 +4227,14 @@ SOFTWARE.
           bases: [36, 48, 60, 72, 84],
           duration: 2.8,
           gate: false,
+          patch: {
+            adsr: {
+              attack: GRAND_PIANO.attack,
+              decay: 0.18,
+              sustain: 0.62,
+              release: GRAND_PIANO.release,
+            },
+          },
         },
         epiano: {
           name: "Electric Piano",
@@ -4703,7 +4719,7 @@ SOFTWARE.
         const keys = defaultTrack("synth", 0);
         keys.id = "track-keys";
         keys.name = "Chords";
-        keys.instrument = "grand";
+        applyInstrumentDefinition(keys, "grand");
         keys.volume = 0.72;
         keys.pan = -0.12;
         keys.reverb.wet = 0.18;
@@ -5670,6 +5686,258 @@ SOFTWARE.
         );
         return graph;
       }
+      function usesGrandEngine(track) {
+        const sample = track?.sample || {};
+        return (
+          track?.instrument === "grand" &&
+          !isSynthInstrument(track) &&
+          Number(sample.trimStart || 0) === 0 &&
+          Number(sample.trimEnd ?? 1) === 1 &&
+          !sample.reverse
+        );
+      }
+      function createGrandPanner(context, pan) {
+        const panner = context.createStereoPanner
+          ? context.createStereoPanner()
+          : context.createPanner();
+        if (panner.pan) panner.pan.value = pan;
+        else if (panner.setPosition) panner.setPosition(pan, 0, 0);
+        return panner;
+      }
+      function playGrandPianoNote(
+        context,
+        nodes,
+        track,
+        note,
+        time,
+        duration,
+        velocity,
+        registerSource,
+        interactive,
+      ) {
+        const frequency = midiFrequency(note.pitch);
+        const end = time + Math.max(0.08, duration);
+        const attack = clamp(
+          Number(track.adsr?.attack) || GRAND_PIANO.attack,
+          0.003,
+          0.03,
+        );
+        const release = clamp(
+          Number(track.adsr?.release) || GRAND_PIANO.release,
+          0.02,
+          0.6,
+        );
+        const decay = clamp(Number(track.adsr?.decay) || 0.18, 0.04, 1.2);
+        const sustain = clamp(Number(track.adsr?.sustain ?? 0.62), 0.08, 0.95);
+        const peak = 0.2 * (0.35 + 0.65 * velocity);
+        const bloomTime =
+          time + attack + Math.min(decay, Math.max(0.04, duration * 0.35));
+        const sustainLevel = Math.max(0.0001, peak * sustain * 0.42);
+        const bloomLevel = Math.max(
+          sustainLevel,
+          peak * (0.62 + 0.18 * velocity),
+        );
+        const envelope = context.createGain();
+        const body = context.createBiquadFilter();
+        const lowpass = context.createBiquadFilter();
+        body.type = "peaking";
+        body.frequency.value = clamp(frequency / 2, 80, 240);
+        body.Q.value = 0.9;
+        body.gain.value = 2.4;
+        lowpass.type = "lowpass";
+        lowpass.Q.value = 0.55;
+        lowpass.frequency.setValueAtTime(
+          GRAND_PIANO.lowpassBase + GRAND_PIANO.lowpassVelocity * velocity,
+          time,
+        );
+        lowpass.frequency.exponentialRampToValueAtTime(
+          Math.max(400, 900 + 1800 * velocity),
+          interactive ? time + 2.5 : end + release,
+        );
+        envelope.gain.setValueAtTime(0.0001, time);
+        envelope.gain.linearRampToValueAtTime(peak, time + attack);
+        envelope.gain.exponentialRampToValueAtTime(bloomLevel, bloomTime);
+        if (interactive)
+          envelope.gain.exponentialRampToValueAtTime(
+            sustainLevel,
+            time + Math.max(1.8, bloomTime - time),
+          );
+        else {
+          envelope.gain.exponentialRampToValueAtTime(
+            sustainLevel,
+            Math.max(bloomTime, end),
+          );
+          envelope.gain.exponentialRampToValueAtTime(
+            0.0001,
+            Math.max(bloomTime, end) + release,
+          );
+        }
+        envelope.connect(body);
+        body.connect(lowpass);
+        lowpass.connect(nodes.input);
+        const filterModulated =
+          track.lfo.destination === "filter" &&
+          track.lfo.depth > 0 &&
+          nodes.lfoDepth;
+        if (filterModulated) nodes.lfoDepth.connect(lowpass.frequency);
+        const voiceSources = [];
+        const endedSources = new Set();
+        let complete = false;
+        let released = false;
+        const cleanupVoice = () => {
+          envelope.disconnect();
+          body.disconnect();
+          lowpass.disconnect();
+          if (filterModulated)
+            try {
+              nodes.lfoDepth.disconnect(lowpass.frequency);
+            } catch {}
+        };
+        const releaseVoice = (releaseTime) => {
+          if (released) return;
+          released = true;
+          const at = Math.max(releaseTime, context.currentTime);
+          if (typeof envelope.gain.cancelAndHoldAtTime === "function")
+            envelope.gain.cancelAndHoldAtTime(at);
+          else envelope.gain.cancelScheduledValues(at);
+          envelope.gain.setTargetAtTime(
+            0.0001,
+            at,
+            Math.max(0.005, release / 4),
+          );
+          voiceSources.forEach((source) => {
+            try {
+              source.stop(at + release + 0.02);
+            } catch {}
+          });
+        };
+        const registerVoice = (source, cleanup) => {
+          voiceSources.push(source);
+          registerSource(source, () => {
+            cleanup();
+            endedSources.add(source);
+            if (complete && endedSources.size === voiceSources.length)
+              cleanupVoice();
+          });
+          if (interactive) source.__muzukaRelease = releaseVoice;
+        };
+        const pitchModulated =
+          track.lfo.destination === "pitch" &&
+          track.lfo.depth > 0 &&
+          nodes.lfoDepth;
+        const courses = [
+          {
+            detune: -GRAND_PIANO.unisonDetune,
+            pan: -0.28,
+            type: "triangle",
+            gain: 0.48,
+          },
+          { detune: 0, pan: 0, type: "sine", gain: 0.32 },
+          {
+            detune: GRAND_PIANO.unisonDetune,
+            pan: 0.28,
+            type: "triangle",
+            gain: 0.48,
+          },
+        ];
+        courses.forEach((course) => {
+          const oscillator = context.createOscillator();
+          const gain = context.createGain();
+          const panner = createGrandPanner(context, course.pan);
+          oscillator.type = course.type;
+          oscillator.frequency.value = frequency;
+          oscillator.detune.value = course.detune;
+          gain.gain.value = course.gain;
+          oscillator.connect(gain);
+          gain.connect(panner);
+          panner.connect(envelope);
+          if (pitchModulated) nodes.lfoDepth.connect(oscillator.detune);
+          registerVoice(oscillator, () => {
+            oscillator.disconnect();
+            gain.disconnect();
+            panner.disconnect();
+            if (pitchModulated)
+              try {
+                nodes.lfoDepth.disconnect(oscillator.detune);
+              } catch {}
+          });
+          oscillator.start(time);
+          if (!interactive) oscillator.stop(end + release + 0.03);
+        });
+        [2, 3, 4].forEach((partial) => {
+          const partialFrequency =
+            frequency * partial * (1 + 0.00006 * partial * partial);
+          if (partialFrequency >= context.sampleRate * 0.45) return;
+          const oscillator = context.createOscillator();
+          const gain = context.createGain();
+          const panner = createGrandPanner(
+            context,
+            partial % 2 === 0 ? -0.16 : 0.16,
+          );
+          oscillator.type = "sine";
+          oscillator.frequency.value = partialFrequency;
+          gain.gain.value =
+            (0.16 / Math.pow(partial, 1.3)) *
+            Math.pow(velocity, partial * 0.65);
+          oscillator.connect(gain);
+          gain.connect(panner);
+          panner.connect(envelope);
+          if (pitchModulated) nodes.lfoDepth.connect(oscillator.detune);
+          registerVoice(oscillator, () => {
+            oscillator.disconnect();
+            gain.disconnect();
+            panner.disconnect();
+            if (pitchModulated)
+              try {
+                nodes.lfoDepth.disconnect(oscillator.detune);
+              } catch {}
+          });
+          oscillator.start(time);
+          if (!interactive) oscillator.stop(end + release + 0.03);
+        });
+        const hammerLength = Math.max(
+          1,
+          Math.ceil(context.sampleRate * GRAND_PIANO.hammerDuration),
+        );
+        const hammerBuffer = context.createBuffer(
+          1,
+          hammerLength,
+          context.sampleRate,
+        );
+        const hammerData = hammerBuffer.getChannelData(0);
+        const random = randomGenerator(
+          hashString(
+            `grand-hammer:${note.pitch}:${Math.round(velocity * 100)}`,
+          ),
+        );
+        for (let index = 0; index < hammerLength; index++)
+          hammerData[index] =
+            (random() * 2 - 1) * Math.pow(1 - index / hammerLength, 2);
+        const hammer = context.createBufferSource();
+        const hammerFilter = context.createBiquadFilter();
+        const hammerGain = context.createGain();
+        hammer.buffer = hammerBuffer;
+        hammerFilter.type = "bandpass";
+        hammerFilter.frequency.value = clamp(frequency * 4, 900, 6500);
+        hammerFilter.Q.value = 0.7;
+        hammerGain.gain.setValueAtTime(0.1 * velocity, time);
+        hammerGain.gain.exponentialRampToValueAtTime(
+          0.0001,
+          time + GRAND_PIANO.hammerDuration,
+        );
+        hammer.connect(hammerFilter);
+        hammerFilter.connect(hammerGain);
+        hammerGain.connect(body);
+        registerVoice(hammer, () => {
+          hammer.disconnect();
+          hammerFilter.disconnect();
+          hammerGain.disconnect();
+        });
+        hammer.start(time);
+        hammer.stop(time + GRAND_PIANO.hammerDuration + 0.005);
+        complete = true;
+        if (endedSources.size === voiceSources.length) cleanupVoice();
+      }
       function playNote(
         context,
         graph,
@@ -5679,6 +5947,7 @@ SOFTWARE.
         time,
         durationBeats,
         register = () => {},
+        interactive = false,
       ) {
         const nodes = graph.tracks.get(track.id);
         if (!nodes) return [];
@@ -5756,6 +6025,18 @@ SOFTWARE.
               Math.max(time + attack + decay, end) + release + 0.03,
             );
           });
+        } else if (usesGrandEngine(track)) {
+          playGrandPianoNote(
+            context,
+            nodes,
+            track,
+            note,
+            time,
+            duration,
+            velocity,
+            registerSource,
+            interactive,
+          );
         } else {
           const {
             buffer: rawBuffer,
@@ -5889,7 +6170,7 @@ SOFTWARE.
                   track.sample,
                   `${track.id}:drum:${track.kit}:${voice.id}:${velocityLayer(velocity)}`,
                 );
-              } else if (!isSynthInstrument(track)) {
+              } else if (!isSynthInstrument(track) && !usesGrandEngine(track)) {
                 const { buffer: rawBuffer } = getPitchedBuffer(
                   context,
                   track.instrument,
@@ -6324,6 +6605,7 @@ SOFTWARE.
                 this.context.currentTime,
                 track.type === "drum" ? 0.25 : 3,
                 (source, cleanup) => this.register(source, cleanup),
+                true,
               );
               const record = {
                 trackId: track.id,
@@ -6403,7 +6685,9 @@ SOFTWARE.
           if (this.context)
             record.sources.forEach((source) => {
               try {
-                source.stop(this.context.currentTime + 0.06);
+                if (source.__muzukaRelease)
+                  source.__muzukaRelease(this.context.currentTime);
+                else source.stop(this.context.currentTime + 0.06);
               } catch {}
             });
         }
@@ -6441,6 +6725,25 @@ SOFTWARE.
           const gain = this.context.createGain();
           gain.gain.value = 0.65;
           gain.connect(this.graph.masterInput);
+          if (instrumentId === "grand") {
+            const track = defaultTrack("synth", 0);
+            track.id = "preview-grand";
+            applyInstrumentDefinition(track, "grand");
+            const graph = {
+              tracks: new Map([[track.id, { input: gain, lfoDepth: null }]]),
+            };
+            playNote(
+              this.context,
+              graph,
+              state,
+              track,
+              { pitch: 60, velocity: 0.85 },
+              this.context.currentTime,
+              1.5,
+            );
+            setTimeout(() => gain.disconnect(), 4000);
+            return;
+          }
           let source;
           const definition = INSTRUMENTS[instrumentId];
           if (definition?.kind === "synth") {
