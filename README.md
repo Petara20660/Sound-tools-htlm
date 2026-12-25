@@ -8,9 +8,11 @@ Muzuka is a zero-dependency, single-file browser digital audio workstation built
 - **Vibe Mode** direct links using `#studio`, `#vibe`, or `?mode=studio` hide the marketing sections and open a 100vw × 100vh Studio. **Back to Overview** clears the direct route and restores the landing page; browser Back/Forward navigation is supported.
 - **Copy Direct Studio Link** in the top navigation copies a canonical `#vibe` URL, with a local-file clipboard fallback, button confirmation, and toast.
 - The landing page includes the hero, sticky navigation, interactive **Midnight Pulse** five-stem mixer, tabbed workflow previews, architecture notes, searchable guide, shortcuts, FAQ, and MIT footer.
-- The showcase mixer uses a separate five-track procedural project and the same synthesis, graph, scheduling, and analyser functions as the DAW. It does not alter the editable four-track demo project or its saved state.
+- The showcase mixer uses a separate five-track procedural project and the same synthesis, graph, scheduling, and analyser functions as the DAW. It does not alter the editable five-track demo project or its saved state.
 - An inline AudioWorklet monitor is used when the browser permits inline worklet modules; `file://` and restricted browsers fall back to AnalyserNode metering.
-- First-time visitors receive a 32-beat (8-bar) Chords/Drums/Bass/Lead demo with the original track IDs and audio lane preserved. Saved IndexedDB projects still take precedence.
+- First-time visitors receive a 32-beat (8-bar) Chords/Drums/Bass/Lead/Arpeggio demo in C minor. MIDI, live typing, and sample playback share A4 = 440 Hz tuning, and saved IndexedDB projects still take precedence.
+- **Interactive Tour** provides four non-modal spotlight steps for Play, mute/solo, MIDI editing, and the Sound Library. A gentle first-visit prompt offers **Start 30-Second Tour** and **Skip**; double-clicking a melodic MIDI region opens the Piano Roll directly.
+- **New Empty Project** and **Load Demo Song** switch projects in one click without a confirmation dialog. Pending auto-save is flushed before each switch, and the destination project then persists normally.
 - New projects and the showcase default to 0.5 master gain (approximately −6 dB) with the brickwall limiter enabled. The limiter can be toggled in Mastering Assistant.
 - Hardware MIDI is opt-in and gracefully disabled with an explanatory tooltip when unavailable. Microphone capture checks `isSecureContext` before requesting permission.
 - Small screens receive a dismissible desktop recommendation. Studio-focused Space/Arrow keys are prevented from scrolling the landing page, and animation frames stop when the workspace is idle.
@@ -117,9 +119,10 @@ Optional `bpm` metadata preserves a pack's intended tempo (60–200). Root BPM s
 - Canvas arrangement with snapping, zooming, region drawing, moving, resizing, splitting, deletion, and drag-and-drop audio loops
 - Piano roll with scale and quantize snapping, note drawing/moving/resizing, and velocity editing
 - Sixteen-step drum sequencer with Acoustic, Electronic, and Lo-Fi kits
-- Polyphonic ADSR synth plus procedural multi-velocity piano, electric piano, bass, pad, pluck, guitar, and strings
+- Polyphonic ADSR synth plus a physical-modeling grand piano with velocity-scaled partials, a filtered hammer transient, stereo unison detuning, two-stage decay, and a 180 ms damper release; procedural electric piano, bass, pad, pluck, guitar, and strings remain available
 - Procedural drum breaks, basslines, melodies, FX, and one-shot browser with previews
-- Per-track three-band EQ, low-pass filter, delay, generated-impulse reverb, peak meters, and master limiting
+- Per-track three-band EQ, low-pass filter, delay, generated-impulse reverb, cached and smoothed peak meters, and master limiting
+- Audio-clock playhead overlays, live typing-key feedback, and edit-driven canvas redraws keep animation smooth without repainting static notes every frame; short laptop screens retain visible project actions and a larger arrangement area
 - JSON project save/load and stereo 16-bit PCM WAV bounce through `OfflineAudioContext`
 
 ## Stage 2 production workflow
@@ -160,7 +163,7 @@ Optional `bpm` metadata preserves a pack's intended tempo (60–200). Root BPM s
 | 1–6                       | Trigger drum voices                                    |
 | ?                         | Open shortcut help                                     |
 
-Drag empty instrument lanes to create regions. Drag region edges to resize. In the piano roll, drag empty space to draw, drag notes to move them, and drag their right edges to resize. Right-click notes or regions to delete them. Drag sounds from the library onto an audio lane. In automation lanes, click to add a node, drag to adjust it, and double-click to remove it.
+Drag empty instrument lanes to create regions. Double-click a melodic MIDI region to open the Piano Roll; drum regions open the Step Sequencer. Drag region edges to resize. In the piano roll, drag empty space to draw, drag notes to move them, and drag their right edges to resize. Right-click notes or regions to delete them. Drag sounds from the library onto an audio lane. In automation lanes, click to add a node, drag to adjust it, and double-click to remove it.
 
 ## Contributing
 

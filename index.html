@@ -94,9 +94,7 @@ SOFTWARE.
           var(--bg);
       }
       .glass {
-        background: var(--panel);
-        backdrop-filter: blur(18px);
-        -webkit-backdrop-filter: blur(18px);
+        background: rgba(25, 27, 35, 0.96);
         border-color: var(--line);
       }
       .transport {
@@ -292,12 +290,53 @@ SOFTWARE.
       .toolbar {
         display: flex;
         align-items: center;
+        gap: 0;
+        min-height: 48px;
+        padding: 0;
+        border-bottom: 1px solid var(--line);
+        overflow: hidden;
+        z-index: 4;
+      }
+      .toolbar-primary,
+      .project-actions {
+        display: flex;
+        align-items: center;
         gap: 7px;
         min-height: 48px;
         padding: 7px 12px;
-        border-bottom: 1px solid var(--line);
+      }
+      .toolbar-primary {
+        flex: 1;
+        min-width: 0;
         overflow-x: auto;
-        z-index: 4;
+        scrollbar-width: thin;
+      }
+      .project-actions {
+        flex: none;
+        border-left: 1px solid var(--line);
+        background: rgba(14, 17, 24, 0.96);
+        box-shadow: -12px 0 20px rgba(0, 0, 0, 0.28);
+      }
+      .project-actions .tool-button {
+        border-color: #465166;
+      }
+      .project-actions #demoBtn,
+      .project-actions #exportBtn {
+        border-color: #55e6ff77;
+      }
+      @media (max-width: 1100px) {
+        .toolbar {
+          overflow-x: auto;
+        }
+        .toolbar-primary,
+        .project-actions {
+          flex: none;
+          min-width: max-content;
+          overflow: visible;
+        }
+        .project-actions {
+          box-shadow: none;
+        }
       }
       .toolbar .divider {
         height: 25px;
@@ -386,6 +425,7 @@ SOFTWARE.
         scrollbar-width: thin;
       }
       .arrangement-content {
+        position: relative;
         display: flex;
         align-items: flex-start;
         min-width: 100%;
@@ -462,15 +502,15 @@ SOFTWARE.
         letter-spacing: 0.8px;
       }
       .mini-button {
-        width: 23px;
-        height: 19px;
-        min-height: 19px;
+        width: 25px;
+        height: 22px;
+        min-height: 22px;
         padding: 0;
-        border: 1px solid #3b4250;
+        border: 1px solid #4b5568;
         border-radius: 4px;
         background: #222632;
-        color: #aeb7c8;
-        font-size: 9px;
+        color: #c3ccdc;
+        font-size: 10px;
         font-weight: 800;
       }
       .mini-button.active[data-action="mute"] {
@@ -541,7 +581,7 @@ SOFTWARE.
       .tab-button {
         min-height: 25px;
         padding: 3px 12px;
-        color: var(--muted);
+        color: #aab5c7;
       }
       .tab-button.active {
         color: var(--cyan);
@@ -550,7 +590,7 @@ SOFTWARE.
       }
       #editorHint {
         margin-left: auto;
-        color: var(--muted);
+        color: #aab5c7;
         font-size: 10px;
         padding-right: 6px;
       }
@@ -591,6 +631,7 @@ SOFTWARE.
         text-align: center;
       }
       #pianoWrap {
+        position: relative;
         flex: 1;
         min-height: 0;
         overflow: auto;
@@ -601,6 +642,32 @@ SOFTWARE.
         display: block;
         touch-action: none;
         cursor: crosshair;
+      }
+      .playhead-overlay {
+        position: absolute;
+        top: 14px;
+        left: 0;
+        z-index: 2;
+        display: none;
+        width: 2px;
+        background: #ff5d73;
+        box-shadow: 0 0 5px #ff5d7388;
+        pointer-events: none;
+        will-change: transform;
+      }
+      .playhead-overlay::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -4px;
+        width: 0;
+        height: 0;
+        border-top: 7px solid #ff5d73;
+        border-right: 5px solid transparent;
+        border-left: 5px solid transparent;
+      }
+      #pianoPlayhead {
+        top: 30px;
       }
       #stepView {
         flex: 1;
@@ -787,8 +854,8 @@ SOFTWARE.
         padding: 0 10px;
         border-top: 1px solid var(--line);
         background: #0e1015;
-        color: var(--muted);
-        font-size: 9px;
+        color: #aab5c7;
+        font-size: 10px;
         letter-spacing: 0.4px;
         overflow: hidden;
         white-space: nowrap;
@@ -801,9 +868,9 @@ SOFTWARE.
       .footer-button {
         border: 0;
         background: transparent;
-        color: var(--muted);
+        color: inherit;
         padding: 0;
-        font-size: 9px;
+        font-size: 10px;
       }
       .footer-button:hover {
         color: var(--cyan);
@@ -1137,7 +1204,8 @@ SOFTWARE.
         min-width: 30px;
         border-color: #55e6ff55;
       }
-      .typing-key:active {
+      .typing-key:active,
+      .typing-key.active {
         background: var(--cyan);
         color: #101218;
         transform: translateY(2px);
@@ -1911,6 +1979,12 @@ SOFTWARE.
         }
         body.studio-fullscreen .studio-app-mount .bottom-panel {
           height: 306px;
+        }
+      }
+      @media (min-width: 761px) and (max-height: 800px) {
+        .studio-app-mount .bottom-panel,
+        body.studio-fullscreen .studio-app-mount .bottom-panel {
+          height: 260px;
         }
       }
       body.studio-fullscreen {
@@ -2801,6 +2875,178 @@ SOFTWARE.
           animation-iteration-count: 1 !important;
         }
       }
+      .tour-layer {
+        position: fixed;
+        inset: 0;
+        z-index: 180;
+        pointer-events: none;
+      }
+      .tour-layer[hidden],
+      .tour-prompt[hidden] {
+        display: none !important;
+      }
+      .tour-spotlight {
+        position: fixed;
+        box-sizing: border-box;
+        border: 2px solid var(--site-cyan);
+        border-radius: 10px;
+        box-shadow:
+          0 0 0 9999px rgba(3, 7, 18, 0.76),
+          0 0 24px rgba(85, 230, 255, 0.42);
+        transition:
+          top 160ms ease,
+          left 160ms ease,
+          width 160ms ease,
+          height 160ms ease;
+      }
+      .tour-tooltip {
+        position: fixed;
+        box-sizing: border-box;
+        width: min(370px, calc(100vw - 24px));
+        padding: 17px;
+        border: 1px solid #3d5266;
+        border-radius: 13px;
+        outline: none;
+        background: rgba(15, 23, 34, 0.98);
+        box-shadow: 0 18px 55px #000a;
+        color: var(--site-text);
+        pointer-events: auto;
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+      }
+      .tour-tooltip-header,
+      .tour-tooltip-actions,
+      .tour-prompt-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .tour-tooltip-header {
+        justify-content: space-between;
+        margin-bottom: 8px;
+      }
+      .tour-step-label {
+        color: var(--site-cyan);
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+      .tour-close {
+        width: 28px;
+        height: 28px;
+        padding: 0;
+        border: 0;
+        border-radius: 6px;
+        background: transparent;
+        color: var(--site-muted);
+        font-size: 20px;
+        cursor: pointer;
+      }
+      .tour-close:hover,
+      .tour-close:focus-visible {
+        background: #ffffff12;
+        color: #fff;
+      }
+      .tour-tooltip h2 {
+        margin: 0 0 7px;
+        font-size: 19px;
+        line-height: 1.25;
+      }
+      .tour-tooltip p {
+        margin: 0 0 10px;
+        color: #b8c5d6;
+        font-size: 12px;
+        line-height: 1.55;
+      }
+      .tour-tooltip .tour-action-hint {
+        margin-bottom: 14px;
+        color: var(--site-cyan);
+        font-size: 11px;
+      }
+      .tour-tooltip-actions {
+        flex-wrap: wrap;
+      }
+      .tour-tooltip-actions .tour-skip {
+        margin-left: auto;
+      }
+      .tour-button {
+        min-height: 34px;
+        padding: 7px 12px;
+        border: 1px solid #40536a;
+        border-radius: 7px;
+        background: #182535;
+        color: #e9f4ff;
+        font: inherit;
+        font-size: 11px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .tour-button:hover,
+      .tour-button:focus-visible {
+        border-color: var(--site-cyan);
+        outline: none;
+      }
+      .tour-button.primary {
+        border-color: var(--site-cyan);
+        background: var(--site-cyan);
+        color: #07111b;
+      }
+      .tour-button:disabled {
+        opacity: 0.4;
+        cursor: default;
+      }
+      .tour-prompt {
+        position: fixed;
+        right: 18px;
+        bottom: 18px;
+        z-index: 190;
+        box-sizing: border-box;
+        width: min(390px, calc(100vw - 36px));
+        padding: 16px;
+        border: 1px solid #3d5266;
+        border-radius: 13px;
+        background: rgba(15, 23, 34, 0.98);
+        box-shadow: 0 18px 55px #000a;
+        color: var(--site-text);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+      }
+      .tour-prompt strong {
+        display: block;
+        margin-bottom: 5px;
+        font-size: 14px;
+      }
+      .tour-prompt p {
+        margin: 0 0 12px;
+        color: #b8c5d6;
+        font-size: 12px;
+        line-height: 1.5;
+      }
+      .tour-prompt-actions {
+        flex-wrap: wrap;
+      }
+      .nav-tour-button {
+        white-space: nowrap;
+      }
+      @media (max-width: 1150px) {
+        .nav-tour-button {
+          display: none;
+        }
+      }
+      @media (max-width: 600px) {
+        .tour-prompt {
+          right: 12px;
+          bottom: 12px;
+          width: calc(100vw - 24px);
+        }
+        .tour-tooltip {
+          padding: 14px;
+        }
+        .tour-tooltip-actions .tour-skip {
+          margin-left: 0;
+        }
+      }
     </style>
   </head>
   <body>
@@ -2900,6 +3146,14 @@ SOFTWARE.
             ><span class="support-compact">Get Pro</span>
           </button>
           <button
+            class="site-button secondary nav-tour-button"
+            id="startTourBtn"
+            type="button"
+            title="Start the four-step interactive studio tour"
+          >
+            Interactive Tour
+          </button>
+          <button
             class="site-button secondary"
             id="copyStudioLinkBtn"
             type="button"
@@ -2961,6 +3215,14 @@ SOFTWARE.
               ><span>·</span><span>native Web Audio · zero dependencies</span>
             </div>
             <div class="frame-actions">
+              <button
+                class="frame-button"
+                id="studioTourBtn"
+                type="button"
+                title="Start the four-step interactive studio tour"
+              >
+                Interactive Tour
+              </button>
               <button
                 class="frame-button"
                 id="backToOverviewBtn"
@@ -3081,122 +3343,141 @@ SOFTWARE.
                 </div>
               </header>
               <div class="toolbar glass">
-                <button class="tool-button accent" data-add="synth">
-                  ＋ Synth</button
-                ><button class="tool-button accent" data-add="drum">
-                  ＋ Drums</button
-                ><button class="tool-button accent" data-add="audio">
-                  ＋ Audio</button
-                ><span class="divider"></span>
-                <label class="tool-label"
-                  >Snap
-                  <select id="snapSelect">
-                    <option value="bar">Bar</option>
-                    <option value="1">1/4</option>
-                    <option value="0.5">1/8</option>
-                    <option value="0.25" selected>1/16</option>
-                  </select></label
-                >
-                <label class="tool-label"
-                  >Zoom
-                  <input
-                    id="zoomRange"
-                    type="range"
-                    min="0.45"
-                    max="2.8"
-                    step="0.05"
-                    value="1"
-                /></label>
-                <button
-                  id="splitBtn"
-                  class="tool-button"
-                  title="Split selected region at playhead (X)"
-                >
-                  Split</button
-                ><button
-                  id="deleteBtn"
-                  class="tool-button danger"
-                  title="Delete selection (Delete)"
-                >
-                  Delete</button
-                ><button
-                  id="metroBtn"
-                  class="tool-button"
-                  title="Toggle metronome (M)"
-                >
-                  Metronome</button
-                ><span class="divider"></span>
-                <button
-                  id="automationBtn"
-                  class="tool-button"
-                  title="Toggle automation lanes (Shift+A)"
-                >
-                  Automation
-                </button>
-                <select
-                  id="automationParameter"
-                  aria-label="Automation parameter"
-                  hidden
-                >
-                  <option value="volume">Volume</option>
-                  <option value="pan">Pan</option>
-                  <option value="filter">Low-Pass Cutoff</option>
-                </select>
-                <button
-                  id="undoBtn"
-                  class="tool-button"
-                  title="Undo (Ctrl/Cmd+Z)"
-                >
-                  Undo
-                </button>
-                <button
-                  id="redoBtn"
-                  class="tool-button"
-                  title="Redo (Ctrl/Cmd+Shift+Z)"
-                >
-                  Redo
-                </button>
-                <button id="importAudioBtn" class="tool-button accent">
-                  Import Audio
-                </button>
-                <label
-                  class="tool-label midi-selector"
-                  title="Hardware MIDI input"
-                >
-                  MIDI Input
-                  <select
-                    id="midiDeviceSelect"
-                    aria-label="Hardware MIDI input"
-                    disabled
+                <div class="toolbar-primary">
+                  <button class="tool-button accent" data-add="synth">
+                    ＋ Synth</button
+                  ><button class="tool-button accent" data-add="drum">
+                    ＋ Drums</button
+                  ><button class="tool-button accent" data-add="audio">
+                    ＋ Audio</button
+                  ><span class="divider"></span>
+                  <label class="tool-label"
+                    >Snap
+                    <select id="snapSelect">
+                      <option value="bar">Bar</option>
+                      <option value="1">1/4</option>
+                      <option value="0.5">1/8</option>
+                      <option value="0.25" selected>1/16</option>
+                    </select></label
                   >
-                    <option value="checking">Checking…</option>
+                  <label class="tool-label"
+                    >Zoom
+                    <input
+                      id="zoomRange"
+                      type="range"
+                      min="0.45"
+                      max="2.8"
+                      step="0.05"
+                      value="1"
+                  /></label>
+                  <button
+                    id="splitBtn"
+                    class="tool-button"
+                    title="Split selected region at playhead (X)"
+                  >
+                    Split</button
+                  ><button
+                    id="deleteBtn"
+                    class="tool-button danger"
+                    title="Delete selection (Delete)"
+                  >
+                    Delete</button
+                  ><button
+                    id="metroBtn"
+                    class="tool-button"
+                    title="Toggle metronome (M)"
+                  >
+                    Metronome</button
+                  ><span class="divider"></span>
+                  <button
+                    id="automationBtn"
+                    class="tool-button"
+                    title="Toggle automation lanes (Shift+A)"
+                  >
+                    Automation
+                  </button>
+                  <select
+                    id="automationParameter"
+                    aria-label="Automation parameter"
+                    hidden
+                  >
+                    <option value="volume">Volume</option>
+                    <option value="pan">Pan</option>
+                    <option value="filter">Low-Pass Cutoff</option>
                   </select>
-                </label>
-                <button
-                  id="sessionBtn"
-                  class="tool-button accent"
-                  title="Open Smart Session Player"
+                  <button
+                    id="undoBtn"
+                    class="tool-button"
+                    title="Undo (Ctrl/Cmd+Z)"
+                  >
+                    Undo
+                  </button>
+                  <button
+                    id="redoBtn"
+                    class="tool-button"
+                    title="Redo (Ctrl/Cmd+Shift+Z)"
+                  >
+                    Redo
+                  </button>
+                  <button id="importAudioBtn" class="tool-button accent">
+                    Import Audio
+                  </button>
+                  <label
+                    class="tool-label midi-selector"
+                    title="Hardware MIDI input"
+                  >
+                    MIDI Input
+                    <select
+                      id="midiDeviceSelect"
+                      aria-label="Hardware MIDI input"
+                      disabled
+                    >
+                      <option value="checking">Checking…</option>
+                    </select>
+                  </label>
+                  <button
+                    id="sessionBtn"
+                    class="tool-button accent"
+                    title="Open Smart Session Player"
+                  >
+                    Session Player
+                  </button>
+                  <button
+                    id="typingBtn"
+                    class="tool-button"
+                    title="Musical Typing (Ctrl/Cmd+K)"
+                  >
+                    Musical Typing
+                  </button>
+                </div>
+                <div
+                  class="project-actions"
+                  role="group"
+                  aria-label="Project actions"
                 >
-                  Session Player
-                </button>
-                <button
-                  id="typingBtn"
-                  class="tool-button"
-                  title="Musical Typing (Ctrl/Cmd+K)"
-                >
-                  Musical Typing
-                </button>
-                <button id="newBtn" class="tool-button">New</button
-                ><button id="saveBtn" class="tool-button">Save JSON</button
-                ><button id="loadBtn" class="tool-button">Load JSON</button
-                ><button id="exportBtn" class="tool-button accent">
-                  Export WAV</button
-                ><button id="stemsBtn" class="tool-button accent">
-                  Export Stems</button
-                ><span class="divider"></span
-                ><button id="libraryBtn" class="tool-button active">
-                  Sound Library
-                </button>
+                  <button
+                    id="newBtn"
+                    class="tool-button"
+                    aria-label="New Empty Project"
+                  >
+                    New Empty Project</button
+                  ><button
+                    id="demoBtn"
+                    class="tool-button accent"
+                    aria-label="Load Demo Song"
+                  >
+                    Load Demo Song</button
+                  ><button id="saveBtn" class="tool-button">Save JSON</button
+                  ><button id="loadBtn" class="tool-button">Load JSON</button
+                  ><button id="exportBtn" class="tool-button accent">
+                    Export WAV</button
+                  ><button id="stemsBtn" class="tool-button accent">
+                    Export Stems</button
+                  ><span class="divider"></span
+                  ><button id="libraryBtn" class="tool-button active">
+                    Sound Library
+                  </button>
+                </div>
               </div>
               <div class="workspace">
                 <section class="center-column">
@@ -3213,6 +3494,11 @@ SOFTWARE.
                           tabindex="0"
                           aria-label="Music arrangement timeline"
                         ></canvas>
+                        <div
+                          id="timelinePlayhead"
+                          class="playhead-overlay"
+                          aria-hidden="true"
+                        ></div>
                       </div>
                     </div>
                   </div>
@@ -3237,6 +3523,11 @@ SOFTWARE.
                           tabindex="0"
                           aria-label="Piano roll editor"
                         ></canvas>
+                        <div
+                          id="pianoPlayhead"
+                          class="playhead-overlay"
+                          aria-hidden="true"
+                        ></div>
                       </div>
                       <div id="stepView" hidden></div>
                       <div id="editorEmpty" class="editor-empty" hidden>
@@ -4149,6 +4440,67 @@ SOFTWARE.
       <div id="modal" class="modal" role="dialog" aria-modal="true"></div>
     </div>
     <div id="toastContainer" role="status" aria-live="polite"></div>
+    <div
+      id="tourPrompt"
+      class="tour-prompt"
+      role="dialog"
+      aria-labelledby="tourPromptTitle"
+      aria-describedby="tourPromptDescription"
+      hidden
+    >
+      <strong id="tourPromptTitle">New to Muzuka?</strong>
+      <p id="tourPromptDescription">
+        Take a 30-second interactive tour of Play, track controls, the Piano
+        Roll, and the Sound Library.
+      </p>
+      <div class="tour-prompt-actions">
+        <button id="tourPromptStart" class="tour-button primary" type="button">
+          Start 30-Second Tour
+        </button>
+        <button id="tourPromptSkip" class="tour-button" type="button">
+          Skip
+        </button>
+      </div>
+    </div>
+    <div id="tourLayer" class="tour-layer" hidden>
+      <div id="tourSpotlight" class="tour-spotlight" aria-hidden="true"></div>
+      <section
+        id="tourTooltip"
+        class="tour-tooltip"
+        role="dialog"
+        aria-modal="false"
+        aria-labelledby="tourTitle"
+        aria-describedby="tourDescription tourActionHint"
+        tabindex="-1"
+      >
+        <div class="tour-tooltip-header">
+          <span id="tourStepLabel" class="tour-step-label"></span>
+          <button
+            id="tourCloseBtn"
+            class="tour-close"
+            type="button"
+            aria-label="Close interactive tour"
+            title="Close tour (Escape)"
+          >
+            ×
+          </button>
+        </div>
+        <h2 id="tourTitle"></h2>
+        <p id="tourDescription"></p>
+        <p id="tourActionHint" class="tour-action-hint"></p>
+        <div class="tour-tooltip-actions">
+          <button id="tourBackBtn" class="tour-button" type="button">
+            Back
+          </button>
+          <button id="tourNextBtn" class="tour-button primary" type="button">
+            Next
+          </button>
+          <button id="tourSkipBtn" class="tour-button tour-skip" type="button">
+            Skip tour
+          </button>
+        </div>
+      </section>
+    </div>
     <script>
       "use strict";
       const $ = (id) => document.getElementById(id);
@@ -4183,6 +4535,7 @@ SOFTWARE.
       const PRO_STORAGE_KEY = "muzuka.pro.activation.v1";
       const PRO_INSTANCE_KEY = "muzuka.pro.instance.v1";
       const PACK_STORAGE_KEY = "muzuka.expansion-packs.v1";
+      const TOUR_STORAGE_KEY = "muzuka.tour.v1";
       const MAX_PACK_BYTES = 1024 * 1024;
       const PROVIDER_ENDPOINTS = {
         gumroad: "https://api.gumroad.com/v2/licenses/verify",
@@ -4211,6 +4564,14 @@ SOFTWARE.
         { id: "tom", name: "Tom", pitch: 45, color: "#72f1b8" },
         { id: "crash", name: "Crash", pitch: 49, color: "#f78fb3" },
       ];
+      const GRAND_PIANO = Object.freeze({
+        attack: 0.003,
+        release: 0.18,
+        hammerDuration: 0.025,
+        unisonDetune: 3,
+        lowpassBase: 1600,
+        lowpassVelocity: 2400,
+      });
       const INSTRUMENTS = {
         synth: { name: "Analog Poly Synth", kind: "synth" },
         grand: {
@@ -4219,6 +4580,14 @@ SOFTWARE.
           bases: [36, 48, 60, 72, 84],
           duration: 2.8,
           gate: false,
+          patch: {
+            adsr: {
+              attack: GRAND_PIANO.attack,
+              decay: 0.18,
+              sustain: 0.62,
+              release: GRAND_PIANO.release,
+            },
+          },
         },
         epiano: {
           name: "Electric Piano",
@@ -4427,6 +4796,9 @@ SOFTWARE.
       function midiFrequency(note) {
         return 440 * Math.pow(2, (note - 69) / 12);
       }
+      function midiRatio(note, base = 0) {
+        return midiFrequency(note) / midiFrequency(base);
+      }
       function makeNote(pitch, start, duration, velocity = 0.8) {
         return { id: uid("note"), pitch, start, duration, velocity };
       }
@@ -4588,64 +4960,128 @@ SOFTWARE.
           );
         }
       }
+      const DEMO_PROGRESSION = [
+        {
+          root: 36,
+          chord: [60, 63, 67, 72],
+          arp: [60, 63, 67, 72, 67, 63, 67, 63],
+          lead: [72, 75, 79, 77, 75, 72, 70, 72],
+        },
+        {
+          root: 32,
+          chord: [56, 60, 63, 68],
+          arp: [56, 60, 63, 68, 63, 60, 56, 60],
+          lead: [68, 72, 75, 79, 75, 72, 68, 63],
+        },
+        {
+          root: 39,
+          chord: [63, 67, 70, 75],
+          arp: [63, 67, 70, 75, 70, 67, 63, 67],
+          lead: [75, 79, 82, 79, 77, 75, 70, 67],
+        },
+        {
+          root: 34,
+          chord: [58, 62, 65, 70],
+          arp: [58, 62, 65, 70, 65, 62, 58, 62],
+          lead: [70, 74, 77, 79, 77, 74, 72, 70],
+        },
+        {
+          root: 41,
+          chord: [60, 65, 68, 72],
+          arp: [60, 65, 68, 72, 68, 65, 60, 65],
+          lead: [72, 77, 80, 77, 75, 72, 68, 65],
+        },
+        {
+          root: 36,
+          chord: [60, 63, 67, 72],
+          arp: [60, 63, 67, 72, 67, 63, 67, 63],
+          lead: [79, 75, 72, 70, 72, 75, 79, 82],
+        },
+        {
+          root: 32,
+          chord: [56, 60, 63, 68],
+          arp: [56, 60, 63, 68, 63, 60, 56, 60],
+          lead: [80, 79, 75, 72, 68, 72, 75, 79],
+        },
+        {
+          root: 31,
+          chord: [55, 58, 62, 67],
+          arp: [55, 58, 62, 67, 62, 58, 55, 58],
+          lead: [67, 70, 74, 77, 74, 70, 67, 72],
+        },
+      ];
+      function addDemoPart(region, bars, part) {
+        bars.forEach((bar, barIndex) => {
+          const start = barIndex * 4;
+          if (part === "bass") {
+            for (let step = 0; step < 8; step++)
+              region.notes.push(
+                makeNote(
+                  bar.root + (step === 3 ? 12 : step === 6 ? 7 : 0),
+                  start + step * 0.5,
+                  0.38,
+                  0.62 + (step % 3) * 0.06,
+                ),
+              );
+          } else if (part === "chords") {
+            bar.chord.forEach((pitch, index) => {
+              region.notes.push(
+                makeNote(pitch, start, 3.75, 0.28 + index * 0.025),
+              );
+              region.notes.push(
+                makeNote(pitch, start + 2.5, 0.35, 0.18 + index * 0.015),
+              );
+            });
+          } else if (part === "arp") {
+            bar.arp.forEach((pitch, index) =>
+              region.notes.push(
+                makeNote(
+                  pitch,
+                  start + index * 0.5,
+                  0.38,
+                  0.38 + (index % 3) * 0.07,
+                ),
+              ),
+            );
+          } else if (part === "lead") {
+            bar.lead.forEach((pitch, index) => {
+              if (index % 2 === 1 && barIndex !== bars.length - 1) return;
+              region.notes.push(
+                makeNote(
+                  pitch,
+                  start + index * 0.5,
+                  Math.max(
+                    0.05,
+                    Math.min(
+                      index === bar.lead.length - 1
+                        ? 1.2
+                        : index % 2 === 0
+                          ? 0.82
+                          : 0.38,
+                      region.length - start - index * 0.5,
+                    ),
+                  ),
+                  0.48 + (index % 3) * 0.06,
+                ),
+              );
+            });
+          }
+        });
+      }
       function demoProject() {
         const keys = defaultTrack("synth", 0);
         keys.id = "track-keys";
         keys.name = "Chords";
-        keys.instrument = "grand";
-        keys.volume = 0.78;
+        applyInstrumentDefinition(keys, "grand");
+        keys.volume = 0.72;
         keys.pan = -0.12;
-        keys.reverb.wet = 0.16;
-        keys.delay.wet = 0.08;
+        keys.reverb.wet = 0.18;
+        keys.delay.wet = 0.06;
         const keysRegion = makeRegion("midi", 0, 32);
         keysRegion.id = "region-keys";
-        const melody = [
-          60, 64, 67, 72, 71, 67, 64, 62, 60, 64, 67, 76, 74, 71, 67, 64,
-        ];
-        melody.forEach((pitch, index) =>
-          keysRegion.notes.push(
-            makeNote(
-              pitch,
-              index * 0.5,
-              index % 4 === 3 ? 0.9 : 0.42,
-              0.58 + (index % 3) * 0.13,
-            ),
-          ),
-        );
-        [0, 4].forEach((start) =>
-          [48, 55, 64].forEach((pitch) =>
-            keysRegion.notes.push(makeNote(pitch, start, 3.8, 0.34)),
-          ),
-        );
-        const chordProgression = [
-          [48, 55, 60, 64],
-          [53, 60, 64, 67],
-          [55, 62, 67, 71],
-          [50, 57, 62, 65],
-          [48, 55, 60, 64],
-          [53, 60, 64, 67],
-          [55, 62, 67, 74],
-          [48, 55, 60, 67],
-        ];
-        for (let bar = 2; bar < 8; bar++) {
-          const start = bar * 4;
-          chordProgression[bar].forEach((pitch, index) =>
-            keysRegion.notes.push(
-              makeNote(pitch, start, 3.75, 0.26 + index * 0.025),
-            ),
-          );
-          [72, 76, 79, 76, 74, 77, 81, 77].forEach((pitch, index) =>
-            keysRegion.notes.push(
-              makeNote(
-                pitch + (bar % 3 === 1 ? -2 : 0),
-                start + index * 0.5,
-                0.38,
-                0.42 + (index % 3) * 0.08,
-              ),
-            ),
-          );
-        }
+        addDemoPart(keysRegion, DEMO_PROGRESSION, "chords");
         keys.regions.push(keysRegion);
+
         const drums = defaultTrack("drum", 1);
         drums.id = "track-drums";
         drums.name = "Drums";
@@ -4689,6 +5125,7 @@ SOFTWARE.
           if (bar === 7) drumRegion.notes.push(makeNote(49, start, 1.4, 0.5));
         }
         drums.regions.push(drumRegion);
+
         const bass = defaultTrack("synth", 2);
         bass.id = "track-bass";
         bass.name = "Bass";
@@ -4700,37 +5137,40 @@ SOFTWARE.
         bass.reverb.wet = 0.03;
         const bassRegion = makeRegion("midi", 0, 32);
         bassRegion.id = "region-bass";
-        [36, 36, 43, 36, 39, 36, 34, 39].forEach((pitch, index) =>
-          bassRegion.notes.push(makeNote(pitch, index, 0.72, 0.78)),
-        );
-        const bassRoots = [36, 41, 43, 39, 36, 41, 34, 39];
-        for (let bar = 2; bar < 8; bar++)
-          for (let step = 0; step < 8; step++)
-            bassRegion.notes.push(
-              makeNote(
-                bassRoots[bar] + (step === 6 ? 7 : 0),
-                bar * 4 + step * 0.5,
-                0.38,
-                0.62 + (step % 3) * 0.06,
-              ),
-            );
+        addDemoPart(bassRegion, DEMO_PROGRESSION, "bass");
         bass.regions.push(bassRegion);
-        const audio = defaultTrack("audio", 3);
-        audio.id = "track-audio";
-        audio.name = "Lead";
-        audio.armed = false;
-        audio.volume = 0.42;
-        audio.reverb.wet = 0.12;
-        const audioRegion = makeRegion("audio", 0, 32);
-        audioRegion.id = "region-audio";
-        audioRegion.name = "Lead · procedural pluck";
-        audioRegion.loopId = "pluck-arp";
-        audioRegion.sourceBpm = 120;
-        audioRegion.gain = 0.62;
-        audioRegion.fadeIn = 1;
-        audioRegion.fadeOut = 2;
-        audioRegion.flex = true;
-        audio.regions.push(audioRegion);
+
+        const lead = defaultTrack("synth", 4);
+        lead.id = "track-lead";
+        lead.name = "Lead";
+        lead.instrument = "synth";
+        lead.waveform = "triangle";
+        lead.volume = 0.46;
+        lead.pan = 0.16;
+        lead.armed = false;
+        lead.filter.frequency = 3200;
+        lead.delay.wet = 0.14;
+        lead.reverb.wet = 0.1;
+        lead.adsr = { attack: 0.025, decay: 0.18, sustain: 0.55, release: 0.3 };
+        const leadRegion = makeRegion("midi", 0, 32);
+        leadRegion.id = "region-lead";
+        addDemoPart(leadRegion, DEMO_PROGRESSION, "lead");
+        lead.regions.push(leadRegion);
+
+        const arp = defaultTrack("synth", 5);
+        arp.id = "track-arp";
+        arp.name = "Arpeggio";
+        arp.instrument = "pluck";
+        arp.volume = 0.42;
+        arp.pan = 0.24;
+        arp.armed = false;
+        arp.delay.wet = 0.12;
+        arp.reverb.wet = 0.1;
+        const arpRegion = makeRegion("midi", 0, 32);
+        arpRegion.id = "region-arp";
+        addDemoPart(arpRegion, DEMO_PROGRESSION, "arp");
+        arp.regions.push(arpRegion);
+
         return {
           version: 3,
           name: "Muzuka Neon Sketch",
@@ -4743,7 +5183,7 @@ SOFTWARE.
           metronome: false,
           recordArmed: false,
           loop: { enabled: true, start: 0, end: 32 },
-          tracks: [keys, drums, bass, audio],
+          tracks: [keys, drums, bass, lead, arp],
         };
       }
       function normalizeProject(data) {
@@ -4990,7 +5430,7 @@ SOFTWARE.
           );
         return {
           buffer: cache.get(key),
-          rate: Math.pow(2, (note - base) / 12),
+          rate: midiRatio(note, base),
           definition,
         };
       }
@@ -5599,6 +6039,258 @@ SOFTWARE.
         );
         return graph;
       }
+      function usesGrandEngine(track) {
+        const sample = track?.sample || {};
+        return (
+          track?.instrument === "grand" &&
+          !isSynthInstrument(track) &&
+          Number(sample.trimStart || 0) === 0 &&
+          Number(sample.trimEnd ?? 1) === 1 &&
+          !sample.reverse
+        );
+      }
+      function createGrandPanner(context, pan) {
+        const panner = context.createStereoPanner
+          ? context.createStereoPanner()
+          : context.createPanner();
+        if (panner.pan) panner.pan.value = pan;
+        else if (panner.setPosition) panner.setPosition(pan, 0, 0);
+        return panner;
+      }
+      function playGrandPianoNote(
+        context,
+        nodes,
+        track,
+        note,
+        time,
+        duration,
+        velocity,
+        registerSource,
+        interactive,
+      ) {
+        const frequency = midiFrequency(note.pitch);
+        const end = time + Math.max(0.08, duration);
+        const attack = clamp(
+          Number(track.adsr?.attack) || GRAND_PIANO.attack,
+          0.003,
+          0.03,
+        );
+        const release = clamp(
+          Number(track.adsr?.release) || GRAND_PIANO.release,
+          0.02,
+          0.6,
+        );
+        const decay = clamp(Number(track.adsr?.decay) || 0.18, 0.04, 1.2);
+        const sustain = clamp(Number(track.adsr?.sustain ?? 0.62), 0.08, 0.95);
+        const peak = 0.2 * (0.35 + 0.65 * velocity);
+        const bloomTime =
+          time + attack + Math.min(decay, Math.max(0.04, duration * 0.35));
+        const sustainLevel = Math.max(0.0001, peak * sustain * 0.42);
+        const bloomLevel = Math.max(
+          sustainLevel,
+          peak * (0.62 + 0.18 * velocity),
+        );
+        const envelope = context.createGain();
+        const body = context.createBiquadFilter();
+        const lowpass = context.createBiquadFilter();
+        body.type = "peaking";
+        body.frequency.value = clamp(frequency / 2, 80, 240);
+        body.Q.value = 0.9;
+        body.gain.value = 2.4;
+        lowpass.type = "lowpass";
+        lowpass.Q.value = 0.55;
+        lowpass.frequency.setValueAtTime(
+          GRAND_PIANO.lowpassBase + GRAND_PIANO.lowpassVelocity * velocity,
+          time,
+        );
+        lowpass.frequency.exponentialRampToValueAtTime(
+          Math.max(400, 900 + 1800 * velocity),
+          interactive ? time + 2.5 : end + release,
+        );
+        envelope.gain.setValueAtTime(0.0001, time);
+        envelope.gain.linearRampToValueAtTime(peak, time + attack);
+        envelope.gain.exponentialRampToValueAtTime(bloomLevel, bloomTime);
+        if (interactive)
+          envelope.gain.exponentialRampToValueAtTime(
+            sustainLevel,
+            time + Math.max(1.8, bloomTime - time),
+          );
+        else {
+          envelope.gain.exponentialRampToValueAtTime(
+            sustainLevel,
+            Math.max(bloomTime, end),
+          );
+          envelope.gain.exponentialRampToValueAtTime(
+            0.0001,
+            Math.max(bloomTime, end) + release,
+          );
+        }
+        envelope.connect(body);
+        body.connect(lowpass);
+        lowpass.connect(nodes.input);
+        const filterModulated =
+          track.lfo.destination === "filter" &&
+          track.lfo.depth > 0 &&
+          nodes.lfoDepth;
+        if (filterModulated) nodes.lfoDepth.connect(lowpass.frequency);
+        const voiceSources = [];
+        const endedSources = new Set();
+        let complete = false;
+        let released = false;
+        const cleanupVoice = () => {
+          envelope.disconnect();
+          body.disconnect();
+          lowpass.disconnect();
+          if (filterModulated)
+            try {
+              nodes.lfoDepth.disconnect(lowpass.frequency);
+            } catch {}
+        };
+        const releaseVoice = (releaseTime) => {
+          if (released) return;
+          released = true;
+          const at = Math.max(releaseTime, context.currentTime);
+          if (typeof envelope.gain.cancelAndHoldAtTime === "function")
+            envelope.gain.cancelAndHoldAtTime(at);
+          else envelope.gain.cancelScheduledValues(at);
+          envelope.gain.setTargetAtTime(
+            0.0001,
+            at,
+            Math.max(0.005, release / 4),
+          );
+          voiceSources.forEach((source) => {
+            try {
+              source.stop(at + release + 0.02);
+            } catch {}
+          });
+        };
+        const registerVoice = (source, cleanup) => {
+          voiceSources.push(source);
+          registerSource(source, () => {
+            cleanup();
+            endedSources.add(source);
+            if (complete && endedSources.size === voiceSources.length)
+              cleanupVoice();
+          });
+          if (interactive) source.__muzukaRelease = releaseVoice;
+        };
+        const pitchModulated =
+          track.lfo.destination === "pitch" &&
+          track.lfo.depth > 0 &&
+          nodes.lfoDepth;
+        const courses = [
+          {
+            detune: -GRAND_PIANO.unisonDetune,
+            pan: -0.28,
+            type: "triangle",
+            gain: 0.48,
+          },
+          { detune: 0, pan: 0, type: "sine", gain: 0.32 },
+          {
+            detune: GRAND_PIANO.unisonDetune,
+            pan: 0.28,
+            type: "triangle",
+            gain: 0.48,
+          },
+        ];
+        courses.forEach((course) => {
+          const oscillator = context.createOscillator();
+          const gain = context.createGain();
+          const panner = createGrandPanner(context, course.pan);
+          oscillator.type = course.type;
+          oscillator.frequency.value = frequency;
+          oscillator.detune.value = course.detune;
+          gain.gain.value = course.gain;
+          oscillator.connect(gain);
+          gain.connect(panner);
+          panner.connect(envelope);
+          if (pitchModulated) nodes.lfoDepth.connect(oscillator.detune);
+          registerVoice(oscillator, () => {
+            oscillator.disconnect();
+            gain.disconnect();
+            panner.disconnect();
+            if (pitchModulated)
+              try {
+                nodes.lfoDepth.disconnect(oscillator.detune);
+              } catch {}
+          });
+          oscillator.start(time);
+          if (!interactive) oscillator.stop(end + release + 0.03);
+        });
+        [2, 3, 4].forEach((partial) => {
+          const partialFrequency =
+            frequency * partial * (1 + 0.00006 * partial * partial);
+          if (partialFrequency >= context.sampleRate * 0.45) return;
+          const oscillator = context.createOscillator();
+          const gain = context.createGain();
+          const panner = createGrandPanner(
+            context,
+            partial % 2 === 0 ? -0.16 : 0.16,
+          );
+          oscillator.type = "sine";
+          oscillator.frequency.value = partialFrequency;
+          gain.gain.value =
+            (0.16 / Math.pow(partial, 1.3)) *
+            Math.pow(velocity, partial * 0.65);
+          oscillator.connect(gain);
+          gain.connect(panner);
+          panner.connect(envelope);
+          if (pitchModulated) nodes.lfoDepth.connect(oscillator.detune);
+          registerVoice(oscillator, () => {
+            oscillator.disconnect();
+            gain.disconnect();
+            panner.disconnect();
+            if (pitchModulated)
+              try {
+                nodes.lfoDepth.disconnect(oscillator.detune);
+              } catch {}
+          });
+          oscillator.start(time);
+          if (!interactive) oscillator.stop(end + release + 0.03);
+        });
+        const hammerLength = Math.max(
+          1,
+          Math.ceil(context.sampleRate * GRAND_PIANO.hammerDuration),
+        );
+        const hammerBuffer = context.createBuffer(
+          1,
+          hammerLength,
+          context.sampleRate,
+        );
+        const hammerData = hammerBuffer.getChannelData(0);
+        const random = randomGenerator(
+          hashString(
+            `grand-hammer:${note.pitch}:${Math.round(velocity * 100)}`,
+          ),
+        );
+        for (let index = 0; index < hammerLength; index++)
+          hammerData[index] =
+            (random() * 2 - 1) * Math.pow(1 - index / hammerLength, 2);
+        const hammer = context.createBufferSource();
+        const hammerFilter = context.createBiquadFilter();
+        const hammerGain = context.createGain();
+        hammer.buffer = hammerBuffer;
+        hammerFilter.type = "bandpass";
+        hammerFilter.frequency.value = clamp(frequency * 4, 900, 6500);
+        hammerFilter.Q.value = 0.7;
+        hammerGain.gain.setValueAtTime(0.1 * velocity, time);
+        hammerGain.gain.exponentialRampToValueAtTime(
+          0.0001,
+          time + GRAND_PIANO.hammerDuration,
+        );
+        hammer.connect(hammerFilter);
+        hammerFilter.connect(hammerGain);
+        hammerGain.connect(body);
+        registerVoice(hammer, () => {
+          hammer.disconnect();
+          hammerFilter.disconnect();
+          hammerGain.disconnect();
+        });
+        hammer.start(time);
+        hammer.stop(time + GRAND_PIANO.hammerDuration + 0.005);
+        complete = true;
+        if (endedSources.size === voiceSources.length) cleanupVoice();
+      }
       function playNote(
         context,
         graph,
@@ -5608,6 +6300,7 @@ SOFTWARE.
         time,
         durationBeats,
         register = () => {},
+        interactive = false,
       ) {
         const nodes = graph.tracks.get(track.id);
         if (!nodes) return [];
@@ -5685,6 +6378,18 @@ SOFTWARE.
               Math.max(time + attack + decay, end) + release + 0.03,
             );
           });
+        } else if (usesGrandEngine(track)) {
+          playGrandPianoNote(
+            context,
+            nodes,
+            track,
+            note,
+            time,
+            duration,
+            velocity,
+            registerSource,
+            interactive,
+          );
         } else {
           const {
             buffer: rawBuffer,
@@ -5746,7 +6451,7 @@ SOFTWARE.
         const gain = context.createGain();
         const imported = Boolean(region.assetId);
         const follow = region.flex ?? !imported;
-        const transposeRate = Math.pow(2, (region.transpose || 0) / 12);
+        const transposeRate = midiRatio(region.transpose || 0);
         const tempoRate = follow ? project.bpm / (region.sourceBpm || 120) : 1;
         const rate = tempoRate * (region.rate || 1) * transposeRate;
         source.buffer = buffer;
@@ -5818,7 +6523,7 @@ SOFTWARE.
                   track.sample,
                   `${track.id}:drum:${track.kit}:${voice.id}:${velocityLayer(velocity)}`,
                 );
-              } else if (!isSynthInstrument(track)) {
+              } else if (!isSynthInstrument(track) && !usesGrandEngine(track)) {
                 const { buffer: rawBuffer } = getPitchedBuffer(
                   context,
                   track.instrument,
@@ -6253,6 +6958,7 @@ SOFTWARE.
                 this.context.currentTime,
                 track.type === "drum" ? 0.25 : 3,
                 (source, cleanup) => this.register(source, cleanup),
+                true,
               );
               const record = {
                 trackId: track.id,
@@ -6299,6 +7005,7 @@ SOFTWARE.
                 }
               }
               this.live.set(code, record);
+              requestRender();
             })
             .catch((error) => toast(error.message, "error"));
         }
@@ -6306,6 +7013,7 @@ SOFTWARE.
           const record = this.live.get(code);
           if (!record) return;
           this.live.delete(code);
+          requestRender();
           if (record.noteId && record.regionId) {
             const track = state.tracks.find(
               (item) => item.id === record.trackId,
@@ -6332,7 +7040,9 @@ SOFTWARE.
           if (this.context)
             record.sources.forEach((source) => {
               try {
-                source.stop(this.context.currentTime + 0.06);
+                if (source.__muzukaRelease)
+                  source.__muzukaRelease(this.context.currentTime);
+                else source.stop(this.context.currentTime + 0.06);
               } catch {}
             });
         }
@@ -6370,6 +7080,25 @@ SOFTWARE.
           const gain = this.context.createGain();
           gain.gain.value = 0.65;
           gain.connect(this.graph.masterInput);
+          if (instrumentId === "grand") {
+            const track = defaultTrack("synth", 0);
+            track.id = "preview-grand";
+            applyInstrumentDefinition(track, "grand");
+            const graph = {
+              tracks: new Map([[track.id, { input: gain, lfoDepth: null }]]),
+            };
+            playNote(
+              this.context,
+              graph,
+              state,
+              track,
+              { pitch: 60, velocity: 0.85 },
+              this.context.currentTime,
+              1.5,
+            );
+            setTimeout(() => gain.disconnect(), 4000);
+            return;
+          }
           let source;
           const definition = INSTRUMENTS[instrumentId];
           if (definition?.kind === "synth") {
@@ -6471,6 +7200,7 @@ SOFTWARE.
           canvas.width = Math.round(width * ratio);
           canvas.height = Math.round(height * ratio);
         }
+        $("timelinePlayhead").style.height = `${Math.max(0, height - 14)}px`;
         $("arrangementContent").style.width = `${HEADER_W() + width}px`;
         $("trackHeaders").style.height = `${height}px`;
       }
@@ -6635,20 +7365,6 @@ SOFTWARE.
           if (ui.automationEnabled)
             drawAutomationLane(context, track, y, width);
         });
-        const playheadX = beatToX(ui.currentBeat);
-        context.strokeStyle = "#ff5d73";
-        context.lineWidth = 1.5;
-        context.beginPath();
-        context.moveTo(playheadX, 14);
-        context.lineTo(playheadX, height);
-        context.stroke();
-        context.fillStyle = "#ff5d73";
-        context.beginPath();
-        context.moveTo(playheadX - 5, 14);
-        context.lineTo(playheadX + 5, 14);
-        context.lineTo(playheadX, 21);
-        context.closePath();
-        context.fill();
       }
       function renderTrackHeaders() {
         $("trackHeaders").innerHTML =
@@ -6659,8 +7375,8 @@ SOFTWARE.
                 track,
               ) => `<div class="track-header ${track.id === ui.selectedTrackId ? "selected" : ""}" data-track-id="${escapeHtml(track.id)}" style="--track-color:${track.color}">
  <div class="track-line"><button class="mini-button engine-icon" data-action="engine" title="Open Muzuka Engine" ${track.type === "audio" ? "disabled" : ""}>◈</button><input class="track-name" data-field="name" value="${escapeHtml(track.name)}" aria-label="Track name"><span class="track-type">${track.type === "drum" ? "DRUM" : track.type === "audio" ? "AUDIO" : escapeHtml(INSTRUMENTS[track.instrument]?.name || "SYNTH")}</span></div>
- <div class="track-line"><button class="mini-button ${track.mute ? "active" : ""}" data-action="mute" title="Mute">M</button><button class="mini-button ${track.solo ? "active" : ""}" data-action="solo" title="Solo">S</button><button class="mini-button ${track.armed ? "active" : ""}" data-action="arm" title="Arm recording / microphone">●</button><button class="mini-button" data-action="add-region" title="Add region" ${track.type === "audio" ? "disabled" : ""}>＋</button><button class="mini-button delete-track" data-action="delete-track" title="Delete track">×</button></div>
- <div class="track-line"><span class="fader-label">V</span><input data-field="volume" type="range" min="0" max="1.2" step="0.01" value="${track.volume}" aria-label="${escapeHtml(track.name)} volume"><span class="fader-label">P</span><input data-field="pan" type="range" min="-1" max="1" step="0.01" value="${track.pan}" aria-label="${escapeHtml(track.name)} pan"></div></div>`,
+ <div class="track-line"><button class="mini-button ${track.mute ? "active" : ""}" data-action="mute" title="${escapeHtml(track.name)}: mute track" aria-label="Mute ${escapeHtml(track.name)}" aria-pressed="${track.mute}">M</button><button class="mini-button ${track.solo ? "active" : ""}" data-action="solo" title="${escapeHtml(track.name)}: solo track" aria-label="Solo ${escapeHtml(track.name)}" aria-pressed="${track.solo}">S</button><button class="mini-button ${track.armed ? "active" : ""}" data-action="arm" title="${escapeHtml(track.name)}: arm recording or microphone" aria-label="Arm ${escapeHtml(track.name)} for recording" aria-pressed="${track.armed}">●</button><button class="mini-button" data-action="add-region" title="Add a region to ${escapeHtml(track.name)}" aria-label="Add region to ${escapeHtml(track.name)}" ${track.type === "audio" ? "disabled" : ""}>＋</button><button class="mini-button delete-track" data-action="delete-track" title="Delete ${escapeHtml(track.name)}" aria-label="Delete ${escapeHtml(track.name)}">×</button></div>
+ <div class="track-line"><span class="fader-label">V</span><input data-field="volume" type="range" min="0" max="1.2" step="0.01" value="${track.volume}" aria-label="${escapeHtml(track.name)} volume" title="${escapeHtml(track.name)} volume"><span class="fader-label">P</span><input data-field="pan" type="range" min="-1" max="1" step="0.01" value="${track.pan}" aria-label="${escapeHtml(track.name)} pan" title="${escapeHtml(track.name)} pan"></div></div>`,
             )
             .join("");
       }
@@ -6685,6 +7401,23 @@ SOFTWARE.
         renderMixer();
         updateSelectionLabel();
         markDirty();
+      }
+      function openTimelineRegionEditor(event) {
+        const point = timelinePoint(event);
+        if (point.y < RULER_H) return;
+        const track = state.tracks[Math.floor((point.y - RULER_H) / ROW_H)];
+        if (!track) return;
+        if (ui.automationEnabled && automationNodeAt(track, point)?.node)
+          return;
+        const region = regionAt(track, point.x, point.y);
+        if (!region || region.type !== "midi") return;
+        event.preventDefault();
+        selectRegion(track.id, region.id);
+        const editorName =
+          track.type === "drum" ? "Step Sequencer" : "Piano Roll";
+        toast(`${editorName} opened · ${track.name}`);
+        if (track.type !== "drum")
+          $("pianoCanvas").focus({ preventScroll: true });
       }
       function updateSelectionLabel() {
         const track = selectedTrack();
@@ -7202,6 +7935,7 @@ SOFTWARE.
         canvas.dataset.width = width;
         canvas.dataset.height = height;
         canvas.dataset.ratio = ratio;
+        $("pianoPlayhead").style.height = `${Math.max(0, height - 30)}px`;
       }
       function pitchToY(pitch) {
         return 30 + (84 - pitch) * 12;
@@ -7325,19 +8059,6 @@ SOFTWARE.
               y + 8,
             );
         });
-        if (
-          engine.playing &&
-          ui.currentBeat >= region.start &&
-          ui.currentBeat <= region.start + region.length
-        ) {
-          const x = keyWidth + (ui.currentBeat - region.start) * ppBeat;
-          context.strokeStyle = "#ff5d73";
-          context.lineWidth = 1.5;
-          context.beginPath();
-          context.moveTo(x, 30);
-          context.lineTo(x, height);
-          context.stroke();
-        }
       }
       function pianoPoint(event) {
         const rect = $("pianoCanvas").getBoundingClientRect();
@@ -7520,7 +8241,7 @@ SOFTWARE.
               (
                 track,
               ) => `<section data-mixer-track="${escapeHtml(track.id)}" style="--track-color:${track.color};min-width:184px;background:#1a1e27;border:1px solid #323947;border-top:3px solid ${track.color};border-radius:7px;padding:8px;display:flex;flex-direction:column;gap:5px">
- <strong style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escapeHtml(track.name)}</strong><div style="display:flex;gap:5px;align-items:center"><div class="meter" style="width:8px;height:45px;transform:rotate(180deg)"><div class="meter-fill" data-meter="${escapeHtml(track.id)}" style="transform-origin:center bottom;transform:scaleY(0)"></div></div><div style="flex:1"><label class="field">Volume<input data-mix="volume" type="range" min="0" max="1.2" step="0.01" value="${track.volume}"></label><label class="field">Pan<input data-mix="pan" type="range" min="-1" max="1" step="0.01" value="${track.pan}"></label></div><button class="mini-button ${track.mute ? "active" : ""}" data-mix-action="mute">M</button><button class="mini-button ${track.solo ? "active" : ""}" data-mix-action="solo">S</button></div>
+ <strong style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escapeHtml(track.name)}</strong><div style="display:flex;gap:5px;align-items:center"><div class="meter" style="width:8px;height:45px;transform:rotate(180deg)"><div class="meter-fill" data-meter="${escapeHtml(track.id)}" style="transform-origin:center bottom;transform:scaleY(0)"></div></div><div style="flex:1"><label class="field">Volume<input data-mix="volume" type="range" min="0" max="1.2" step="0.01" value="${track.volume}" aria-label="${escapeHtml(track.name)} mixer volume" title="${escapeHtml(track.name)} volume"></label><label class="field">Pan<input data-mix="pan" type="range" min="-1" max="1" step="0.01" value="${track.pan}" aria-label="${escapeHtml(track.name)} mixer pan" title="${escapeHtml(track.name)} pan"></label></div><button class="mini-button ${track.mute ? "active" : ""}" data-mix-action="mute" title="${escapeHtml(track.name)}: mute track" aria-label="Mute ${escapeHtml(track.name)} in mixer" aria-pressed="${track.mute}">M</button><button class="mini-button ${track.solo ? "active" : ""}" data-mix-action="solo" title="${escapeHtml(track.name)}: solo track" aria-label="Solo ${escapeHtml(track.name)} in mixer" aria-pressed="${track.solo}">S</button></div>
  <label class="field">Low Pass<input data-mix="filter" type="range" min="80" max="20000" step="10" value="${track.filter.frequency}"></label><details><summary style="cursor:pointer;color:var(--muted)">3-Band EQ</summary>${[
    ["low", "Low"],
    ["mid", "Mid"],
@@ -7546,12 +8267,12 @@ SOFTWARE.
               )
                 .map(
                   (loop) =>
-                    `<div class="library-item" draggable="true" data-loop-id="${loop.id}" style="--item-color:${loop.color}"><span class="library-swatch"></span><span class="library-item-text"><span class="library-item-name">${loop.name}</span><span class="library-item-meta">${loop.meta}</span></span><button class="preview-button" data-preview="${loop.id}" title="Preview ${loop.name}">▶</button></div>`,
+                    `<div class="library-item" draggable="true" data-loop-id="${loop.id}" title="Drag ${loop.name} to the timeline" style="--item-color:${loop.color}"><span class="library-swatch"></span><span class="library-item-text"><span class="library-item-name">${loop.name}</span><span class="library-item-meta">${loop.meta}</span></span><button class="preview-button" data-preview="${loop.id}" title="Preview ${loop.name}" aria-label="Preview ${loop.name}">▶</button></div>`,
                 )
                 .join("")}</details>`,
           )
           .join("");
-        html += `<details class="library-category"><summary>Drum One Shots</summary><div style="padding:4px"><select id="oneShotKit" style="width:100%;background:#11141b;border:1px solid #383e4c;padding:5px">${Object.entries(
+        html += `<details class="library-category"><summary>Drum One Shots</summary><div style="padding:4px"><select id="oneShotKit" aria-label="Drum kit for one-shot previews" title="Choose the drum kit used for one-shot previews" style="width:100%;background:#11141b;border:1px solid #383e4c;padding:5px">${Object.entries(
           KITS,
         )
           .map(
@@ -7560,14 +8281,14 @@ SOFTWARE.
           )
           .join(
             "",
-          )}</select></div><div>${DRUM_VOICES.map((voice) => `<div class="library-item" draggable="true" data-one-shot="${voice.id}" style="--item-color:${voice.color}"><span class="library-swatch"></span><span class="library-item-text"><span class="library-item-name">${voice.name}</span><span class="library-item-meta">Procedural one shot</span></span><button class="preview-button" data-one-shot-preview="${voice.id}">▶</button></div>`).join("")}</div></details>`;
+          )}</select></div><div>${DRUM_VOICES.map((voice) => `<div class="library-item" draggable="true" data-one-shot="${voice.id}" title="Drag ${voice.name} to a drum track" style="--item-color:${voice.color}"><span class="library-swatch"></span><span class="library-item-text"><span class="library-item-name">${voice.name}</span><span class="library-item-meta">Procedural one shot</span></span><button class="preview-button" data-one-shot-preview="${voice.id}" title="Preview ${voice.name}" aria-label="Preview ${voice.name}">▶</button></div>`).join("")}</div></details>`;
         html += `<details class="library-category"><summary>Instrument Presets</summary>${Object.entries(
           INSTRUMENTS,
         )
           .filter(([, definition]) => !definition.packId)
           .map(
             ([id, definition], index) =>
-              `<div class="library-item" data-instrument-preset="${id}" style="--item-color:${TRACK_COLORS[index % TRACK_COLORS.length]};cursor:pointer"><span class="library-swatch"></span><span class="library-item-text"><span class="library-item-name">${escapeHtml(definition.name)}</span><span class="library-item-meta">${definition.kind === "synth" ? "Polyphonic ADSR synth" : "Multi-sample · 3 velocities"}</span></span><button class="preview-button" data-instrument-preview="${id}">▶</button></div>`,
+              `<div class="library-item" data-instrument-preset="${id}" title="Select ${escapeHtml(definition.name)} on the current track" style="--item-color:${TRACK_COLORS[index % TRACK_COLORS.length]};cursor:pointer"><span class="library-swatch"></span><span class="library-item-text"><span class="library-item-name">${escapeHtml(definition.name)}</span><span class="library-item-meta">${definition.kind === "synth" ? "Polyphonic ADSR synth" : "Multi-sample · 3 velocities"}</span></span><button class="preview-button" data-instrument-preview="${id}" title="Preview ${escapeHtml(definition.name)}" aria-label="Preview ${escapeHtml(definition.name)}">▶</button></div>`,
           )
           .join("")}</details>`;
         html += renderExpansionLibrary();
@@ -8918,23 +9639,54 @@ SOFTWARE.
           toast(`Import failed: ${error.message}`, "error");
         }
       }
+      let projectSwitchPending = false;
+      async function switchProject(factory, message) {
+        if (projectSwitchPending) return false;
+        projectSwitchPending = true;
+        $("newBtn").disabled = true;
+        $("demoBtn").disabled = true;
+        try {
+          await persistenceInitPromise;
+          clearTimeout(autoSaveTimer);
+          if (persistenceReady) {
+            autoSaveChain = autoSaveChain.then(saveProjectToIndexedDB);
+            await autoSaveChain;
+          }
+          ui.bottomView = "editor";
+          if (!applyLoadedProject(factory(), false))
+            throw new Error("The project could not be loaded.");
+          toast(message);
+          return true;
+        } catch (error) {
+          toast(`Project switch failed: ${error.message}`, "error");
+          return false;
+        } finally {
+          projectSwitchPending = false;
+          $("newBtn").disabled = false;
+          $("demoBtn").disabled = false;
+          requestRender();
+        }
+      }
       function newProject() {
-        if (!confirm("Start a new project? Unsaved changes will be lost."))
-          return;
-        engine.stop();
-        state = normalizeProject({
-          name: "Untitled Muzuka",
-          bpm: 120,
-          timeSignature: { numerator: 4, denominator: 4 },
-          tracks: [{ type: "synth", name: "Main Synth", instrument: "synth" }],
-        });
-        state.loop = { enabled: false, start: 0, end: 8 };
-        ui.selectedTrackId = state.tracks[0].id;
-        ui.selectedRegionId = null;
-        engine.rebuildGraph();
-        resetHistory();
-        renderAll();
-        toast("New project created");
+        return switchProject(() => {
+          const project = normalizeProject({
+            name: "Untitled Muzuka",
+            bpm: 120,
+            timeSignature: { numerator: 4, denominator: 4 },
+            tracks: [
+              { type: "synth", name: "Main Synth", instrument: "synth" },
+            ],
+          });
+          project.loop = { enabled: false, start: 0, end: 8 };
+          return project;
+        }, "New empty project created");
+      }
+      function loadDemoProject() {
+        return switchProject(() => {
+          const project = demoProject();
+          project.tracks.forEach((track, index) => (track.armed = index === 0));
+          return project;
+        }, "Demo song loaded · 8 bars in C minor");
       }
       function encodeWav(buffer) {
         const channels = buffer.numberOfChannels;
@@ -9041,22 +9793,82 @@ SOFTWARE.
           }, 2500);
         }
       }
+      const analyserArrays = new WeakMap();
+      const meterLevelStates = new Map();
+      function analyserArray(analyser) {
+        if (!analyser) return null;
+        let array = analyserArrays.get(analyser);
+        if (!array || array.length !== analyser.fftSize) {
+          array = new Float32Array(analyser.fftSize);
+          analyserArrays.set(analyser, array);
+        }
+        return array;
+      }
+      function readAnalyserLevel(analyser) {
+        const array = analyserArray(analyser);
+        if (!array) return 0;
+        return engine.level(analyser, array);
+      }
+      function smoothMeterLevel(id, target) {
+        const now = performance.now();
+        const previous = meterLevelStates.get(id) || {
+          value: 0,
+          time: now - 1000 / 60,
+        };
+        const elapsed = clamp((now - previous.time) / 1000, 0.001, 0.1);
+        const tau = target > previous.value ? 0.035 : 0.16;
+        const blend = 1 - Math.exp(-elapsed / tau);
+        let value = previous.value + (target - previous.value) * blend;
+        if (target === 0 && value < 0.0005) value = 0;
+        meterLevelStates.set(id, { value, time: now });
+        return value;
+      }
+      function updateLiveKeys() {
+        const pitches = new Set(
+          [...engine.live.values()].map((record) => record.pitch),
+        );
+        document.querySelectorAll("[data-live-pitch]").forEach((button) => {
+          const active = pitches.has(Number(button.dataset.livePitch));
+          button.classList.toggle("active", active);
+          button.setAttribute("aria-pressed", String(active));
+        });
+      }
+      function updatePlayheadOverlays() {
+        const timeline = $("timelinePlayhead");
+        const timelineVisible =
+          ui.currentBeat >= 0 && ui.currentBeat <= totalBars() * barBeats();
+        timeline.style.display = timelineVisible ? "block" : "none";
+        if (timelineVisible)
+          timeline.style.transform = `translateX(${HEADER_W() + beatToX(ui.currentBeat)}px)`;
+        const region = selectedRegion();
+        const track = selectedTrack();
+        const pianoVisible = Boolean(
+          engine.playing &&
+          ui.bottomView === "editor" &&
+          region?.type === "midi" &&
+          track &&
+          track.type !== "drum" &&
+          !$("pianoWrap").hidden &&
+          ui.currentBeat >= region.start &&
+          ui.currentBeat <= region.start + region.length,
+        );
+        const piano = $("pianoPlayhead");
+        piano.style.display = pianoVisible ? "block" : "none";
+        if (pianoVisible)
+          piano.style.transform = `translateX(${58 + (ui.currentBeat - region.start) * 72}px)`;
+      }
       function updateMeters() {
         if (!engine.context || !engine.graph) return;
-        const masterArray = new Float32Array(
-          engine.graph.masterAnalyser.fftSize,
-        );
-        const master = engine.level(engine.graph.masterAnalyser, masterArray);
-        $("masterMeterFill").style.transform = `scaleY(${master})`;
+        const master = readAnalyserLevel(engine.graph.masterAnalyser);
+        const masterLevel = smoothMeterLevel("master", master);
+        $("masterMeterFill").style.transform = `scaleY(${masterLevel})`;
         document.querySelectorAll("[data-meter]").forEach((element) => {
           const id = element.dataset.meter;
-          let level = master;
+          let level = masterLevel;
           if (id !== "master") {
             const nodes = engine.graph.tracks.get(id);
-            if (nodes) {
-              const array = new Float32Array(nodes.analyser.fftSize);
-              level = engine.level(nodes.analyser, array);
-            }
+            const target = nodes ? readAnalyserLevel(nodes.analyser) : 0;
+            level = smoothMeterLevel(id, target);
           }
           element.style.transform = `scaleY(${level})`;
         });
@@ -9088,6 +9900,7 @@ SOFTWARE.
       function shouldRenderFrame() {
         return Boolean(
           engine.playing ||
+          engine.live.size > 0 ||
           ui.dirty ||
           ui.drag ||
           ui.engineKnobDrag ||
@@ -9106,29 +9919,29 @@ SOFTWARE.
         if (shouldRenderFrame()) {
           updateTimecode(position);
           updateMeters();
+          updateLiveKeys();
+          updatePlayheadOverlays();
           audioRecorder.update();
           drawSpectrum();
           updateLoudness();
           if (ui.modalType === "engine") drawEngineEditor();
-          if (
-            engine.playing ||
+          const redraw = Boolean(
             ui.dirty ||
             ui.drag ||
             ui.engineKnobDrag ||
             ui.engineTrimDrag ||
-            audioRecorder.recording
-          ) {
-            drawTimeline();
-            if (ui.bottomView === "editor") {
-              const region = selectedRegion();
-              const track = selectedTrack();
-              if (region && track?.type === "drum" && region.type === "midi") {
-                if (ui.dirty) renderStepSequencer();
-                updateStepPlayhead();
-              } else drawPiano();
-            }
-            ui.dirty = false;
+            audioRecorder.recording,
+          );
+          if (redraw) drawTimeline();
+          if (ui.bottomView === "editor") {
+            const region = selectedRegion();
+            const track = selectedTrack();
+            if (region && track?.type === "drum" && region.type === "midi") {
+              if (ui.dirty) renderStepSequencer();
+              updateStepPlayhead();
+            } else if (redraw) drawPiano();
           }
+          if (redraw) ui.dirty = false;
         }
         if (shouldRenderFrame() && frameHandle === null)
           frameHandle = requestAnimationFrame(frame);
@@ -9208,6 +10021,7 @@ SOFTWARE.
         });
         $("exportBtn").addEventListener("click", exportWav);
         $("newBtn").addEventListener("click", newProject);
+        $("demoBtn").addEventListener("click", loadDemoProject);
         $("libraryBtn").addEventListener("click", () => {
           $("library").classList.toggle("collapsed");
           updateTransportUI();
@@ -10220,7 +11034,7 @@ SOFTWARE.
       }
       function renderUserAudioLibrary() {
         const assets = [...audioAssets.values()];
-        return `<details class="library-category" open><summary>Your Audio · ${assets.length}</summary><div class="library-drop-hint">Drop WAV / MP3 / OGG here</div>${assets.map((asset) => `<div class="library-item" draggable="true" data-asset-id="${escapeHtml(asset.id)}" style="--item-color:var(--amber)"><span class="library-swatch"></span><span class="library-item-text"><span class="library-item-name">${escapeHtml(asset.name)}</span><span class="library-item-meta">${asset.duration.toFixed(2)} sec · local asset</span></span><button class="preview-button" data-asset-preview="${escapeHtml(asset.id)}">▶</button></div>`).join("")}</details>`;
+        return `<details class="library-category" open><summary>Your Audio · ${assets.length}</summary><div class="library-drop-hint">Drop WAV / MP3 / OGG here</div>${assets.map((asset) => `<div class="library-item" draggable="true" data-asset-id="${escapeHtml(asset.id)}" title="Drag ${escapeHtml(asset.name)} to an audio track" style="--item-color:var(--amber)"><span class="library-swatch"></span><span class="library-item-text"><span class="library-item-name">${escapeHtml(asset.name)}</span><span class="library-item-meta">${asset.duration.toFixed(2)} sec · local asset</span></span><button class="preview-button" data-asset-preview="${escapeHtml(asset.id)}" title="Preview ${escapeHtml(asset.name)}" aria-label="Preview ${escapeHtml(asset.name)}">▶</button></div>`).join("")}</details>`;
       }
       async function previewAudioAsset(assetId) {
         const asset = audioAssets.get(assetId);
@@ -10684,6 +11498,7 @@ SOFTWARE.
       function renderChannelProControls(track) {
         return `<details><summary style="cursor:pointer;color:var(--muted)">Dynamics / Tape</summary><label class="inspector-toggle"><input data-dynamics="enabled" type="checkbox" ${track.dynamics.enabled ? "checked" : ""}> Compressor</label><label class="field">Threshold<input data-dynamics="threshold" type="range" min="-60" max="0" step="1" value="${track.dynamics.threshold}"></label><label class="field">Ratio<input data-dynamics="ratio" type="range" min="1" max="20" step="0.1" value="${track.dynamics.ratio}"></label><label class="field">Attack<input data-dynamics="attack" type="range" min="0.001" max="1" step="0.001" value="${track.dynamics.attack}"></label><label class="field">Release<input data-dynamics="release" type="range" min="0.01" max="2" step="0.01" value="${track.dynamics.release}"></label><label class="field">Tape Drive<input data-saturation="drive" type="range" min="0" max="1" step="0.01" value="${track.saturation.drive}"></label><label class="field">Tape Wet<input data-saturation="wet" type="range" min="0" max="1" step="0.01" value="${track.saturation.wet}"></label></details>`;
       }
+      const spectrumArrays = new WeakMap();
       function drawSpectrum() {
         const canvas = $("spectrumCanvas");
         if (!canvas || ui.bottomView !== "mixer" || !engine.graph) return;
@@ -10709,10 +11524,13 @@ SOFTWARE.
           context.lineTo(width, (row * height) / 4);
           context.stroke();
         }
-        const values = new Uint8Array(
-          engine.graph.masterAnalyser.frequencyBinCount,
-        );
-        engine.graph.masterAnalyser.getByteFrequencyData(values);
+        const analyser = engine.graph.masterAnalyser;
+        let values = spectrumArrays.get(analyser);
+        if (!values || values.length !== analyser.frequencyBinCount) {
+          values = new Uint8Array(analyser.frequencyBinCount);
+          spectrumArrays.set(analyser, values);
+        }
+        analyser.getByteFrequencyData(values);
         const gradient = context.createLinearGradient(0, height, 0, 0);
         gradient.addColorStop(0, "#55e6ff");
         gradient.addColorStop(0.65, "#b9a0ff");
@@ -10750,7 +11568,7 @@ SOFTWARE.
             const entry = Object.entries(KEY_NOTES).find(
               ([, note]) => note === 60 + ((pitch - base) % 12),
             );
-            return `<button class="typing-key ${black ? "black" : "white"}" data-live-pitch="${pitch}"><span>${entry ? entry[0].replace("Key", "") : ""}</span><small>${SCALE_ROOTS[pitch % 12]}${Math.floor(pitch / 12) - 1}</small></button>`;
+            return `<button class="typing-key ${black ? "black" : "white"}" data-live-pitch="${pitch}" aria-label="Play ${SCALE_ROOTS[pitch % 12]}${Math.floor(pitch / 12) - 1}" aria-pressed="false" title="Play ${SCALE_ROOTS[pitch % 12]}${Math.floor(pitch / 12) - 1}"><span>${entry ? entry[0].replace("Key", "") : ""}</span><small>${SCALE_ROOTS[pitch % 12]}${Math.floor(pitch / 12) - 1}</small></button>`;
           })
           .join("")}</div>`;
       }
@@ -10862,6 +11680,10 @@ SOFTWARE.
           if (event.target.files.length) handleAudioFiles(event.target.files);
           event.target.value = "";
         });
+        $("timelineCanvas").addEventListener(
+          "dblclick",
+          openTimelineRegionEditor,
+        );
         $("timelineCanvas").addEventListener("dblclick", removeAutomationNode);
         $("library").addEventListener("dragover", (event) => {
           if (event.dataTransfer.files?.length) {
@@ -11408,6 +12230,7 @@ SOFTWARE.
       const loudnessState = {
         blocks: [],
         lastBlock: 0,
+        lastFrame: 0,
         peak: 0,
         integrated: -70,
         momentary: -70,
@@ -11599,13 +12422,15 @@ SOFTWARE.
       }
       function updateLoudness() {
         if (!engine.context || !engine.graph?.loudnessAnalysers) return;
+        const frameNow = performance.now();
+        if (frameNow - loudnessState.lastFrame < 100) return;
+        loudnessState.lastFrame = frameNow;
         const now = engine.context.currentTime;
-        const arrays = engine.graph.loudnessAnalysers.map(
-          (analyser) => new Float32Array(analyser.fftSize),
-        );
+        const arrays = engine.graph.loudnessAnalysers.map(analyserArray);
+        const peakArray = analyserArray(engine.graph.masterAnalyser);
+        if (!peakArray || arrays.some((array) => !array)) return;
         let energy = 0;
         let peak = 0;
-        const peakArray = new Float32Array(engine.graph.masterAnalyser.fftSize);
         engine.graph.masterAnalyser.getFloatTimeDomainData(peakArray);
         for (const sample of peakArray) peak = Math.max(peak, Math.abs(sample));
         engine.graph.loudnessAnalysers.forEach((analyser, channel) => {
@@ -11660,6 +12485,7 @@ SOFTWARE.
         loudnessState.integrated = -70;
         loudnessState.momentary = -70;
         loudnessState.lastBlock = engine.context?.currentTime || 0;
+        loudnessState.lastFrame = 0;
       }
       function matchLoudnessTarget() {
         if (!requirePro("mastering")) return;
@@ -12082,6 +12908,7 @@ SOFTWARE.
       }
       let persistenceReady = false;
       let persistenceDBPromise = null;
+      let persistenceInitPromise = Promise.resolve();
       let autoSaveTimer = null;
       let autoSaveChain = Promise.resolve();
       function openPersistenceDB() {
@@ -12302,7 +13129,7 @@ SOFTWARE.
       bindStage3Events();
       bindMonetizationEvents();
       bindPackCreatorEvents();
-      initPersistence();
+      persistenceInitPromise = initPersistence();
       renderAll();
       syncProUI();
       requestRender();
@@ -12352,6 +13179,7 @@ SOFTWARE.
         },
       };
       function createShowcaseProject() {
+        const bars = DEMO_PROGRESSION.slice(0, 2);
         const drums = defaultTrack("drum", 1);
         drums.id = "showcase-drums";
         drums.name = "Drums";
@@ -12392,9 +13220,7 @@ SOFTWARE.
         bass.filter.frequency = 1500;
         const bassRegion = makeRegion("midi", 0, 8);
         bassRegion.id = "showcase-bass-region";
-        [36, 36, 43, 36, 39, 36, 34, 39].forEach((pitch, index) =>
-          bassRegion.notes.push(makeNote(pitch, index, 0.78, 0.76)),
-        );
+        addDemoPart(bassRegion, bars, "bass");
         bass.regions.push(bassRegion);
 
         const keys = defaultTrack("synth", 0);
@@ -12407,11 +13233,7 @@ SOFTWARE.
         keys.reverb.wet = 0.18;
         const keysRegion = makeRegion("midi", 0, 8);
         keysRegion.id = "showcase-keys-region";
-        [0, 4].forEach((start, index) =>
-          (index ? [53, 60, 64, 67] : [48, 55, 60, 64]).forEach((pitch) =>
-            keysRegion.notes.push(makeNote(pitch, start, 3.7, 0.42)),
-          ),
-        );
+        addDemoPart(keysRegion, bars, "chords");
         keys.regions.push(keysRegion);
 
         const lead = defaultTrack("synth", 4);
@@ -12426,13 +13248,7 @@ SOFTWARE.
         lead.adsr = { attack: 0.025, decay: 0.18, sustain: 0.55, release: 0.3 };
         const leadRegion = makeRegion("midi", 0, 8);
         leadRegion.id = "showcase-lead-region";
-        [
-          72, 75, 79, 82, 79, 75, 74, 77, 81, 84, 81, 77, 76, 79, 83, 86,
-        ].forEach((pitch, index) =>
-          leadRegion.notes.push(
-            makeNote(pitch, index * 0.5, index % 4 === 3 ? 0.42 : 0.28, 0.52),
-          ),
-        );
+        addDemoPart(leadRegion, bars, "lead");
         lead.regions.push(leadRegion);
 
         const fx = defaultTrack("audio", 3);
@@ -12938,6 +13754,262 @@ SOFTWARE.
         window.addEventListener("popstate", applyStudioRoute);
         applyStudioRoute();
       }
+      const TOUR_STEPS = [
+        {
+          target: () => $("playBtn"),
+          title: "Press Play to hear the demo",
+          description:
+            "Press Play or Space to hear the live multitrack project. Pause and Stop are right beside it, and the playhead follows the audio clock.",
+          hint: "Try it: press Play, then select Next.",
+        },
+        {
+          target: () => document.querySelector(".track-header"),
+          title: "Mute or solo a track",
+          description:
+            "Each track header has an M button to mute and an S button to solo. Use them to isolate a part while the arrangement keeps playing.",
+          hint: "Try it: click M or S on any track, then select Next.",
+        },
+        {
+          target: () => $("timelineCanvas"),
+          title: "Open a MIDI clip in the Piano Roll",
+          description:
+            "Double-click a melodic MIDI region to open its Piano Roll. Draw, move, resize, and delete notes there; drum regions open the Step Sequencer.",
+          hint: "Try it: double-click the Chords region, then select Next.",
+        },
+        {
+          target: () => $("library"),
+          title: "Drag loops or export your mix",
+          description:
+            "Preview sounds with ▶ and drag loops from the Sound Library onto the timeline. When your arrangement is ready, Export WAV renders the stereo mix.",
+          hint: "Try a preview or drag, then select Finish. Export WAV is in the top toolbar.",
+        },
+      ];
+      const tourState = { active: false, index: 0, returnFocus: null };
+      let tourPromptTimer = null;
+      function hasSeenTour() {
+        try {
+          return localStorage.getItem(TOUR_STORAGE_KEY) === "seen";
+        } catch {
+          return false;
+        }
+      }
+      function rememberTour() {
+        try {
+          localStorage.setItem(TOUR_STORAGE_KEY, "seen");
+        } catch {}
+      }
+      function hideTourPrompt() {
+        clearTimeout(tourPromptTimer);
+        $("tourPrompt").hidden = true;
+      }
+      function showTourPrompt() {
+        if (hasSeenTour() || tourState.active || !$("modalBackdrop").hidden) {
+          if (!$("modalBackdrop").hidden && !hasSeenTour())
+            tourPromptTimer = setTimeout(showTourPrompt, 1500);
+          return;
+        }
+        $("tourPrompt").hidden = false;
+      }
+      function openStudioForTour() {
+        hideTourPrompt();
+        if (
+          document.body.classList.contains("studio-fullscreen") &&
+          isDirectStudioRoute()
+        )
+          return true;
+        const url = new URL(window.location.href);
+        url.searchParams.delete("mode");
+        url.hash = "vibe";
+        if (!writeStudioLocation(url)) {
+          window.location.assign(url.href);
+          return false;
+        }
+        applyStudioRoute();
+        return true;
+      }
+      function startTour() {
+        tourState.returnFocus = document.activeElement;
+        rememberTour();
+        if (!openStudioForTour()) return;
+        tourState.active = true;
+        tourState.index = 0;
+        $("tourLayer").hidden = false;
+        requestAnimationFrame(() =>
+          requestAnimationFrame(() => {
+            if (tourState.active) showTourStep(0);
+          }),
+        );
+      }
+      function positionTour() {
+        if (!tourState.active) return;
+        const target = TOUR_STEPS[tourState.index].target();
+        if (!target?.getClientRects().length) {
+          endTour();
+          return;
+        }
+        const rect = target.getBoundingClientRect();
+        const spotlight = $("tourSpotlight");
+        const padding = 6;
+        spotlight.style.left = `${rect.left - padding}px`;
+        spotlight.style.top = `${rect.top - padding}px`;
+        spotlight.style.width = `${rect.width + padding * 2}px`;
+        spotlight.style.height = `${rect.height + padding * 2}px`;
+        const tooltip = $("tourTooltip");
+        const width = tooltip.offsetWidth;
+        const height = tooltip.offsetHeight;
+        const left = clamp(
+          rect.left + rect.width / 2 - width / 2,
+          12,
+          Math.max(12, window.innerWidth - width - 12),
+        );
+        let top = rect.bottom + 14;
+        if (top + height > window.innerHeight - 12)
+          top = rect.top - height - 14;
+        if (top < 12) top = Math.max(12, window.innerHeight - height - 12);
+        tooltip.style.left = `${Math.round(left)}px`;
+        tooltip.style.top = `${Math.round(top)}px`;
+      }
+      function showTourStep(index) {
+        if (!tourState.active) return;
+        const step = TOUR_STEPS[index];
+        const target = step.target();
+        if (!target) {
+          endTour();
+          return;
+        }
+        tourState.index = index;
+        if (index === TOUR_STEPS.length - 1)
+          $("library").classList.remove("collapsed");
+        $("tourStepLabel").textContent =
+          `Step ${index + 1} of ${TOUR_STEPS.length}`;
+        $("tourTitle").textContent = step.title;
+        $("tourDescription").textContent = step.description;
+        $("tourActionHint").textContent = step.hint;
+        $("tourBackBtn").disabled = index === 0;
+        $("tourNextBtn").textContent =
+          index === TOUR_STEPS.length - 1 ? "Finish" : "Next";
+        const rect = target.getBoundingClientRect();
+        if (
+          rect.top < 0 ||
+          rect.left < 0 ||
+          rect.bottom > window.innerHeight ||
+          rect.right > window.innerWidth
+        )
+          target.scrollIntoView({ block: "center", inline: "nearest" });
+        requestAnimationFrame(() => {
+          if (!tourState.active || tourState.index !== index) return;
+          positionTour();
+          $("tourTooltip").focus({ preventScroll: true });
+        });
+      }
+      function endTour() {
+        const wasActive = tourState.active;
+        tourState.active = false;
+        $("tourLayer").hidden = true;
+        hideTourPrompt();
+        rememberTour();
+        if (!wasActive) return;
+        const returnFocus = tourState.returnFocus;
+        tourState.returnFocus = null;
+        requestAnimationFrame(() => {
+          if (returnFocus?.isConnected && returnFocus.getClientRects().length)
+            returnFocus.focus({ preventScroll: true });
+          else $("studioTourBtn").focus({ preventScroll: true });
+        });
+      }
+      function initControlHints() {
+        const hints = {
+          playBtn: "Play the arrangement (Space)",
+          pauseBtn: "Pause at the current playhead",
+          stopBtn: "Stop and return to the loop start (Space)",
+          recordBtn: "Arm recording or microphone input (R)",
+          loopBtn: "Toggle the cycle loop (L)",
+          bpmInput: "Project tempo in beats per minute",
+          masterVolume: "Master output level before the limiter",
+          snapSelect: "Snap editing and drawing to a musical grid",
+          zoomRange: "Zoom the arrangement timeline",
+          importAudioBtn: "Import WAV, MP3, or Ogg audio files",
+          newBtn: "New Empty Project · auto-save the current project first",
+          demoBtn: "Load Demo Song · auto-save the current project first",
+          saveBtn: "Download this project as JSON",
+          loadBtn: "Load a Muzuka JSON project",
+          exportBtn: "Render and download a stereo WAV mix",
+          stemsBtn: "Render and download individual track stems",
+          libraryBtn: "Show or hide the Sound Library",
+          closeLibrary: "Collapse the Sound Library",
+          studioModeBtn: "Toggle full-screen Studio mode",
+          backToOverviewBtn: "Return to the product overview",
+        };
+        Object.entries(hints).forEach(([id, hint]) => {
+          const control = $(id);
+          if (!control) return;
+          if (!control.title) control.title = hint;
+          if (!control.hasAttribute("aria-label"))
+            control.setAttribute("aria-label", hint);
+        });
+        document.querySelectorAll("[data-add]").forEach((button) => {
+          const type = button.dataset.add;
+          const hint = `Add a new ${type} track`;
+          button.title = hint;
+          button.setAttribute("aria-label", hint);
+        });
+        document.querySelectorAll("[data-view]").forEach((button) => {
+          const hint = `Open ${button.textContent.trim()}`;
+          button.title = hint;
+          button.setAttribute("aria-label", hint);
+        });
+        document
+          .querySelectorAll("button[title]:not([aria-label])")
+          .forEach((button) => button.setAttribute("aria-label", button.title));
+      }
+      function initTour() {
+        initControlHints();
+        $("startTourBtn").addEventListener("click", startTour);
+        $("studioTourBtn").addEventListener("click", startTour);
+        $("tourPromptStart").addEventListener("click", startTour);
+        $("tourPromptSkip").addEventListener("click", () => {
+          rememberTour();
+          hideTourPrompt();
+        });
+        $("tourCloseBtn").addEventListener("click", endTour);
+        $("tourSkipBtn").addEventListener("click", endTour);
+        $("tourBackBtn").addEventListener("click", () => {
+          if (tourState.index > 0) showTourStep(tourState.index - 1);
+        });
+        $("tourNextBtn").addEventListener("click", () => {
+          if (tourState.index < TOUR_STEPS.length - 1)
+            showTourStep(tourState.index + 1);
+          else endTour();
+        });
+        document.addEventListener(
+          "keydown",
+          (event) => {
+            if (
+              event.key === "Escape" &&
+              tourState.active &&
+              $("modalBackdrop").hidden
+            ) {
+              event.preventDefault();
+              event.stopPropagation();
+              endTour();
+            }
+          },
+          true,
+        );
+        window.addEventListener("resize", positionTour);
+        document.addEventListener("scroll", positionTour, true);
+        window.Muzuka.tour = {
+          start: startTour,
+          end: endTour,
+          getState: () => ({
+            active: tourState.active,
+            index: tourState.index,
+            stepCount: TOUR_STEPS.length,
+            promptVisible: !$("tourPrompt").hidden,
+          }),
+        };
+        tourPromptTimer = setTimeout(showTourPrompt, 1000);
+      }
       function selectShowcaseTab(name, focus = false) {
         document.querySelectorAll("[data-showcase-tab]").forEach((button) => {
           const selected = button.dataset.showcaseTab === name;
@@ -13389,6 +14461,7 @@ SOFTWARE.
       initShowcase();
       initProductionSafeguards();
       initStudioRouting();
+      initTour();
       window.Muzuka.showcase = {
         project: showcaseProject,
         player: showcasePlayer,
