@@ -4427,6 +4427,9 @@ SOFTWARE.
       function midiFrequency(note) {
         return 440 * Math.pow(2, (note - 69) / 12);
       }
+      function midiRatio(note, base = 0) {
+        return midiFrequency(note) / midiFrequency(base);
+      }
       function makeNote(pitch, start, duration, velocity = 0.8) {
         return { id: uid("note"), pitch, start, duration, velocity };
       }
@@ -4588,64 +4591,128 @@ SOFTWARE.
           );
         }
       }
+      const DEMO_PROGRESSION = [
+        {
+          root: 36,
+          chord: [60, 63, 67, 72],
+          arp: [60, 63, 67, 72, 67, 63, 67, 63],
+          lead: [72, 75, 79, 77, 75, 72, 70, 72],
+        },
+        {
+          root: 32,
+          chord: [56, 60, 63, 68],
+          arp: [56, 60, 63, 68, 63, 60, 56, 60],
+          lead: [68, 72, 75, 79, 75, 72, 68, 63],
+        },
+        {
+          root: 39,
+          chord: [63, 67, 70, 75],
+          arp: [63, 67, 70, 75, 70, 67, 63, 67],
+          lead: [75, 79, 82, 79, 77, 75, 70, 67],
+        },
+        {
+          root: 34,
+          chord: [58, 62, 65, 70],
+          arp: [58, 62, 65, 70, 65, 62, 58, 62],
+          lead: [70, 74, 77, 79, 77, 74, 72, 70],
+        },
+        {
+          root: 41,
+          chord: [60, 65, 68, 72],
+          arp: [60, 65, 68, 72, 68, 65, 60, 65],
+          lead: [72, 77, 80, 77, 75, 72, 68, 65],
+        },
+        {
+          root: 36,
+          chord: [60, 63, 67, 72],
+          arp: [60, 63, 67, 72, 67, 63, 67, 63],
+          lead: [79, 75, 72, 70, 72, 75, 79, 82],
+        },
+        {
+          root: 32,
+          chord: [56, 60, 63, 68],
+          arp: [56, 60, 63, 68, 63, 60, 56, 60],
+          lead: [80, 79, 75, 72, 68, 72, 75, 79],
+        },
+        {
+          root: 31,
+          chord: [55, 58, 62, 67],
+          arp: [55, 58, 62, 67, 62, 58, 55, 58],
+          lead: [67, 70, 74, 77, 74, 70, 67, 72],
+        },
+      ];
+      function addDemoPart(region, bars, part) {
+        bars.forEach((bar, barIndex) => {
+          const start = barIndex * 4;
+          if (part === "bass") {
+            for (let step = 0; step < 8; step++)
+              region.notes.push(
+                makeNote(
+                  bar.root + (step === 3 ? 12 : step === 6 ? 7 : 0),
+                  start + step * 0.5,
+                  0.38,
+                  0.62 + (step % 3) * 0.06,
+                ),
+              );
+          } else if (part === "chords") {
+            bar.chord.forEach((pitch, index) => {
+              region.notes.push(
+                makeNote(pitch, start, 3.75, 0.28 + index * 0.025),
+              );
+              region.notes.push(
+                makeNote(pitch, start + 2.5, 0.35, 0.18 + index * 0.015),
+              );
+            });
+          } else if (part === "arp") {
+            bar.arp.forEach((pitch, index) =>
+              region.notes.push(
+                makeNote(
+                  pitch,
+                  start + index * 0.5,
+                  0.38,
+                  0.38 + (index % 3) * 0.07,
+                ),
+              ),
+            );
+          } else if (part === "lead") {
+            bar.lead.forEach((pitch, index) => {
+              if (index % 2 === 1 && barIndex !== bars.length - 1) return;
+              region.notes.push(
+                makeNote(
+                  pitch,
+                  start + index * 0.5,
+                  Math.max(
+                    0.05,
+                    Math.min(
+                      index === bar.lead.length - 1
+                        ? 1.2
+                        : index % 2 === 0
+                          ? 0.82
+                          : 0.38,
+                      region.length - start - index * 0.5,
+                    ),
+                  ),
+                  0.48 + (index % 3) * 0.06,
+                ),
+              );
+            });
+          }
+        });
+      }
       function demoProject() {
         const keys = defaultTrack("synth", 0);
         keys.id = "track-keys";
         keys.name = "Chords";
         keys.instrument = "grand";
-        keys.volume = 0.78;
+        keys.volume = 0.72;
         keys.pan = -0.12;
-        keys.reverb.wet = 0.16;
-        keys.delay.wet = 0.08;
+        keys.reverb.wet = 0.18;
+        keys.delay.wet = 0.06;
         const keysRegion = makeRegion("midi", 0, 32);
         keysRegion.id = "region-keys";
-        const melody = [
-          60, 64, 67, 72, 71, 67, 64, 62, 60, 64, 67, 76, 74, 71, 67, 64,
-        ];
-        melody.forEach((pitch, index) =>
-          keysRegion.notes.push(
-            makeNote(
-              pitch,
-              index * 0.5,
-              index % 4 === 3 ? 0.9 : 0.42,
-              0.58 + (index % 3) * 0.13,
-            ),
-          ),
-        );
-        [0, 4].forEach((start) =>
-          [48, 55, 64].forEach((pitch) =>
-            keysRegion.notes.push(makeNote(pitch, start, 3.8, 0.34)),
-          ),
-        );
-        const chordProgression = [
-          [48, 55, 60, 64],
-          [53, 60, 64, 67],
-          [55, 62, 67, 71],
-          [50, 57, 62, 65],
-          [48, 55, 60, 64],
-          [53, 60, 64, 67],
-          [55, 62, 67, 74],
-          [48, 55, 60, 67],
-        ];
-        for (let bar = 2; bar < 8; bar++) {
-          const start = bar * 4;
-          chordProgression[bar].forEach((pitch, index) =>
-            keysRegion.notes.push(
-              makeNote(pitch, start, 3.75, 0.26 + index * 0.025),
-            ),
-          );
-          [72, 76, 79, 76, 74, 77, 81, 77].forEach((pitch, index) =>
-            keysRegion.notes.push(
-              makeNote(
-                pitch + (bar % 3 === 1 ? -2 : 0),
-                start + index * 0.5,
-                0.38,
-                0.42 + (index % 3) * 0.08,
-              ),
-            ),
-          );
-        }
+        addDemoPart(keysRegion, DEMO_PROGRESSION, "chords");
         keys.regions.push(keysRegion);
+
         const drums = defaultTrack("drum", 1);
         drums.id = "track-drums";
         drums.name = "Drums";
@@ -4689,6 +4756,7 @@ SOFTWARE.
           if (bar === 7) drumRegion.notes.push(makeNote(49, start, 1.4, 0.5));
         }
         drums.regions.push(drumRegion);
+
         const bass = defaultTrack("synth", 2);
         bass.id = "track-bass";
         bass.name = "Bass";
@@ -4700,37 +4768,40 @@ SOFTWARE.
         bass.reverb.wet = 0.03;
         const bassRegion = makeRegion("midi", 0, 32);
         bassRegion.id = "region-bass";
-        [36, 36, 43, 36, 39, 36, 34, 39].forEach((pitch, index) =>
-          bassRegion.notes.push(makeNote(pitch, index, 0.72, 0.78)),
-        );
-        const bassRoots = [36, 41, 43, 39, 36, 41, 34, 39];
-        for (let bar = 2; bar < 8; bar++)
-          for (let step = 0; step < 8; step++)
-            bassRegion.notes.push(
-              makeNote(
-                bassRoots[bar] + (step === 6 ? 7 : 0),
-                bar * 4 + step * 0.5,
-                0.38,
-                0.62 + (step % 3) * 0.06,
-              ),
-            );
+        addDemoPart(bassRegion, DEMO_PROGRESSION, "bass");
         bass.regions.push(bassRegion);
-        const audio = defaultTrack("audio", 3);
-        audio.id = "track-audio";
-        audio.name = "Lead";
-        audio.armed = false;
-        audio.volume = 0.42;
-        audio.reverb.wet = 0.12;
-        const audioRegion = makeRegion("audio", 0, 32);
-        audioRegion.id = "region-audio";
-        audioRegion.name = "Lead · procedural pluck";
-        audioRegion.loopId = "pluck-arp";
-        audioRegion.sourceBpm = 120;
-        audioRegion.gain = 0.62;
-        audioRegion.fadeIn = 1;
-        audioRegion.fadeOut = 2;
-        audioRegion.flex = true;
-        audio.regions.push(audioRegion);
+
+        const lead = defaultTrack("synth", 4);
+        lead.id = "track-lead";
+        lead.name = "Lead";
+        lead.instrument = "synth";
+        lead.waveform = "triangle";
+        lead.volume = 0.46;
+        lead.pan = 0.16;
+        lead.armed = false;
+        lead.filter.frequency = 3200;
+        lead.delay.wet = 0.14;
+        lead.reverb.wet = 0.1;
+        lead.adsr = { attack: 0.025, decay: 0.18, sustain: 0.55, release: 0.3 };
+        const leadRegion = makeRegion("midi", 0, 32);
+        leadRegion.id = "region-lead";
+        addDemoPart(leadRegion, DEMO_PROGRESSION, "lead");
+        lead.regions.push(leadRegion);
+
+        const arp = defaultTrack("synth", 5);
+        arp.id = "track-arp";
+        arp.name = "Arpeggio";
+        arp.instrument = "pluck";
+        arp.volume = 0.42;
+        arp.pan = 0.24;
+        arp.armed = false;
+        arp.delay.wet = 0.12;
+        arp.reverb.wet = 0.1;
+        const arpRegion = makeRegion("midi", 0, 32);
+        arpRegion.id = "region-arp";
+        addDemoPart(arpRegion, DEMO_PROGRESSION, "arp");
+        arp.regions.push(arpRegion);
+
         return {
           version: 3,
           name: "Muzuka Neon Sketch",
@@ -4743,7 +4814,7 @@ SOFTWARE.
           metronome: false,
           recordArmed: false,
           loop: { enabled: true, start: 0, end: 32 },
-          tracks: [keys, drums, bass, audio],
+          tracks: [keys, drums, bass, lead, arp],
         };
       }
       function normalizeProject(data) {
@@ -4990,7 +5061,7 @@ SOFTWARE.
           );
         return {
           buffer: cache.get(key),
-          rate: Math.pow(2, (note - base) / 12),
+          rate: midiRatio(note, base),
           definition,
         };
       }
@@ -5746,7 +5817,7 @@ SOFTWARE.
         const gain = context.createGain();
         const imported = Boolean(region.assetId);
         const follow = region.flex ?? !imported;
-        const transposeRate = Math.pow(2, (region.transpose || 0) / 12);
+        const transposeRate = midiRatio(region.transpose || 0);
         const tempoRate = follow ? project.bpm / (region.sourceBpm || 120) : 1;
         const rate = tempoRate * (region.rate || 1) * transposeRate;
         source.buffer = buffer;
@@ -12352,6 +12423,7 @@ SOFTWARE.
         },
       };
       function createShowcaseProject() {
+        const bars = DEMO_PROGRESSION.slice(0, 2);
         const drums = defaultTrack("drum", 1);
         drums.id = "showcase-drums";
         drums.name = "Drums";
@@ -12392,9 +12464,7 @@ SOFTWARE.
         bass.filter.frequency = 1500;
         const bassRegion = makeRegion("midi", 0, 8);
         bassRegion.id = "showcase-bass-region";
-        [36, 36, 43, 36, 39, 36, 34, 39].forEach((pitch, index) =>
-          bassRegion.notes.push(makeNote(pitch, index, 0.78, 0.76)),
-        );
+        addDemoPart(bassRegion, bars, "bass");
         bass.regions.push(bassRegion);
 
         const keys = defaultTrack("synth", 0);
@@ -12407,11 +12477,7 @@ SOFTWARE.
         keys.reverb.wet = 0.18;
         const keysRegion = makeRegion("midi", 0, 8);
         keysRegion.id = "showcase-keys-region";
-        [0, 4].forEach((start, index) =>
-          (index ? [53, 60, 64, 67] : [48, 55, 60, 64]).forEach((pitch) =>
-            keysRegion.notes.push(makeNote(pitch, start, 3.7, 0.42)),
-          ),
-        );
+        addDemoPart(keysRegion, bars, "chords");
         keys.regions.push(keysRegion);
 
         const lead = defaultTrack("synth", 4);
@@ -12426,13 +12492,7 @@ SOFTWARE.
         lead.adsr = { attack: 0.025, decay: 0.18, sustain: 0.55, release: 0.3 };
         const leadRegion = makeRegion("midi", 0, 8);
         leadRegion.id = "showcase-lead-region";
-        [
-          72, 75, 79, 82, 79, 75, 74, 77, 81, 84, 81, 77, 76, 79, 83, 86,
-        ].forEach((pitch, index) =>
-          leadRegion.notes.push(
-            makeNote(pitch, index * 0.5, index % 4 === 3 ? 0.42 : 0.28, 0.52),
-          ),
-        );
+        addDemoPart(leadRegion, bars, "lead");
         lead.regions.push(leadRegion);
 
         const fx = defaultTrack("audio", 3);
