@@ -2471,6 +2471,43 @@ SOFTWARE.
         font-size: 12px;
         line-height: 1.7;
       }
+      .new-song-guide {
+        grid-column: 1 / -1;
+        border-color: #55e6ff55;
+        background: linear-gradient(135deg, #55e6ff0d, var(--site-panel));
+      }
+      .new-song-guide-steps {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+        margin: 14px 0 0;
+        padding: 0;
+        list-style: none;
+      }
+      .new-song-guide-steps li {
+        padding: 12px;
+        border: 1px solid var(--site-line);
+        border-radius: 8px;
+        background: #0b101888;
+      }
+      .guide-step-number {
+        display: block;
+        margin-bottom: 5px;
+        color: var(--site-cyan);
+        font:
+          800 11px/1 ui-monospace,
+          monospace;
+        letter-spacing: 0.12em;
+      }
+      .new-song-guide-steps strong {
+        display: block;
+        color: var(--site-text);
+        font-size: 12px;
+      }
+      .new-song-guide-steps p {
+        margin-top: 5px;
+        font-size: 11px;
+      }
       .guide-empty {
         padding: 24px;
         border: 1px dashed #374151;
@@ -2875,6 +2912,155 @@ SOFTWARE.
           animation-iteration-count: 1 !important;
         }
       }
+      .start-song-cta {
+        flex: none;
+        min-height: 38px;
+        padding: 8px 13px;
+        border: 1px solid var(--cyan);
+        border-radius: 8px;
+        background: var(--cyan);
+        box-shadow: 0 0 18px #55e6ff2e;
+        color: #07111b;
+        font-size: 11px;
+        font-weight: 900;
+        letter-spacing: 0.04em;
+        white-space: nowrap;
+        cursor: pointer;
+      }
+      .start-song-cta:hover,
+      .start-song-cta:focus-visible {
+        background: #8df0ff;
+        box-shadow: 0 0 24px #55e6ff55;
+        outline: 2px solid #d9fbff;
+        outline-offset: 2px;
+      }
+      .start-song-cta:disabled {
+        opacity: 0.55;
+        cursor: wait;
+      }
+      .modal.new-song-modal {
+        width: min(720px, 100%);
+      }
+      .new-song-form {
+        display: grid;
+        gap: 15px;
+      }
+      .new-song-form-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 150px;
+        gap: 12px;
+      }
+      .new-song-templates {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 9px;
+        margin: 0;
+        padding: 0;
+        border: 0;
+      }
+      .new-song-templates legend {
+        margin-bottom: 8px;
+        color: var(--text);
+        font-size: 12px;
+        font-weight: 800;
+      }
+      .new-song-template {
+        position: relative;
+        display: block;
+        cursor: pointer;
+      }
+      .new-song-template input {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        opacity: 0;
+      }
+      .new-song-template span {
+        display: flex;
+        min-height: 116px;
+        height: 100%;
+        flex-direction: column;
+        gap: 6px;
+        padding: 12px;
+        border: 1px solid #3d4658;
+        border-radius: 9px;
+        background: #141a24;
+        color: var(--muted);
+      }
+      .new-song-template strong {
+        color: var(--text);
+        font-size: 12px;
+      }
+      .new-song-template small {
+        font-size: 10px;
+        line-height: 1.5;
+      }
+      .new-song-template input:checked + span {
+        border-color: var(--cyan);
+        background: #55e6ff12;
+        box-shadow: inset 0 0 0 1px #55e6ff44;
+      }
+      .new-song-template input:focus-visible + span {
+        outline: 2px solid var(--cyan);
+        outline-offset: 2px;
+      }
+      .new-song-warning {
+        padding: 12px;
+        border: 1px solid #ffbf6988;
+        border-radius: 8px;
+        background: #ffbf6910;
+        color: #ffd79f;
+        font-size: 11px;
+        line-height: 1.55;
+      }
+      .new-song-warning[hidden] {
+        display: none;
+      }
+      .new-song-warning strong {
+        display: block;
+        margin-bottom: 4px;
+        color: #ffe4ba;
+      }
+      .new-song-warning p {
+        margin: 0 0 9px;
+        color: inherit;
+        font-size: inherit;
+      }
+      .new-song-warning label {
+        display: flex;
+        align-items: flex-start;
+        gap: 7px;
+        color: #fff0d7;
+        cursor: pointer;
+      }
+      .new-song-warning input {
+        margin-top: 3px;
+        accent-color: var(--amber);
+      }
+      .new-song-actions {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+      }
+      .new-song-next-hint {
+        max-width: 330px;
+        color: var(--muted);
+        font-size: 10px;
+        line-height: 1.5;
+      }
+      #createSongBtn {
+        flex: none;
+        min-height: 38px;
+        border-color: var(--cyan);
+        background: var(--cyan);
+        color: #07111b;
+        font-weight: 900;
+      }
+      #createSongBtn:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+      }
       .tour-layer {
         position: fixed;
         inset: 0;
@@ -3045,6 +3231,46 @@ SOFTWARE.
         }
         .tour-tooltip-actions .tour-skip {
           margin-left: 0;
+        }
+      }
+      @media (max-width: 1350px) {
+        .transport {
+          gap: 10px;
+          padding-right: 10px;
+          padding-left: 10px;
+        }
+        .start-song-cta {
+          padding: 7px 9px;
+          font-size: 10px;
+        }
+        .master-control {
+          min-width: 180px;
+        }
+      }
+      @media (max-width: 1200px) {
+        .transport-button .label {
+          display: none;
+        }
+      }
+      @media (max-width: 600px) {
+        .start-song-cta {
+          order: -1;
+          width: 100%;
+        }
+        .new-song-form-grid,
+        .new-song-templates,
+        .new-song-guide-steps {
+          grid-template-columns: 1fr;
+        }
+        .new-song-template span {
+          min-height: 0;
+        }
+        .new-song-actions {
+          align-items: stretch;
+          flex-direction: column;
+        }
+        #createSongBtn {
+          width: 100%;
         }
       }
     </style>
@@ -3258,6 +3484,15 @@ SOFTWARE.
                     ></use>
                   </svg>
                 </div>
+                <button
+                  id="startNewSongBtn"
+                  class="start-song-cta"
+                  type="button"
+                  aria-label="Start New Song"
+                  title="Set up a new Muzuka song"
+                >
+                  ＋ START NEW SONG
+                </button>
                 <div class="transport-group">
                   <button
                     id="playBtn"
@@ -4201,9 +4436,38 @@ SOFTWARE.
               id="guideSearchStatus"
               role="status"
             >
-              6 quick-start guides
+              7 quick-start guides
             </div>
             <div class="guide-grid" id="guideGrid">
+              <article class="guide-card new-song-guide" data-guide-item>
+                <h3>How to Start a New Song</h3>
+                <ol class="new-song-guide-steps">
+                  <li>
+                    <span class="guide-step-number">STEP 01</span>
+                    <strong>Click ＋ START NEW SONG</strong>
+                    <p>
+                      Name the track, choose a tempo, and pick Blank Canvas,
+                      Beatmaker Starter, or Synth Sketchpad.
+                    </p>
+                  </li>
+                  <li>
+                    <span class="guide-step-number">STEP 02</span>
+                    <strong>Add notes or drag loops</strong>
+                    <p>
+                      Double-click a MIDI region to draw notes, or drag a sound
+                      from the Sound Library onto the arrangement.
+                    </p>
+                  </li>
+                  <li>
+                    <span class="guide-step-number">STEP 03</span>
+                    <strong>Mix &amp; export WAV</strong>
+                    <p>
+                      Balance the tracks in Mixer &amp; Effects, then choose
+                      Export WAV for a stereo file.
+                    </p>
+                  </li>
+                </ol>
+              </article>
               <article class="guide-card" data-guide-item>
                 <h3>01 · Create tracks</h3>
                 <p>
@@ -7155,6 +7419,9 @@ SOFTWARE.
       }
       const engine = new AudioEngine();
       let frameHandle = null;
+      let projectEditRevision = 0;
+      let projectCleanRevision = 0;
+      let lastSavedProjectSignature = "";
       function toast(message, type = "info") {
         const element = document.createElement("div");
         element.className = `toast ${type === "error" ? "error" : ""}`;
@@ -7163,9 +7430,20 @@ SOFTWARE.
         setTimeout(() => element.remove(), 3200);
       }
       function markDirty() {
+        projectEditRevision += 1;
         ui.dirty = true;
         scheduleAutoSave();
         requestRender();
+      }
+      function markProjectClean() {
+        projectCleanRevision = projectEditRevision;
+        lastSavedProjectSignature = JSON.stringify(state);
+      }
+      function hasUnsavedChanges() {
+        return (
+          Boolean(lastSavedProjectSignature) &&
+          lastSavedProjectSignature !== JSON.stringify(state)
+        );
       }
       function totalBars() {
         return Math.max(16, Math.ceil(maxArrangementBeat() / barBeats()) + 4);
@@ -9556,6 +9834,7 @@ SOFTWARE.
           modal.innerHTML = sessionModalHtml();
           requestAnimationFrame(drawSessionFillKnob);
         } else if (type === "typing") modal.innerHTML = typingModalHtml();
+        else if (type === "new-song") modal.innerHTML = newSongModalHtml();
         else if (type === "pro") modal.innerHTML = proModalHtml();
         else if (type === "packs") modal.innerHTML = expansionStoreHtml();
         else if (type === "pack-creator") modal.innerHTML = packCreatorHtml();
@@ -9588,8 +9867,11 @@ SOFTWARE.
         ui.modalType = type;
         modal.classList.toggle("engine-modal", type === "engine");
         modal.classList.toggle("pack-creator-modal", type === "pack-creator");
+        modal.classList.toggle("new-song-modal", type === "new-song");
         $("modalBackdrop").hidden = false;
         if (type === "engine") requestAnimationFrame(drawEngineEditor);
+        if (type === "new-song")
+          requestAnimationFrame(() => $("newSongName")?.focus());
         if (type === "pro" && !isProActive())
           requestAnimationFrame(() => $("proLicenseInput")?.focus());
       }
@@ -9645,12 +9927,17 @@ SOFTWARE.
         projectSwitchPending = true;
         $("newBtn").disabled = true;
         $("demoBtn").disabled = true;
+        $("startNewSongBtn").disabled = true;
         try {
           await persistenceInitPromise;
           clearTimeout(autoSaveTimer);
           if (persistenceReady) {
             autoSaveChain = autoSaveChain.then(saveProjectToIndexedDB);
-            await autoSaveChain;
+            const saved = await autoSaveChain;
+            if (!saved)
+              throw new Error(
+                "Auto-save failed. Export or retry saving before replacing this song.",
+              );
           }
           ui.bottomView = "editor";
           if (!applyLoadedProject(factory(), false))
@@ -9664,6 +9951,7 @@ SOFTWARE.
           projectSwitchPending = false;
           $("newBtn").disabled = false;
           $("demoBtn").disabled = false;
+          $("startNewSongBtn").disabled = false;
           requestRender();
         }
       }
@@ -9687,6 +9975,212 @@ SOFTWARE.
           project.tracks.forEach((track, index) => (track.armed = index === 0));
           return project;
         }, "Demo song loaded · 8 bars in C minor");
+      }
+      function createStarterProject(template, name, bpm) {
+        const project = {
+          name: String(name || "Untitled Track"),
+          bpm: clamp(Number(bpm) || 120, 60, 200),
+          timeSignature: { numerator: 4, denominator: 4 },
+          loop: { enabled: true, start: 0, end: 16 },
+          tracks: [],
+        };
+        const addStarterTrack = (track, region) => {
+          track.armed = project.tracks.length === 0;
+          track.regions.push(region);
+          project.tracks.push(track);
+        };
+        if (template === "beatmaker") {
+          const drums = defaultTrack("drum", 1);
+          drums.name = "Drums";
+          drums.kit = "808";
+          drums.volume = 0.82;
+          const drumRegion = makeRegion("midi", 0, 16);
+          drumRegion.name = "Four-Bar Beat";
+          for (let bar = 0; bar < 4; bar++) {
+            const start = bar * 4;
+            [0, 1.5, 2.75].forEach((offset, index) =>
+              drumRegion.notes.push(
+                makeNote(36, start + offset, 0.22, index === 0 ? 0.95 : 0.78),
+              ),
+            );
+            [1, 3].forEach((offset) =>
+              drumRegion.notes.push(makeNote(38, start + offset, 0.2, 0.82)),
+            );
+            for (let step = 0; step < 8; step++)
+              drumRegion.notes.push(
+                makeNote(42, start + step * 0.5, 0.12, step % 2 ? 0.38 : 0.62),
+              );
+          }
+          addStarterTrack(drums, drumRegion);
+
+          const bass = defaultTrack("synth", 2);
+          bass.name = "Bass";
+          applyInstrumentDefinition(bass, "bass");
+          bass.volume = 0.68;
+          const bassRegion = makeRegion("midi", 0, 16);
+          bassRegion.name = "C-Minor Bass";
+          [36, 32, 39, 34].forEach((root, bar) => {
+            for (let step = 0; step < 8; step++)
+              bassRegion.notes.push(
+                makeNote(
+                  root + (step === 3 ? 12 : step === 6 ? 7 : 0),
+                  bar * 4 + step * 0.5,
+                  0.38,
+                  0.62 + (step % 3) * 0.05,
+                ),
+              );
+          });
+          addStarterTrack(bass, bassRegion);
+
+          const keys = defaultTrack("synth", 0);
+          keys.name = "Keys";
+          applyInstrumentDefinition(keys, "grand");
+          keys.volume = 0.62;
+          keys.reverb.wet = 0.16;
+          const keysRegion = makeRegion("midi", 0, 16);
+          keysRegion.name = "C-Minor Keys";
+          [
+            [48, 51, 55],
+            [44, 48, 51],
+            [51, 55, 58],
+            [46, 50, 53],
+          ].forEach((chord, bar) =>
+            chord.forEach((pitch, index) =>
+              keysRegion.notes.push(
+                makeNote(pitch, bar * 4, 3.5, 0.38 + index * 0.04),
+              ),
+            ),
+          );
+          addStarterTrack(keys, keysRegion);
+        } else if (template === "synth") {
+          const lead = defaultTrack("synth", 4);
+          lead.name = "Lead Synth";
+          lead.waveform = "triangle";
+          lead.scaleLock = { enabled: true, root: 0, scale: "minor" };
+          lead.delay.wet = 0.12;
+          const leadRegion = makeRegion("midi", 0, 16);
+          leadRegion.name = "Lead Sketch";
+          [
+            [60, 63, 67, 63],
+            [56, 60, 63, 60],
+            [63, 67, 70, 67],
+            [58, 62, 65, 62],
+          ].forEach((phrase, bar) => {
+            for (let step = 0; step < 8; step++)
+              leadRegion.notes.push(
+                makeNote(
+                  phrase[step % 4] + (step >= 4 ? 12 : 0),
+                  bar * 4 + step * 0.5,
+                  0.38,
+                  0.48 + (step % 3) * 0.06,
+                ),
+              );
+          });
+          addStarterTrack(lead, leadRegion);
+
+          const arp = defaultTrack("synth", 3);
+          arp.name = "Arpeggio";
+          arp.waveform = "square";
+          arp.filter.frequency = 2600;
+          arp.delay.wet = 0.18;
+          arp.volume = 0.48;
+          const arpRegion = makeRegion("midi", 0, 16);
+          arpRegion.name = "Arpeggio Sketch";
+          [
+            [60, 63, 67, 70],
+            [56, 60, 63, 68],
+            [63, 67, 70, 75],
+            [58, 62, 65, 70],
+          ].forEach((chord, bar) => {
+            for (let step = 0; step < 8; step++)
+              arpRegion.notes.push(
+                makeNote(
+                  chord[step % 4] + (step >= 4 ? 12 : 0),
+                  bar * 4 + step * 0.5,
+                  0.22,
+                  0.34 + (step % 2) * 0.08,
+                ),
+              );
+          });
+          addStarterTrack(arp, arpRegion);
+        } else {
+          const synth = defaultTrack("synth", 0);
+          synth.name = "Main Synth";
+          synth.waveform = "triangle";
+          synth.scaleLock = { enabled: true, root: 0, scale: "minor" };
+          const region = makeRegion("midi", 0, 16);
+          region.name = "Empty Sketch";
+          addStarterTrack(synth, region);
+        }
+        return project;
+      }
+      function newSongModalHtml() {
+        const dirty = hasUnsavedChanges();
+        const templates = [
+          [
+            "blank",
+            "Blank Canvas",
+            "One empty synth region in C minor. Build every part yourself.",
+          ],
+          [
+            "beatmaker",
+            "Beatmaker Starter",
+            "Drums + Bass + Keys with a four-bar C-minor groove.",
+          ],
+          [
+            "synth",
+            "Synth Sketchpad",
+            "Lead Synth + Arpeggio with an editable four-bar sketch.",
+          ],
+        ];
+        return `<button class="icon-button modal-close" data-close-modal aria-label="Close new song setup">×</button><h2>Start a New Song</h2><p>Set the essentials, pick a starting point, and Muzuka will prepare the arrangement for you.</p><form id="newSongForm" class="new-song-form"><div class="new-song-form-grid"><label class="field">Project Name<input id="newSongName" type="text" maxlength="80" required value="Untitled Track" autocomplete="off"></label><label class="field">Tempo (BPM)<input id="newSongBpm" type="number" min="60" max="200" step="1" required value="120"></label></div><fieldset class="new-song-templates"><legend>Starter Template</legend>${templates
+          .map(
+            ([value, title, description], index) =>
+              `<label class="new-song-template"><input type="radio" name="newSongTemplate" value="${value}" ${index === 0 ? "checked" : ""}><span><strong>${title}</strong><small>${description}</small></span></label>`,
+          )
+          .join(
+            "",
+          )}</fieldset><div id="newSongUnsavedWarning" class="new-song-warning" ${dirty ? "" : "hidden"}><strong>Unsaved changes in the current song</strong><p>Your current project will be auto-saved before the new song replaces it. If saving fails, Muzuka will leave the current project untouched.</p><label><input id="newSongReplaceConfirm" type="checkbox"> Auto-save my current song and continue</label></div><div class="new-song-actions"><span class="new-song-next-hint">Next: add MIDI notes or drag a loop from the Sound Library, then mix and export WAV.</span><button id="createSongBtn" class="tool-button" type="submit" ${dirty ? "disabled" : ""}>Create &amp; Start</button></div></form>`;
+      }
+      function updateNewSongCreateState() {
+        const warning = $("newSongUnsavedWarning");
+        const confirm = $("newSongReplaceConfirm");
+        const button = $("createSongBtn");
+        if (!warning || !confirm || !button) return;
+        button.disabled = !warning.hidden && !confirm.checked;
+      }
+      async function createSongFromModal() {
+        const warning = $("newSongUnsavedWarning");
+        const confirmation = $("newSongReplaceConfirm");
+        if (warning && !warning.hidden && !confirmation?.checked) {
+          toast(
+            "Confirm auto-save before replacing the current song.",
+            "error",
+          );
+          return false;
+        }
+        const name = $("newSongName").value.trim() || "Untitled Track";
+        const bpm = clamp(Number($("newSongBpm").value) || 120, 60, 200);
+        const template =
+          document.querySelector('input[name="newSongTemplate"]:checked')
+            ?.value || "blank";
+        const button = $("createSongBtn");
+        button.disabled = true;
+        button.textContent = "Creating…";
+        const created = await switchProject(
+          () => createStarterProject(template, name, bpm),
+          `${name} is ready · add notes or drag a loop`,
+        );
+        if (created) {
+          closeModal();
+          $("arrangementScroll").scrollTo({ top: 0, left: 0 });
+          $("timelineCanvas").focus({ preventScroll: true });
+        } else if (button.isConnected) {
+          button.disabled = false;
+          button.textContent = "Create & Start";
+          updateNewSongCreateState();
+        }
+        return created;
       }
       function encodeWav(buffer) {
         const channels = buffer.numberOfChannels;
@@ -10022,6 +10516,9 @@ SOFTWARE.
         $("exportBtn").addEventListener("click", exportWav);
         $("newBtn").addEventListener("click", newProject);
         $("demoBtn").addEventListener("click", loadDemoProject);
+        $("startNewSongBtn").addEventListener("click", () =>
+          openModal("new-song"),
+        );
         $("libraryBtn").addEventListener("click", () => {
           $("library").classList.toggle("collapsed");
           updateTransportUI();
@@ -10047,6 +10544,17 @@ SOFTWARE.
             event.target.hasAttribute("data-close-modal")
           )
             closeModal();
+        });
+        $("modal").addEventListener("submit", (event) => {
+          if (event.target.id !== "newSongForm") return;
+          event.preventDefault();
+          createSongFromModal().catch((error) =>
+            toast(`Could not create the song: ${error.message}`, "error"),
+          );
+        });
+        $("modal").addEventListener("change", (event) => {
+          if (event.target.id === "newSongReplaceConfirm")
+            updateNewSongCreateState();
         });
         $("trackHeaders").addEventListener("click", (event) => {
           const header = event.target.closest("[data-track-id]");
@@ -12935,8 +13443,10 @@ SOFTWARE.
         });
       }
       async function saveProjectToIndexedDB() {
-        if (!persistenceReady) return;
+        if (!persistenceReady) return false;
         const status = $("saveStatus");
+        const saveRevision = projectEditRevision;
+        const saveSignature = JSON.stringify(state);
         try {
           if (status) status.textContent = "Saving…";
           const project = await serializeProject();
@@ -12949,11 +13459,17 @@ SOFTWARE.
             transaction.oncomplete = resolve;
             transaction.onerror = () => reject(transaction.error);
           });
+          if (saveRevision >= projectCleanRevision) {
+            projectCleanRevision = saveRevision;
+            lastSavedProjectSignature = saveSignature;
+          }
           if (status)
             status.textContent = `Saved ${new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" })}`;
+          return true;
         } catch (error) {
           if (status) status.textContent = "Auto-save unavailable";
           console.warn("Muzuka auto-save:", error.message);
+          return false;
         }
       }
       function scheduleAutoSave() {
@@ -13116,6 +13632,7 @@ SOFTWARE.
         resetHistory();
         renderLibrary();
         renderAll();
+        markProjectClean();
         return true;
       }
       initMonetizationState();
@@ -13131,6 +13648,7 @@ SOFTWARE.
       bindPackCreatorEvents();
       persistenceInitPromise = initPersistence();
       renderAll();
+      markProjectClean();
       syncProUI();
       requestRender();
       window.Muzuka = {
@@ -14032,7 +14550,7 @@ SOFTWARE.
         $("guideEmpty").hidden = visible !== 0;
         $("guideSearchStatus").textContent = query
           ? `${visible} guide${visible === 1 ? "" : "s"} matching “${$("guideSearch").value.trim()}”`
-          : "6 quick-start guides";
+          : `${document.querySelectorAll("[data-guide-item]").length} quick-start guides`;
       }
       function bindShowcaseEvents() {
         document
