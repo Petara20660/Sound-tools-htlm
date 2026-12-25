@@ -3061,6 +3061,259 @@ SOFTWARE.
         opacity: 0.45;
         cursor: not-allowed;
       }
+      .pro-access-badge {
+        flex: none;
+        padding: 4px 7px;
+        border: 1px solid #72f1b866;
+        border-radius: 5px;
+        background: #72f1b810;
+        color: var(--green);
+        font-size: 9px;
+        font-weight: 900;
+        letter-spacing: 0.08em;
+        white-space: nowrap;
+        cursor: pointer;
+      }
+      .pro-access-badge.trial {
+        border-color: #b9a0ff66;
+        background: #b9a0ff10;
+        color: var(--purple);
+      }
+      .pro-trial-card {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 13px;
+        border: 1px solid #b9a0ff55;
+        border-radius: 10px;
+        background: #b9a0ff0d;
+      }
+      .pro-trial-copy strong {
+        display: block;
+        margin-bottom: 4px;
+        color: #d8ccff;
+        font-size: 14px;
+      }
+      .pro-trial-copy p {
+        max-width: 430px;
+        margin: 0;
+        color: var(--muted);
+        font-size: 11px;
+        line-height: 1.5;
+      }
+      .pro-trial-toggle {
+        display: flex;
+        flex: none;
+        align-items: center;
+        gap: 7px;
+        color: var(--text);
+        font-size: 11px;
+        font-weight: 800;
+        cursor: pointer;
+      }
+      .pro-trial-toggle input {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        opacity: 0;
+      }
+      .trial-switch-track {
+        position: relative;
+        display: block;
+        width: 46px;
+        height: 25px;
+        border: 1px solid #596274;
+        border-radius: 20px;
+        background: #252b37;
+        transition: 150ms ease;
+      }
+      .trial-switch-track::after {
+        content: "";
+        position: absolute;
+        top: 3px;
+        left: 3px;
+        width: 17px;
+        height: 17px;
+        border-radius: 50%;
+        background: #aab4c5;
+        transition: 150ms ease;
+      }
+      .pro-trial-toggle input:checked + .trial-switch-track {
+        border-color: var(--purple);
+        background: #b9a0ff44;
+      }
+      .pro-trial-toggle input:checked + .trial-switch-track::after {
+        background: #e2d8ff;
+        transform: translateX(21px);
+      }
+      .pro-trial-toggle input:focus-visible + .trial-switch-track {
+        outline: 2px solid var(--cyan);
+        outline-offset: 3px;
+      }
+      .pro-trial-toggle input:disabled + .trial-switch-track {
+        opacity: 0.4;
+      }
+      .pro-modal-reason {
+        padding: 10px 12px;
+        border-left: 3px solid var(--purple);
+        background: #b9a0ff0b;
+        color: #d4c9f5;
+        font-size: 12px;
+      }
+      .pro-preview-lock {
+        margin-top: 14px;
+        padding: 14px;
+        border: 1px dashed #4b5468;
+        border-radius: 10px;
+      }
+      .pro-preview-lock h3 {
+        margin-top: 0;
+      }
+      .pro-preview-lock > p:last-child {
+        margin-bottom: 0;
+        color: var(--muted);
+        font-size: 11px;
+      }
+      .pro-settings-panel {
+        margin-top: 15px;
+        padding-top: 15px;
+        border-top: 1px solid var(--line);
+      }
+      .pro-settings-heading {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 12px;
+      }
+      .pro-settings-heading h3 {
+        margin: 0 0 4px;
+        color: var(--text);
+        font-size: 16px;
+      }
+      .pro-settings-heading p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 11px;
+      }
+      .pro-settings-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .pro-setting-card {
+        padding: 12px;
+        border: 1px solid #3b4658;
+        border-radius: 9px;
+        background: #121923;
+      }
+      .pro-setting-card h4 {
+        margin: 0 0 6px;
+        color: var(--cyan);
+        font-size: 12px;
+      }
+      .pro-setting-card p {
+        min-height: 34px;
+        margin: 0;
+        color: var(--muted);
+        font-size: 11px;
+        line-height: 1.5;
+      }
+      .pro-setting-card .tool-button {
+        margin-top: 10px;
+      }
+      .pro-mastering-card {
+        grid-column: 1 / -1;
+      }
+      .pro-mastering-controls {
+        display: grid;
+        grid-template-columns: 110px minmax(0, 1fr) minmax(0, 1fr);
+        align-items: center;
+        gap: 14px;
+        margin: 12px 0;
+      }
+      .pro-knob-control {
+        display: flex;
+        align-items: center;
+        flex-direction: column;
+        gap: 5px;
+        color: var(--muted);
+        font-size: 9px;
+        text-align: center;
+      }
+      .pro-knob-control output {
+        color: var(--cyan);
+        font:
+          700 12px/1 ui-monospace,
+          monospace;
+      }
+      .pro-knob {
+        position: relative;
+        width: 74px;
+        height: 74px;
+        border: 1px solid #566377;
+        border-radius: 50%;
+        background: radial-gradient(circle at 40% 35%, #303b4d, #111720 70%);
+        box-shadow:
+          inset 0 0 0 5px #0c111888,
+          0 5px 14px #0006;
+        cursor: ns-resize;
+        touch-action: none;
+      }
+      .pro-knob:focus-visible {
+        outline: 2px solid var(--cyan);
+        outline-offset: 3px;
+      }
+      .pro-knob::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #77869b;
+        transform: translate(-50%, -50%);
+      }
+      .pro-knob-indicator {
+        position: absolute;
+        top: 8px;
+        left: calc(50% - 1px);
+        width: 2px;
+        height: 29px;
+        border-radius: 2px;
+        background: var(--cyan);
+        box-shadow: 0 0 7px #55e6ff88;
+        transform-origin: 1px 29px;
+      }
+      .pro-ceiling-output {
+        display: block;
+        margin-top: 4px;
+        color: var(--cyan);
+        font:
+          700 10px/1.4 ui-monospace,
+          monospace;
+      }
+      .pro-license-details {
+        margin-top: 14px;
+        padding: 12px;
+        border: 1px solid #39445a;
+        border-radius: 9px;
+        background: #111720;
+      }
+      .pro-license-details summary {
+        color: var(--cyan);
+        font-size: 12px;
+        font-weight: 800;
+        cursor: pointer;
+      }
+      .pro-license-details[open] summary {
+        margin-bottom: 12px;
+      }
+      .pro-license-details > p {
+        font-size: 11px;
+      }
       .tour-layer {
         position: fixed;
         inset: 0;
@@ -3271,6 +3524,23 @@ SOFTWARE.
         }
         #createSongBtn {
           width: 100%;
+        }
+      }
+      @media (max-width: 600px) {
+        .pro-settings-grid,
+        .pro-mastering-controls {
+          grid-template-columns: 1fr;
+        }
+        .pro-mastering-card {
+          grid-column: auto;
+        }
+        .pro-trial-card,
+        .pro-settings-heading {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+        .pro-setting-card p {
+          min-height: 0;
         }
       }
     </style>
@@ -3484,6 +3754,17 @@ SOFTWARE.
                     ></use>
                   </svg>
                 </div>
+                <button
+                  id="proAccessBadge"
+                  class="pro-access-badge"
+                  type="button"
+                  data-open-pro
+                  aria-label="Open Pro Settings & Controls"
+                  title="Open Pro Settings & Controls"
+                  hidden
+                >
+                  PRO TRIAL
+                </button>
                 <button
                   id="startNewSongBtn"
                   class="start-song-cta"
@@ -4797,6 +5078,7 @@ SOFTWARE.
       ];
       const FREE_TRACK_LIMIT = 6;
       const PRO_STORAGE_KEY = "muzuka.pro.activation.v1";
+      const PRO_TRIAL_STORAGE_KEY = "muzuka.pro-trial.v1";
       const PRO_INSTANCE_KEY = "muzuka.pro.instance.v1";
       const PACK_STORAGE_KEY = "muzuka.expansion-packs.v1";
       const TOUR_STORAGE_KEY = "muzuka.tour.v1";
@@ -4807,6 +5089,7 @@ SOFTWARE.
       };
       const MUZUKA_PRO = {
         demoKey: "MUZUKA-PRO-DEMO",
+        trialEnabled: true,
         provider: "custom",
         verificationEndpoint: "",
         productId: "",
@@ -5017,6 +5300,8 @@ SOFTWARE.
       const peakCaches = new WeakMap();
       let state;
       let proActivation = null;
+      let proTrialActive = false;
+      let proWidthDrag = null;
       let expansionPacks = [];
       let proModalReason = "general";
       let ui = {
@@ -8596,7 +8881,55 @@ SOFTWARE.
         renderBottomView();
       }
       function isProActive() {
-        return Boolean(proActivation?.active);
+        return Boolean(
+          proActivation?.active || (MUZUKA_PRO.trialEnabled && proTrialActive),
+        );
+      }
+      function proAccessMode() {
+        if (proActivation?.active) return "license";
+        if (MUZUKA_PRO.trialEnabled && proTrialActive) return "trial";
+        return null;
+      }
+      function loadProTrial() {
+        if (!MUZUKA_PRO.trialEnabled) return false;
+        try {
+          const record = JSON.parse(
+            localStorage.getItem(PRO_TRIAL_STORAGE_KEY) || "null",
+          );
+          return Boolean(
+            record?.version === 1 &&
+            record.active === true &&
+            Number.isFinite(record.startedAt),
+          );
+        } catch {
+          return false;
+        }
+      }
+      function setProTrial(active) {
+        if (active && !MUZUKA_PRO.trialEnabled) {
+          toast(
+            "Pro Trial is disabled. Use license activation instead.",
+            "error",
+          );
+          return false;
+        }
+        proTrialActive = Boolean(active);
+        try {
+          if (proTrialActive)
+            localStorage.setItem(
+              PRO_TRIAL_STORAGE_KEY,
+              JSON.stringify({
+                version: 1,
+                active: true,
+                startedAt: Date.now(),
+              }),
+            );
+          else localStorage.removeItem(PRO_TRIAL_STORAGE_KEY);
+        } catch {}
+        syncProUI();
+        renderInspector();
+        updateTransportUI();
+        return true;
       }
       function loadProActivation() {
         try {
@@ -8629,18 +8962,32 @@ SOFTWARE.
       }
       function syncProUI() {
         const active = isProActive();
+        const mode = proAccessMode();
         document.body.classList.toggle("pro-active", active);
+        document.body.classList.toggle("pro-trial-active", mode === "trial");
         const support = $("supportProBtn");
         if (support) {
           support.innerHTML = active
-            ? "✓ Pro Active"
+            ? mode === "trial"
+              ? "✓ Pro Trial"
+              : "✓ Pro Active"
             : '<span class="support-full">Support / Get Pro</span><span class="support-compact">Get Pro</span>';
           support.setAttribute(
             "aria-label",
             active
-              ? "Manage Muzuka Pro activation"
+              ? "Open Pro Settings & Controls"
               : "Support or activate Muzuka Pro",
           );
+        }
+        const badge = $("proAccessBadge");
+        if (badge) {
+          badge.hidden = !active;
+          badge.textContent = mode === "trial" ? "PRO TRIAL" : "PRO";
+          badge.classList.toggle("trial", mode === "trial");
+          badge.title =
+            mode === "trial"
+              ? "Pro Trial is ON · open Pro Settings & Controls"
+              : "Pro is active · open Pro Settings & Controls";
         }
         const stems = $("stemsBtn");
         if (stems) {
@@ -8652,6 +8999,16 @@ SOFTWARE.
             ? "Render individual track WAV files"
             : "Muzuka Pro · render individual track WAV files";
         }
+        const packCreator = $("createPackBtn");
+        if (packCreator) {
+          packCreator.innerHTML = active
+            ? "Create Pack"
+            : 'Create Pack <span class="pro-tag">PRO</span>';
+          packCreator.classList.toggle("pro-locked", !active);
+          packCreator.title = active
+            ? "Bundle patches, kits, and MIDI clips as an expansion pack"
+            : "Pro Trial or license · open the Sound Pack Creator";
+        }
         if (state) {
           renderTrackHeaders();
           renderMixer();
@@ -8662,22 +9019,77 @@ SOFTWARE.
         proModalReason = reason;
         openModal("pro");
       }
+      function proTrialToggleHtml() {
+        const enabled = Boolean(MUZUKA_PRO.trialEnabled);
+        const active = enabled && proTrialActive;
+        return `<section class="pro-trial-card"><div class="pro-trial-copy"><strong>Pro Trial: ${active ? "ON" : "OFF"}</strong><p>${enabled ? "Pre-launch preview · test every Pro control without a payment gateway. Your choice is stored separately from license activation." : "Trial is disabled for paid launch. Use the license activation section below."}</p></div><label class="pro-trial-toggle"><input id="proTrialToggle" type="checkbox" role="switch" data-pro-trial-toggle aria-label="Pro Trial" ${active ? "checked" : ""} ${enabled ? "" : "disabled"}><span class="trial-switch-track" aria-hidden="true"></span><span>${active ? "ON" : "OFF"}</span></label></section>`;
+      }
+      function lufsTargetOptions(selected) {
+        const value = Number(selected);
+        const standards = [
+          [-14, "-14 LUFS · Streaming"],
+          [-9, "-9 LUFS · Club"],
+        ];
+        const options = standards.map(
+          ([target, label]) =>
+            `<option value="${target}" ${value === target ? "selected" : ""}>${label}</option>`,
+        );
+        if (!standards.some(([target]) => target === value))
+          options.push(
+            `<option value="${value}" selected>Custom · ${value} LUFS</option>`,
+          );
+        return options.join("");
+      }
+      function formatLimiterCeiling(value) {
+        const ceiling = clamp(Number(value) || 0.89, 0.5, 1);
+        return `${ceiling.toFixed(2)} · ${(20 * Math.log10(ceiling)).toFixed(1)} dB`;
+      }
+      function proWidthAngle(value) {
+        return -135 + (clamp(Number(value) || 0, 0, 2) / 2) * 270;
+      }
+      function updateProWidthKnob(value) {
+        const width = clamp(Number(value) || 0, 0, 2);
+        const knob = $("proWidthKnob");
+        const indicator = $("proWidthKnobIndicator");
+        const output = $("proWidthValue");
+        if (indicator)
+          indicator.style.transform = `rotate(${proWidthAngle(width)}deg)`;
+        if (output) output.textContent = `${width.toFixed(2)}×`;
+        if (knob) {
+          knob.setAttribute("aria-valuenow", width.toFixed(2));
+          knob.setAttribute(
+            "aria-valuetext",
+            `${width.toFixed(2)} times stereo width`,
+          );
+        }
+      }
+      function proSettingsPanelHtml() {
+        const mastering = normalizeMastering(state.mastering);
+        const mode = proAccessMode();
+        return `<section class="pro-settings-panel" aria-label="Pro Settings and Controls"><div class="pro-settings-heading"><div><h3>Pro Settings &amp; Controls</h3><p>${mode === "trial" ? "Trial preview is ON. Every control below is live." : "Your license is active. Every control below is live."}</p></div><span class="pro-active-badge">${mode === "trial" ? "TRIAL ON" : "LICENSED"}</span></div><div class="pro-settings-grid"><article class="pro-setting-card"><h4>Unlimited Tracks</h4><p>${state.tracks.length} tracks in this song · the six-track cap is removed.</p><button class="tool-button accent" type="button" data-pro-action="add-track">＋ Add Synth Track</button></article><article class="pro-setting-card"><h4>Multi-Track Stem Exporter</h4><p>Render one aligned WAV per unmuted track from the same project state.</p><button class="tool-button accent" type="button" data-pro-action="export-stems">Export WAV Stems</button></article><article class="pro-setting-card pro-mastering-card"><h4>Mastering Studio Suite</h4><div class="pro-mastering-controls"><div class="pro-knob-control"><div id="proWidthKnob" class="pro-knob" role="slider" tabindex="0" aria-label="Mid/Side Stereo Width" aria-valuemin="0" aria-valuemax="2" aria-valuenow="${mastering.width}" data-pro-width-knob><span id="proWidthKnobIndicator" class="pro-knob-indicator" style="transform:rotate(${proWidthAngle(mastering.width)}deg)"></span></div><output id="proWidthValue">${mastering.width.toFixed(2)}×</output><span>Mid/Side Stereo Width</span></div><label class="field">Target LUFS<select data-pro-mastering="lufsTarget">${lufsTargetOptions(mastering.lufsTarget)}</select></label><label class="field">Brickwall Limiter Ceiling<input type="range" min="0.5" max="1" step="0.01" value="${mastering.ceiling}" data-pro-mastering="ceiling"><output id="proCeilingValue" class="pro-ceiling-output">${formatLimiterCeiling(mastering.ceiling)}</output></label></div><button class="tool-button" type="button" data-pro-action="open-mastering">Open Mastering Mixer</button></article><article class="pro-setting-card"><h4>Sound Pack Creator</h4><p>Export custom synth patches, drum recipes, and MIDI clips as a JSON expansion pack.</p><button class="tool-button accent" type="button" data-pro-action="pack-creator">Open Pack Creator</button></article></div></section>`;
+      }
+      function proLicenseDetailsHtml() {
+        if (proActivation?.active)
+          return `<details class="pro-license-details"><summary>License Activation · Active</summary><p>${escapeHtml(proProviderName(proActivation.provider || proActivation.method))} activation is available offline. Activated ${new Date(proActivation.activatedAt).toLocaleDateString()}. No raw license key is stored.</p><p class="pro-fine">Activation is origin-scoped local storage, not tamper-proof DRM.</p><button class="tool-button" type="button" data-pro-deactivate>Deactivate License</button></details>`;
+        return `<details class="pro-license-details"><summary>License Key Activation</summary><p>Keep the paid-launch verifier ready, or use the offline demo key. Activating a license ends Pro Trial.</p><form id="proLicenseForm" class="pro-form"><label class="field">License key<input id="proLicenseInput" name="licenseKey" type="text" maxlength="256" autocomplete="off" autocapitalize="characters" spellcheck="false" required placeholder="Enter your license key"></label><button class="tool-button accent" type="submit">Verify &amp; Activate Pro</button></form><div class="pro-actions"><button class="tool-button" type="button" data-pro-demo>Use offline demo key</button>${configuredLink("pro", "Buy lifetime Pro")}</div><p id="proActivationStatus" role="status" class="pro-fine">Demo key: ${escapeHtml(MUZUKA_PRO.demoKey)}</p><p class="pro-fine">Remote verification is optional and uses only the configured HTTPS endpoint. Never embed provider secret keys in this file. Browser-only activation is a convenience unlock, not tamper-proof DRM; localStorage never contains your raw key.</p></details>`;
+      }
       function proModalHtml() {
         const close =
-          '<button class="icon-button modal-close" data-close-modal aria-label="Close">×</button>';
-        if (isProActive())
-          return `${close}<h2>Muzuka Pro</h2><span class="pro-active-badge">✓ Active on this device</span><p>Your ${escapeHtml(proProviderName(proActivation.provider || proActivation.method))} activation is available offline. No raw license key is stored.</p><div class="pro-benefits"><span><strong>Unlimited tracks</strong> beyond the six-track free tier</span><span><strong>Multi-track stem export</strong> as individual WAV files</span><span><strong>Advanced mastering</strong> with Mid/Side width and custom LUFS targeting</span></div><p class="pro-fine">Activated ${new Date(proActivation.activatedAt).toLocaleDateString()}. Activation is origin-scoped local storage, not tamper-proof DRM.</p><div class="pro-actions"><button class="tool-button" type="button" data-pro-deactivate>Deactivate on this device</button>${configuredLink("support", "Buy Me a Coffee")}${configuredLink("sponsors", "GitHub Sponsors")}</div>`;
+          '<button class="icon-button modal-close" data-close-modal aria-label="Close Pro settings">×</button>';
         const reasons = {
           tracks:
-            "The free Studio includes up to 6 tracks. Upgrade for unlimited tracks while keeping your current project intact.",
+            "The free Studio includes up to 6 tracks. Turn on Pro Trial or activate a license for unlimited tracks while keeping this project intact.",
           stems:
-            "Multi-track stem export is a Pro feature. Render each unmuted track as an aligned, individual WAV file.",
+            "Multi-track stem export is a Pro feature. Turn on Pro Trial to render each unmuted track as an aligned WAV file.",
           mastering:
-            "Mid/Side stereo width and custom LUFS targeting are part of the advanced Pro mastering chain.",
+            "Mid/Side stereo width and target LUFS controls are part of the Pro mastering chain. Turn on Pro Trial to test them now.",
+          "pack-creator":
+            "The Sound Pack Creator is part of Pro. Turn on Pro Trial to bundle patches, kits, and MIDI clips.",
           general:
-            "Support ongoing development with a one-time lifetime unlock. The core Studio remains free.",
+            "Explore the complete Pro workflow with Trial, or keep the license verifier ready for paid launch.",
         };
-        return `${close}<h2>Activate Muzuka Pro</h2><p>${escapeHtml(reasons[proModalReason] || reasons.general)}</p><div class="pro-benefits"><span><strong>Unlimited tracks</strong> · create beyond 6 tracks</span><span><strong>Stem export</strong> · individual track WAV files</span><span><strong>Advanced mastering</strong> · Mid/Side width + custom LUFS target</span><span><strong>Offline activation</strong> · no account or subscription</span></div><form id="proLicenseForm" class="pro-form"><label class="field">License key<input id="proLicenseInput" name="licenseKey" type="text" maxlength="256" autocomplete="off" autocapitalize="characters" spellcheck="false" required placeholder="Enter your license key"></label><button class="tool-button accent" type="submit">Verify & Activate Pro</button></form><div class="pro-actions"><button class="tool-button" type="button" data-pro-demo>Use offline demo key</button>${configuredLink("pro", "Buy lifetime Pro")}</div><p id="proActivationStatus" role="status" class="pro-fine">Demo key: ${escapeHtml(MUZUKA_PRO.demoKey)}</p><p class="pro-fine">Remote verification is optional and uses only the configured HTTPS endpoint. Never embed Lemon Squeezy, Gumroad, or other provider secret keys in this file. Browser-only activation is a convenience unlock, not tamper-proof DRM; localStorage never contains your raw key.</p><div class="pro-actions">${configuredLink("support", "Buy Me a Coffee")}${configuredLink("sponsors", "GitHub Sponsors")}</div>`;
+        const active = isProActive();
+        return `${close}<h2>Pro Settings &amp; Controls</h2>${!active ? `<p class="pro-modal-reason">${escapeHtml(reasons[proModalReason] || reasons.general)}</p>` : ""}${proTrialToggleHtml()}${active ? proSettingsPanelHtml() : `<section class="pro-preview-lock"><h3>Test the complete Pro workflow</h3><div class="pro-benefits"><span><strong>Unlimited tracks</strong> · remove the six-track cap</span><span><strong>Stem exporter</strong> · aligned individual WAV files</span><span><strong>Mastering Studio</strong> · width, LUFS presets, and limiter ceiling</span><span><strong>Sound Pack Creator</strong> · patches and MIDI as JSON</span></div><p>Turn Pro Trial ON above to unlock these controls immediately.</p></section>`}${proLicenseDetailsHtml()}<div class="pro-actions">${configuredLink("support", "Support Muzuka")}${configuredLink("sponsors", "Sponsor Development")}</div>`;
       }
       function proProviderName(provider) {
         return (
@@ -8686,6 +9098,7 @@ SOFTWARE.
             gumroad: "Gumroad",
             lemonsqueezy: "Lemon Squeezy",
             demo: "Offline demo",
+            trial: "Pro Trial",
           }[provider] || "Custom"
         );
       }
@@ -8841,6 +9254,10 @@ SOFTWARE.
         } catch {
           persisted = false;
         }
+        proTrialActive = false;
+        try {
+          localStorage.removeItem(PRO_TRIAL_STORAGE_KEY);
+        } catch {}
         syncProUI();
         return persisted;
       }
@@ -8875,7 +9292,9 @@ SOFTWARE.
         syncProUI();
         openModal("pro");
         toast(
-          "Pro deactivated. Existing tracks are preserved; Pro features are locked.",
+          isProActive()
+            ? "License removed · Pro Trial remains ON. Existing tracks are preserved."
+            : "Pro deactivated. Existing tracks are preserved; Pro features are locked.",
         );
       }
       function requirePro(feature) {
@@ -9728,6 +10147,7 @@ SOFTWARE.
         }
       }
       function openPackCreator() {
+        if (!requirePro("pack-creator")) return;
         stopPackPreview();
         openModal("pack-creator");
       }
@@ -9767,6 +10187,7 @@ SOFTWARE.
       }
       function initMonetizationState() {
         proActivation = loadProActivation();
+        proTrialActive = loadProTrial();
         loadExpansionPacks();
       }
       function bindMonetizationEvents() {
@@ -9825,6 +10246,83 @@ SOFTWARE.
           if (event.target.hasAttribute("data-open-pack-picker"))
             $("packInput").click();
         });
+        bindProSettingsEvents();
+      }
+      function bindProSettingsEvents() {
+        $("modal").addEventListener("change", (event) => {
+          if (!event.target.matches("[data-pro-trial-toggle]")) return;
+          setProTrial(event.target.checked);
+          openModal("pro");
+          requestAnimationFrame(() => $("proTrialToggle")?.focus());
+        });
+        $("modal").addEventListener("input", (event) => {
+          const field = event.target.dataset.proMastering;
+          if (!field) return;
+          const value = ["range", "number"].includes(event.target.type)
+            ? Number(event.target.value)
+            : event.target.value;
+          if (!updateMasteringValue(field, value)) return;
+          if (field === "ceiling" && $("proCeilingValue"))
+            $("proCeilingValue").textContent = formatLimiterCeiling(value);
+          if (field === "width") updateProWidthKnob(value);
+        });
+        $("modal").addEventListener("click", (event) => {
+          const button = event.target.closest("[data-pro-action]");
+          if (!button) return;
+          const action = button.dataset.proAction;
+          if (action === "add-track") {
+            addTrack("synth");
+            openModal("pro");
+          } else if (action === "export-stems") {
+            closeModal();
+            exportStems();
+          } else if (action === "open-mastering") {
+            closeModal();
+            setBottomView("mixer");
+            document.querySelector("[data-view='mixer']")?.focus();
+          } else if (action === "pack-creator") openPackCreator();
+        });
+        $("modal").addEventListener("pointerdown", (event) => {
+          const knob = event.target.closest("[data-pro-width-knob]");
+          if (!knob) return;
+          event.preventDefault();
+          knob.focus();
+          knob.setPointerCapture(event.pointerId);
+          proWidthDrag = {
+            knob,
+            startY: event.clientY,
+            startValue: state.mastering.width,
+          };
+        });
+        $("modal").addEventListener("pointermove", (event) => {
+          if (!proWidthDrag) return;
+          const value = clamp(
+            proWidthDrag.startValue +
+              ((proWidthDrag.startY - event.clientY) / 120) * 2,
+            0,
+            2,
+          );
+          if (updateMasteringValue("width", value)) updateProWidthKnob(value);
+        });
+        const endWidthDrag = () => (proWidthDrag = null);
+        $("modal").addEventListener("pointerup", endWidthDrag);
+        $("modal").addEventListener("pointercancel", endWidthDrag);
+        $("modal").addEventListener("keydown", (event) => {
+          const knob = event.target.closest("[data-pro-width-knob]");
+          if (!knob) return;
+          let value = state.mastering.width;
+          if (event.key === "ArrowLeft" || event.key === "ArrowDown")
+            value -= event.shiftKey ? 0.25 : 0.05;
+          else if (event.key === "ArrowRight" || event.key === "ArrowUp")
+            value += event.shiftKey ? 0.25 : 0.05;
+          else if (event.key === "Home") value = 0;
+          else if (event.key === "End") value = 2;
+          else return;
+          event.preventDefault();
+          event.stopImmediatePropagation();
+          value = clamp(value, 0, 2);
+          if (updateMasteringValue("width", value)) updateProWidthKnob(value);
+        });
       }
       function openModal(type) {
         const modal = $("modal");
@@ -9872,8 +10370,11 @@ SOFTWARE.
         if (type === "engine") requestAnimationFrame(drawEngineEditor);
         if (type === "new-song")
           requestAnimationFrame(() => $("newSongName")?.focus());
-        if (type === "pro" && !isProActive())
-          requestAnimationFrame(() => $("proLicenseInput")?.focus());
+        if (type === "pro")
+          requestAnimationFrame(() => {
+            updateProWidthKnob(state.mastering.width);
+            $("proTrialToggle")?.focus();
+          });
       }
       function closeModal() {
         stopPackPreview();
@@ -12926,7 +13427,7 @@ SOFTWARE.
         const mastering = normalizeMastering(state.mastering);
         const locked = !isProActive();
         const proAttribute = locked ? 'data-pro-feature="mastering"' : "";
-        return `<div class="mastering-chain"><strong>MASTERING ASSISTANT</strong><label class="inspector-toggle"><input data-mastering="limiterEnabled" type="checkbox" ${mastering.limiterEnabled ? "checked" : ""}> Brickwall Limiter · protected</label><label class="field">EQ Style<select data-mastering="style"><option value="clean" ${mastering.style === "clean" ? "selected" : ""}>Clean</option><option value="warm" ${mastering.style === "warm" ? "selected" : ""}>Warm Analog</option><option value="club" ${mastering.style === "club" ? "selected" : ""}>Club Punch</option></select></label><label class="field ${locked ? "pro-locked" : ""}" ${proAttribute}>Mid/Side Stereo Width ${locked ? '<span class="pro-tag">PRO</span>' : ""}<input data-mastering="width" type="range" min="0" max="2" step="0.01" value="${mastering.width}" ${locked ? "disabled" : ""}></label><label class="field ${locked ? "pro-locked" : ""}" ${proAttribute}>Custom LUFS Target ${locked ? '<span class="pro-tag">PRO</span>' : ""}<input data-mastering="lufsTarget" type="number" min="-30" max="-6" step="0.5" value="${mastering.lufsTarget}" ${locked ? "disabled" : ""}></label>${locked ? '<button class="tool-button" type="button" data-pro-feature="mastering">Unlock Advanced Mastering</button>' : `<button class="tool-button" type="button" data-mastering-match>Match LUFS Target</button><span class="pro-fine">Makeup gain · ${mastering.makeupGain.toFixed(1)} dB</span>`}<label class="field">Limiter Threshold<input data-mastering="threshold" type="range" min="-12" max="0" step="0.1" value="${mastering.threshold}"></label><label class="field">Brickwall Ceiling<input data-mastering="ceiling" type="range" min="0.5" max="1" step="0.01" value="${mastering.ceiling}"></label><div class="loudness-meter"><span id="lufsValue">−∞ LUFS</span><span id="peakValue">−∞ dBFS</span><span id="lufsTargetValue">Target · ${mastering.lufsTarget.toFixed(1)} LUFS</span><div class="meter"><div id="loudnessFill" class="meter-fill"></div></div></div><button class="tool-button" data-mastering-reset>Reset Loudness</button></div>`;
+        return `<div class="mastering-chain"><strong>MASTERING ASSISTANT</strong><label class="inspector-toggle"><input data-mastering="limiterEnabled" type="checkbox" ${mastering.limiterEnabled ? "checked" : ""}> Brickwall Limiter · protected</label><label class="field">EQ Style<select data-mastering="style"><option value="clean" ${mastering.style === "clean" ? "selected" : ""}>Clean</option><option value="warm" ${mastering.style === "warm" ? "selected" : ""}>Warm Analog</option><option value="club" ${mastering.style === "club" ? "selected" : ""}>Club Punch</option></select></label><label class="field ${locked ? "pro-locked" : ""}" ${proAttribute}>Mid/Side Stereo Width ${locked ? '<span class="pro-tag">PRO</span>' : ""}<input data-mastering="width" type="range" min="0" max="2" step="0.01" value="${mastering.width}" ${locked ? "disabled" : ""}></label><label class="field ${locked ? "pro-locked" : ""}" ${proAttribute}>Target LUFS ${locked ? '<span class="pro-tag">PRO</span>' : ""}<select data-mastering="lufsTarget" ${locked ? "disabled" : ""}>${lufsTargetOptions(mastering.lufsTarget)}</select></label>${locked ? '<button class="tool-button" type="button" data-pro-feature="mastering">Unlock Advanced Mastering</button>' : `<button class="tool-button" type="button" data-mastering-match>Match LUFS Target</button><span class="pro-fine">Makeup gain · ${mastering.makeupGain.toFixed(1)} dB</span>`}<label class="field">Limiter Threshold<input data-mastering="threshold" type="range" min="-12" max="0" step="0.1" value="${mastering.threshold}"></label><label class="field">Brickwall Ceiling<input data-mastering="ceiling" type="range" min="0.5" max="1" step="0.01" value="${mastering.ceiling}"></label><div class="loudness-meter"><span id="lufsValue">−∞ LUFS</span><span id="peakValue">−∞ dBFS</span><span id="lufsTargetValue">Target · ${mastering.lufsTarget.toFixed(1)} LUFS</span><div class="meter"><div id="loudnessFill" class="meter-fill"></div></div></div><button class="tool-button" data-mastering-reset>Reset Loudness</button></div>`;
       }
       function updateLoudness() {
         if (!engine.context || !engine.graph?.loudnessAnalysers) return;
@@ -13022,28 +13523,28 @@ SOFTWARE.
           `LUFS target applied · makeup ${state.mastering.makeupGain.toFixed(1)} dB`,
         );
       }
+      function updateMasteringValue(field, value) {
+        if (["width", "lufsTarget"].includes(field) && !requirePro("mastering"))
+          return false;
+        state.mastering = normalizeMastering({
+          ...state.mastering,
+          [field]: value,
+        });
+        engine.syncGraph();
+        markDirty();
+        return true;
+      }
       function bindMasteringEvents() {
         $("mixerStrips").addEventListener("input", (event) => {
           const field = event.target.dataset.mastering;
           if (!field) return;
-          if (
-            ["width", "lufsTarget"].includes(field) &&
-            !requirePro("mastering")
-          ) {
-            renderMixer();
-            return;
-          }
-          state.mastering = normalizeMastering({
-            ...state.mastering,
-            [field]:
-              event.target.type === "checkbox"
-                ? event.target.checked
-                : ["range", "number"].includes(event.target.type)
-                  ? Number(event.target.value)
-                  : event.target.value,
-          });
-          engine.syncGraph();
-          markDirty();
+          const value =
+            event.target.type === "checkbox"
+              ? event.target.checked
+              : ["range", "number"].includes(event.target.type)
+                ? Number(event.target.value)
+                : event.target.value;
+          if (!updateMasteringValue(field, value)) renderMixer();
         });
         $("mixerStrips").addEventListener("click", (event) => {
           if (event.target.hasAttribute("data-mastering-match"))
@@ -13677,6 +14178,10 @@ SOFTWARE.
         engine,
         pro: {
           isActive: isProActive,
+          isTrialActive: () =>
+            Boolean(MUZUKA_PRO.trialEnabled && proTrialActive),
+          mode: proAccessMode,
+          setTrial: setProTrial,
           activate: activateProLicense,
           deactivate: deactivatePro,
           verify: verifyProLicense,
